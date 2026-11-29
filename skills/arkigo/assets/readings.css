@@ -1,0 +1,64 @@
+body:not([data-reading="map"], [data-reading="flow"]) #viewport {
+  background: var(--paper);
+  touch-action: auto;
+}
+#reading { --reading-inset: 30px; }
+.reading-page {
+  width: min(100%, 1140px);
+  margin-inline: auto;
+  padding: 16px var(--reading-inset) 36px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.reading-page h2 { font-size: 18px; }
+.reading-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.reading-toolbar output { align-self: end; padding: 7px 2px; }
+.reading-field { display: grid; gap: 4px; min-width: 0; }
+.reading-field span { color: var(--muted); font-size: 13px; }
+.reading-field select {
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font: inherit;
+  padding: 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.reading-field select { width: min(100%, 190px); min-height: 35px; }
+.reading-field select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.reading-toolbar .tool { border-color: var(--line); }
+.reading-toolbar button:disabled { opacity: .65; cursor: default; }
+.reading-empty {
+  min-height: 210px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  padding: 18px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.reading-link { color: var(--accent); white-space: normal; text-align: start; justify-content: start; }
+.reading-link[aria-current] { background: var(--accent-bg); }
+.inventory-section { padding-block: 12px 18px; border-top: 1px solid var(--line); }
+.inventory-section h2 { margin-bottom: 8px; }
+.inventory-results { overflow-x: auto; }
+.inventory-results:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.inventory-table { min-width: 720px; background: var(--surface); table-layout: fixed; }
+.inventory-table th:first-child { width: 22%; }
+.inventory-table th:last-child { width: 14%; }
+.inventory-table :is(th, td) { vertical-align: middle; }
+.inventory-table td:first-child { font-weight: 650; padding: 0 4px; }
+.inventory-table tbody tr { cursor: pointer; }
+.inventory-table tbody tr:hover { background: var(--accent-bg); }
+@media (max-width: 760px) {
+  .reading-page .tool, .reading-field select { min-width: 44px; min-height: 44px; }
+  .reading-field select { font-size: 16px; }
+}

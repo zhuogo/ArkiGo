@@ -1,0 +1,6 @@
+# Installed dependencies and local verification output.
+node_modules/
+.artifacts/
+
+# Local research files.
+/resource/

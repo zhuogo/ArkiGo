@@ -1,0 +1,18 @@
+{
+  "name": "arkigo",
+  "version": "2.1.1",
+  "private": true,
+  "description": "A local skill for maintaining one living project design with AI and reviewing it offline.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "npm run test:core && npm run test:page && npm run test:browser && npm run test:e2e",
+    "test:core": "node --test tests/core/*.test.mjs",
+    "test:page": "node --test tests/page/*.test.mjs",
+    "test:browser": "node --test tests/browser/*.test.mjs",
+    "test:e2e": "node --test tests/e2e/*.test.mjs"
+  },
+  "dependencies": { "ajv": "8.20.0" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
