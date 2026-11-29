@@ -1,0 +1,117 @@
+{
+  "format": "arkigo-change/1",
+  "at": "2026-11-29T02:50:17.731Z",
+  "by": "codex",
+  "reason": "记录用户确认的可视化目标与修改、新增需求的定位验收",
+  "base": "029db56f7a31",
+  "result": "251e20fb5c9e",
+  "changes": [
+    {
+      "op": "update",
+      "id": "arkigo",
+      "fields": [
+        "body.goals",
+        "body.success",
+        "sources"
+      ],
+      "before": {
+        "id": "arkigo",
+        "type": "system",
+        "title": "ArkiGo",
+        "summary": "AI 维护一份可核对的项目设计，人用离线地图查看系统路线图。",
+        "parent": null,
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "assumptions": [
+            "运行命令需要 Node.js 22 或以上及 Ajv；日常使用无构建步骤",
+            "浏览器打开同目录的 index.html，引用的本地媒体随资产目录一起交付"
+          ],
+          "audience": [
+            "用 AI 编程的个人和小团队，项目可以从一个想法或已有代码开始",
+            "需要按规则实现、定位代码并回写进度的 AI 编程助手"
+          ],
+          "goals": [
+            "让需求、模块、流程、规则、数据、接口、界面、验收和决策持续留在一份设计里",
+            "把人的判断、AI 的建议和可核对的文件依据留给下一次开发"
+          ],
+          "scopeIn": [
+            "从想法或现有项目建档",
+            "管理内容、版本和依据，按模块取开工材料",
+            "以离线路线图阅读同一份设计"
+          ],
+          "scopeOut": [
+            "服务、数据库、账号、云同步和多人实时协同",
+            "自动扫描仓库、推导业务影响、运行测试或连接 AI 接口",
+            "浏览器直接编辑设计正文，或自动转换旧版格式"
+          ],
+          "success": [
+            "初次读者能说明项目做什么、有哪些模块以及一项修改怎样从讨论走到落地",
+            "AI 能从局部材料找到决定、约束、验收和依据",
+            "代码变化后可以定位待复查的记录，人做的决定可以回写"
+          ]
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 1、2 节"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-20 「ArkiGo 方案没问题，开工，许可证用MIT。我们的目标是让该Skill 可以在今后，打开AI时代的设计范式。」"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/SKILL.md",
+            "symbol": "分工、先看这次是哪种情况"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          }
+        ]
+      }
+    },
+    {
+      "op": "add",
+      "id": "reading.locate-addition"
+    },
+    {
+      "op": "add",
+      "id": "reading.locate-change"
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.locate-addition",
+        "to": "reading.context",
+        "type": "verifies"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.locate-addition",
+        "to": "reading.query",
+        "type": "verifies"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.locate-change",
+        "to": "reading.context",
+        "type": "verifies"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.locate-change",
+        "to": "reading.query",
+        "type": "verifies"
+      }
+    }
+  ]
+}
