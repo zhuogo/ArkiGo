@@ -22,10 +22,12 @@ export function evidenceFor(item, root, cache = new Map()) {
     result.push({ of: 'implementation', path: evidence.path, state,
       ...(evidence.symbol && { symbol: evidence.symbol }) });
   }
-  for (const source of item.sources ?? []) {
-    if (source.kind !== 'file') continue;
-    const state = isFile(containedFile(root, source.ref)) ? 'ok' : 'missing';
-    result.push({ of: 'source', path: source.ref, state, ...(source.symbol && { symbol: source.symbol }) });
+  for (const [of, sources] of [['source', item.sources], ['verification', item.verification?.evidence]]) {
+    for (const { kind, ref, symbol } of sources ?? []) {
+      if (kind !== 'file') continue;
+      const state = isFile(containedFile(root, ref)) ? 'ok' : 'missing';
+      result.push({ of, path: ref, state, ...(symbol && { symbol }) });
+    }
   }
   return result;
 }

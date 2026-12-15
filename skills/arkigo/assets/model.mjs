@@ -1,3 +1,5 @@
+import { implementable } from './acceptance.mjs';
+
 export const types = {
   system: '系统', actor: '角色', module: '模块', flow: '流程', rule: '规则',
   entity: '数据', interface: '接口', screen: '界面', acceptance: '验收', decision: '决策'
@@ -103,7 +105,7 @@ export function projectRelations(index, relations, container, cardIds) {
 }
 
 export function implementationState(object, evidence) {
-  if (!['module', 'flow', 'rule', 'entity', 'interface', 'screen'].includes(object.type)) return null;
+  if (!implementable.has(object.type)) return null;
   const stale = Object.hasOwn(evidence, object.id) && evidence[object.id].some((item) =>
     item.of === 'implementation' && ['changed', 'missing'].includes(item.state));
   return stale ? 'stale' : object.implementation?.status ?? 'unknown';

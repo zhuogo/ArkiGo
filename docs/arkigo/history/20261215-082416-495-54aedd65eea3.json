@@ -1,0 +1,3254 @@
+{
+  "format": "arkigo-change/1",
+  "at": "2026-12-15T08:24:16.495Z",
+  "by": "codex",
+  "reason": "登记验收关联、待复验和证据检查的实现位置，核对受影响的文件指纹并记录实际回归结果",
+  "base": "6c990d0ac551",
+  "result": "54aedd65eea3",
+  "changes": [
+    {
+      "op": "update",
+      "id": "model",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model",
+        "type": "module",
+        "title": "设计协议与校验",
+        "summary": "用稳定对象和关系表达同一份设计，分开设计状态、实现依据与验收结果。",
+        "parent": "arkigo",
+        "group": "产品模块",
+        "order": 10,
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "boundaries": [
+            "只验证结构与已登记依据，业务完整性由人和 AI 核对"
+          ],
+          "responsibilities": [
+            "定义唯一受支持的设计格式",
+            "检查对象、树、流转、关系、引用及项目内路径",
+            "规范化内容并计算 rev"
+          ]
+        },
+        "notes": [
+          {
+            "text": "改字段、类型或兼容规则时，先读 [[model.design]]、[[model.objects]]、[[model.records]] 与 [[model.relations]]；同时检查 [[model.validation]]、规范化和 [[model.contract-tests]]。",
+            "title": "从哪里开工",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 2、4、6 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/design.mjs",
+            "symbol": "normalizeDesign"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/validate.mjs",
+            "symbol": "validateDesign"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:57:49.193Z",
+              "hash": "f56f76cb9ca708112ad82d6aa6c72a974dd4963c5c5406b1004fd7dc1a2e6de6",
+              "path": "skills/arkigo/scripts/lib/design.mjs",
+              "symbol": "normalizeDesign"
+            },
+            {
+              "checkedAt": "2026-11-20T14:57:49.193Z",
+              "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
+              "path": "skills/arkigo/scripts/lib/validate.mjs",
+              "symbol": "validateDesign"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.canonical",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model.canonical",
+        "type": "rule",
+        "title": "规范字节决定 rev",
+        "summary": "序列化同一内容得到同一字节；有序内容的换序会改变 rev。",
+        "parent": "model",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "constraint": "用 UTF-8、LF、两空格缩进和一个末尾换行，固定顶层与对象键；对象按 ID，关系按 from/type/to；可选空字符串与空数组省略，其余数组保持原顺序。rev 取完整 SHA-256 前 12 位十六进制，文件内无 revision。",
+          "when": "程序写设计、计算修订或比较文件时"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4.1、4.7 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/design.mjs",
+            "symbol": "normalizeDesign、serializeDesign、revision"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "f56f76cb9ca708112ad82d6aa6c72a974dd4963c5c5406b1004fd7dc1a2e6de6",
+              "path": "skills/arkigo/scripts/lib/design.mjs",
+              "symbol": "normalizeDesign、serializeDesign、revision"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.contract-tests",
+      "fields": [
+        "verification.checkedAt",
+        "verification.note"
+      ],
+      "before": {
+        "id": "model.contract-tests",
+        "type": "acceptance",
+        "title": "模型约束与序列化回归",
+        "summary": "十种对象、六种说明块和九种关系可读取，坏结构和坏引用分开报告。",
+        "parent": "model",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "given": [
+            "基于有效的小店设计和有意构造的无效变体"
+          ],
+          "then": [
+            "十种对象、六种说明块和九种关系可读取，坏结构和坏引用分开报告。",
+            "流程、树、状态、路径和关系错误有诊断，序列化保留业务数组顺序。"
+          ],
+          "when": "运行 npm run test:core，检查格式和约束用例"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4、6 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/core/format.test.mjs",
+            "symbol": "格式、语义检查与规范化用例"
+          }
+        ],
+        "verification": {
+          "checkedAt": "2026-11-20T15:14:25.556Z",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/core/format.test.mjs"
+            }
+          ],
+          "note": "npm run test:core，98 项通过。",
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.design",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model.design",
+        "type": "entity",
+        "title": "设计文件",
+        "summary": "顶层有项目身份、对象与关系，内容指纹 rev 从规范化字节计算。",
+        "parent": "model",
+        "order": 10,
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "fields": [
+            {
+              "description": "arkigo/2，唯一可用协议。",
+              "name": "format",
+              "required": true,
+              "type": "常量"
+            },
+            {
+              "description": "项目 ID，1–64 字符，小写字母或数字开头，其余可用连字符。",
+              "name": "id",
+              "required": true,
+              "type": "字符串"
+            },
+            {
+              "description": "项目名，界面标题。",
+              "name": "title",
+              "required": true,
+              "type": "字符串"
+            },
+            {
+              "description": "内容与归属树。",
+              "name": "objects",
+              "required": true,
+              "type": "对象数组"
+            },
+            {
+              "description": "跨对象与步骤的有向语义。",
+              "name": "relations",
+              "required": true,
+              "type": "关系数组"
+            }
+          ],
+          "ownership": "change 全量校验后写入；命令与页面读取同一份内容。"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4.1、4.2 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/schemas/design-v2.schema.json",
+            "symbol": "顶层、definitions.object 和各类型 body"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/design.mjs",
+            "symbol": "normalizeDesign、serializeDesign、revision"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+              "path": "skills/arkigo/schemas/design-v2.schema.json",
+              "symbol": "顶层、definitions.object 和各类型 body"
+            },
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "f56f76cb9ca708112ad82d6aa6c72a974dd4963c5c5406b1004fd7dc1a2e6de6",
+              "path": "skills/arkigo/scripts/lib/design.mjs",
+              "symbol": "normalizeDesign、serializeDesign、revision"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.markup",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model.markup",
+        "type": "rule",
+        "title": "内容使用有限标记",
+        "summary": "正文和说明只识别粗体、行内代码与对象引用，图片从设计资产目录加载。",
+        "parent": "model",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "constraint": "正文与说明支持粗体、行内代码与对象和流程步骤引用，其他字符串不按 HTML 或脚本执行。地图卡片会对标题和摘要做纯文本投影，详情标题也如此；查找和清单里的标题保留原文。",
+          "when": "呈现正文或说明时"
+        },
+        "notes": [
+          {
+            "columns": [
+              "说明块",
+              "字段"
+            ],
+            "rows": [
+              [
+                "text",
+                "text"
+              ],
+              [
+                "list",
+                "items、ordered"
+              ],
+              [
+                "table",
+                "columns、rows"
+              ],
+              [
+                "code",
+                "text、lang"
+              ],
+              [
+                "image",
+                "path、caption"
+              ],
+              [
+                "callout",
+                "tone（info 或 warn）、text"
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "text": "块可带 title。图片和 screen.media 的路径相对设计下的 assets。引用使用双方括号包住 ID，可在竖线后指定显示文字；流程步骤在对象 ID 后用井号接步骤 ID。仅在行内代码和代码块中展示字面用法时，要留意校验器对文本的引用扫描。",
+            "type": "text"
+          },
+          {
+            "text": "标题和摘要的处理在不同读法中有差异，统一口径见 [[model.title-markup]]。",
+            "tone": "warn",
+            "type": "callout"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 2、4.4 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/inline.mjs",
+            "symbol": "references、strings"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/details.js",
+            "symbol": "内容块和正文呈现"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/markdown.mjs",
+            "symbol": "prose、objectMarkdown"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T08:59:32.639Z",
+              "hash": "4fa2067851f942190ea0d166486cc30973a490fd71ea51163649a1cf33a6b915",
+              "path": "skills/arkigo/scripts/lib/inline.mjs",
+              "symbol": "references、strings"
+            },
+            {
+              "checkedAt": "2026-11-21T08:59:32.639Z",
+              "hash": "0e6a8c335b6fe54ce1e877f1517893387da983fe352d308da8aa8258a66834f0",
+              "path": "skills/arkigo/assets/graph.js",
+              "symbol": "graphCard"
+            },
+            {
+              "checkedAt": "2026-11-21T08:59:32.639Z",
+              "hash": "71ba7b8c390a3d252a3fdd84becae6bc2fda076280142ddc108487e1c43d8228",
+              "path": "skills/arkigo/assets/details.js",
+              "symbol": "renderDetails、inlinePlain"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.objects",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model.objects",
+        "type": "entity",
+        "title": "十类设计对象",
+        "summary": "每个对象用稳定 ID、归属、结构化正文和出处说明一项设计。",
+        "parent": "model",
+        "order": 20,
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "fields": [
+            {
+              "description": "1–64 字符。小写字母或数字开头，可含点、下划线和连字符。重命名、移动保持 ID。",
+              "name": "id",
+              "required": true,
+              "type": "字符串"
+            },
+            {
+              "description": "标题非空且最长 80 字符，摘要最长 300，超过 90 有提醒。",
+              "name": "type, title, summary",
+              "required": true,
+              "type": "枚举和字符串"
+            },
+            {
+              "description": "形成单根树；分区和同层阅读顺序可选。",
+              "name": "parent, group, order",
+              "required": true,
+              "type": "ID 或空、字符串、数值"
+            },
+            {
+              "description": "proposed、accepted、retired；user、ai、code、doc。两组独立。",
+              "name": "status, origin",
+              "required": true,
+              "type": "枚举"
+            },
+            {
+              "description": "按类型的正文、补充内容块和出处。",
+              "name": "body, notes, sources",
+              "required": true,
+              "type": "对象与可选数组"
+            },
+            {
+              "description": "各自的适用类型、状态及证据见实现与验收记录。",
+              "name": "implementation, verification",
+              "type": "可选对象"
+            }
+          ],
+          "ownership": "AI 提供对象和依据，程序通过修改项校验后存入设计。",
+          "stateTransitions": [
+            {
+              "from": "proposed",
+              "to": "accepted",
+              "when": "接受提议或为待定项记录选项"
+            },
+            {
+              "from": "proposed",
+              "to": "retired",
+              "when": "用户否决"
+            },
+            {
+              "from": "accepted",
+              "to": "retired",
+              "when": "用户明确作废"
+            }
+          ],
+          "states": [
+            {
+              "description": "等用户确认",
+              "name": "proposed"
+            },
+            {
+              "description": "已接受或来自既成事实",
+              "name": "accepted"
+            },
+            {
+              "description": "已否决或作废，保留记录",
+              "name": "retired"
+            }
+          ]
+        },
+        "notes": [
+          {
+            "columns": [
+              "类型",
+              "正文表达"
+            ],
+            "rows": [
+              [
+                "system",
+                "用户、目标、范围内外、成功标准、假设。唯一树根。"
+              ],
+              [
+                "actor",
+                "角色说明和目标。"
+              ],
+              [
+                "module",
+                "职责、边界、输入、输出。"
+              ],
+              [
+                "flow",
+                "触发、前置条件、非空 steps、start、非空 ends、transitions。步骤有 id、标题、动作，可写角色、输入输出和失败处理；流转写 from、to、条件。"
+              ],
+              [
+                "rule",
+                "约束必填，可写适用时机、例外、理由。"
+              ],
+              [
+                "entity",
+                "字段、状态、状态流转、写入方和保留策略。字段有名称、类型、必填与说明。"
+              ],
+              [
+                "interface",
+                "调用签名必填；可写 http、event、function、cli、other 及请求、响应、错误、调用权限。"
+              ],
+              [
+                "screen",
+                "路由、用途、控件、界面状态、目录内媒体。"
+              ],
+              [
+                "acceptance",
+                "可选 given、when、非空 then。"
+              ],
+              [
+                "decision",
+                "问题必填，选项含标题和说明。chosen 是从零开始的下标；未定可空或省略，结论可记理由、人、时间。"
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "text": "出处可为项目相对文件、外部文档名称与章节、带日期的用户原话或 URL。文件项的 symbol 用于定位函数、类、章节等。",
+            "title": "出处",
+            "type": "text"
+          },
+          {
+            "text": "同层排序有显式 order 时按数字比较；省略时，命令按 0 处理，浏览器把未指定项排到已指定项之后。混用时两者顺序可能不同。",
+            "title": "省略排序值",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4.2–4.4 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/schemas/design-v2.schema.json",
+            "symbol": "顶层、definitions.object 和各类型 body"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/validate.mjs",
+            "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+              "path": "skills/arkigo/schemas/design-v2.schema.json",
+              "symbol": "顶层、definitions.object 和各类型 body"
+            },
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
+              "path": "skills/arkigo/scripts/lib/validate.mjs",
+              "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.records",
+      "fields": [
+        "implementation.evidence",
+        "notes"
+      ],
+      "before": {
+        "id": "model.records",
+        "type": "entity",
+        "title": "实现依据与验收结果",
+        "summary": "设计是否被接受、代码是否做到和测试是否通过分别记录。",
+        "parent": "model",
+        "order": 40,
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "fields": [
+            {
+              "description": "planned、partial、implemented。字段缺省为未核对。只适用于模块、流程、规则、数据、接口、界面。",
+              "name": "implementation.status",
+              "type": "枚举"
+            },
+            {
+              "description": "每项有项目相对 path、可选 symbol，由程序登记 SHA-256 和 checkedAt。",
+              "name": "implementation.evidence",
+              "type": "文件数组"
+            },
+            {
+              "description": "部分实现时必须说明缺口。已有或部分实现必须有文件依据。",
+              "name": "implementation.note",
+              "type": "字符串"
+            },
+            {
+              "description": "仅验收对象。执行后登记 passed 或 failed、时间、说明和证据。验收正文或验证的门槛等实质变化后自动转为 stale（待复验），保留原记录和历史，重新执行后才可替换。",
+              "name": "verification",
+              "type": "验收记录"
+            }
+          ],
+          "ownership": "AI 读过实现后用 implement 登记，重读确认后用 confirm-evidence；执行验收后用 verify 修改项回写。",
+          "stateTransitions": [
+            {
+              "from": "未核对",
+              "to": "已实现",
+              "when": "人工核对后用 implement 回写"
+            },
+            {
+              "from": "已实现",
+              "to": "需复查",
+              "when": "实现依据缺失或文件指纹变动"
+            },
+            {
+              "from": "需复查",
+              "to": "已实现",
+              "when": "重新核对并刷新依据且仍成立"
+            }
+          ],
+          "states": [
+            {
+              "name": "未核对"
+            },
+            {
+              "name": "待实现"
+            },
+            {
+              "name": "部分实现"
+            },
+            {
+              "name": "已实现"
+            },
+            {
+              "description": "文件变化或缺失时派生显示",
+              "name": "需复查"
+            }
+          ]
+        },
+        "notes": [
+          {
+            "text": "需复查是查询时计算的结果。代码文件缺失或内容变动，不会自动改写已登记的实现情况。模块不汇总下级状态；已实现表示已读过并核对范围内的行为，验收需另外执行和记录。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4.6 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+            "symbol": "evidenceFor、stampEvidence、implementationState"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/operations.mjs",
+            "symbol": "modifyImplementation、apply"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+              "path": "skills/arkigo/scripts/lib/evidence.mjs",
+              "symbol": "evidenceFor、stampEvidence、implementationState"
+            },
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+              "path": "skills/arkigo/scripts/lib/operations.mjs",
+              "symbol": "modifyImplementation、apply"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.relations",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model.relations",
+        "type": "entity",
+        "title": "有向关系",
+        "summary": "对象或步骤作为端点，同一方向和类型的端点组合只保留一条。",
+        "parent": "model",
+        "order": 30,
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "fields": [
+            {
+              "description": "对象 ID，或流程 ID 后跟 #步骤 ID。",
+              "name": "from, to",
+              "required": true,
+              "type": "端点"
+            },
+            {
+              "description": "决定方向、端点限制和页面呈现。",
+              "name": "type",
+              "required": true,
+              "type": "枚举"
+            },
+            {
+              "description": "关系短标签与生效条件，relates 必须给 label。",
+              "name": "label, when",
+              "type": "字符串"
+            }
+          ],
+          "ownership": "由 AI 按实际行为连接，归属另用 parent。"
+        },
+        "notes": [
+          {
+            "columns": [
+              "类型",
+              "方向和限制"
+            ],
+            "rows": [
+              [
+                "depends_on",
+                "依赖者 → 被依赖方"
+              ],
+              [
+                "calls",
+                "调用方 → 被调用方"
+              ],
+              [
+                "reads",
+                "读方 → 数据"
+              ],
+              [
+                "writes",
+                "写方 → 数据"
+              ],
+              [
+                "governed_by",
+                "受约束对象或步骤 → 规则"
+              ],
+              [
+                "verifies",
+                "验收 → 验证对象或步骤"
+              ],
+              [
+                "blocks",
+                "未决事项 → 阻塞对象或步骤"
+              ],
+              [
+                "uses",
+                "角色 → 使用的对象或步骤"
+              ],
+              [
+                "relates",
+                "其他联系，标签交代语义"
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "text": "验收优先使用明确的 verifies。缺少时按明确的父对象自动关联，读旧设计也生效，不改原始数据。归属不明时提醒补关系。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4.5 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/schemas/design-v2.schema.json",
+            "symbol": "顶层、definitions.object 和各类型 body"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/validate.mjs",
+            "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+              "path": "skills/arkigo/schemas/design-v2.schema.json",
+              "symbol": "顶层、definitions.object 和各类型 body"
+            },
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
+              "path": "skills/arkigo/scripts/lib/validate.mjs",
+              "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "model.validation",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "model.validation",
+        "type": "rule",
+        "title": "结构错误阻止写入",
+        "summary": "检查结构、归属、流转、关系、来源路径、图片和结果记录。",
+        "parent": "model",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "constraint": "先用 Ajv 检查结构，结构通过后检查语义。错误携带 code、对象 id 和字段路径；失败退出 1 并保留原内容。",
+          "when": "加载或写入设计时"
+        },
+        "notes": [
+          {
+            "columns": [
+              "类别",
+              "检查内容"
+            ],
+            "rows": [
+              [
+                "结构、树与 ID",
+                "格式、字段、类型、重复 ID、父节点存在、单系统根、父链无环。"
+              ],
+              [
+                "关系",
+                "端点存在、端点类型、三元组唯一、relates 的 label。"
+              ],
+              [
+                "流程",
+                "步骤 ID 唯一，入口、出口和流转属于本流程，全部步骤从起点可达，非终点有出口，多出口全有条件，角色类型正确。"
+              ],
+              [
+                "引用",
+                "对象和步骤引用存在；删除后要处理仍存在的引用。"
+              ],
+              [
+                "实现、验收与选择",
+                "记录的字段、适用类型、必填依据、部分实现说明，选项下标不越界。"
+              ],
+              [
+                "证据路径和媒体",
+                "路径是项目或 assets 内的相对文件，不允许出界（包括符号链接）；图片必须存在，implement 登记时依据文件也必须存在。"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 6 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/validate.mjs",
+            "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/schemas/design-v2.schema.json",
+            "symbol": "顶层、definitions.object 和各类型 body"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
+              "path": "skills/arkigo/scripts/lib/validate.mjs",
+              "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+            },
+            {
+              "checkedAt": "2026-11-20T14:59:35.860Z",
+              "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+              "path": "skills/arkigo/schemas/design-v2.schema.json",
+              "symbol": "顶层、definitions.object 和各类型 body"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "practice",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "practice",
+        "type": "module",
+        "title": "使用闭环与分发",
+        "summary": "指导 AI 从想法或代码建档，在开发前后与用户来回核对，并提供可复制安装包。",
+        "parent": "arkigo",
+        "group": "产品模块",
+        "order": 50,
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "boundaries": [
+            "AI 负责内容和判断，程序不替用户决策",
+            "包供技能客户端安装，离线页面交给人阅读"
+          ],
+          "responsibilities": [
+            "提供按任务选读的指引、版本检查和独立安装",
+            "维护开工、回写、复查和对话协作约定"
+          ]
+        },
+        "notes": [
+          {
+            "text": "改使用闭环时读 [[practice.start]]、[[practice.develop]]。固定文本见 [[practice.ai-text]]。涉及分发时核对 [[practice.install]]、[[practice.version]] 和 [[practice.install-test]]。",
+            "title": "从哪里开工",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 1、2、9、11 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/SKILL.md",
+            "symbol": "分工、先看这次是哪种情况"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/install.mjs",
+            "symbol": "install"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/version.mjs",
+            "symbol": "version"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "13406dc12db408fde2de3f4f8d0272b45731e9e113d80889b830c9534e1955b5",
+              "path": "skills/arkigo/SKILL.md",
+              "symbol": "分工、先看这次是哪种情况"
+            },
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "ad87dab2fd8c0f6fd8c1543e22a4ffa2de6b0b10f77f5f5f46a5700027d149c2",
+              "path": "skills/arkigo/scripts/commands/install.mjs",
+              "symbol": "install"
+            },
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "fe6ffea43ddc1c64d1396e4070cee2b923f1744b02ecf5b62b380bca708a220f",
+              "path": "skills/arkigo/scripts/commands/version.mjs",
+              "symbol": "version"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "practice.ai-text",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "practice.ai-text",
+        "type": "rule",
+        "title": "交给 AI 的说明逐字保持",
+        "summary": "项目规则与开工材料的开头使用固定文本。",
+        "parent": "practice",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "constraint": "保留固定原文，只替换目录、版本、对象、选项和理由等占位符。技能指引与这些文字的措辞由用户指定的作者定稿。",
+          "when": "生成项目规则或开工 Markdown 时"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 11.1、11.2、11.3 节"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-20 「像提示词，这种关键的信息，你可以亲自写」。交给另一个 AI 执行的文字与技能指引定稿后逐字使用。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/init.mjs",
+            "symbol": "rules、updateRules"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/context.mjs",
+            "symbol": "prelude"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "187e0f4beb48e3e4487a4e29cbcf8ff1a2bb348ff15cddc70b560be0172725c1",
+              "path": "skills/arkigo/scripts/commands/init.mjs",
+              "symbol": "rules, updateRules"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+              "path": "skills/arkigo/scripts/commands/context.mjs",
+              "symbol": "prelude"
+            }
+          ],
+          "note": "现有项目规则末句的「和」与总纲原文「或」有差异，见 practice.init-wording。",
+          "status": "partial"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "practice.code-boundary",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "practice.code-boundary",
+        "type": "rule",
+        "title": "维护命令、模型与浏览器的边界",
+        "summary": "入口只解析和分发，共用文件与校验逻辑独立，浏览器只消费生成时快照。",
+        "parent": "practice",
+        "status": "accepted",
+        "origin": "doc",
+        "body": {
+          "constraint": "命令处理器分文件，模型、路径、锁、修改项、查询及依据核对在共享代码。页面生成器接收已校验的数据；运行时、样式与排版在 assets，Schema 单独维护。源码一行最多 120 字符，不留注释掉的代码、不用的导出、调试输出和临时文件。",
+          "when": "维护仓库源码时"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 2、9 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/arkigo.mjs",
+            "symbol": "入口分发"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/page.mjs",
+            "symbol": "buildPage"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "c08fefadc518fcf668ba50159855fb332fd2d53e49ecd0f783e4447cce502fdc",
+              "path": "skills/arkigo/scripts/arkigo.mjs",
+              "symbol": "入口分发"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+              "path": "skills/arkigo/scripts/page.mjs",
+              "symbol": "buildPage"
+            }
+          ],
+          "note": "各模块边界已落地；现有源码有超过 120 字符的行，代码风格需要审阅。",
+          "status": "partial"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "practice.develop",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "practice.develop",
+        "type": "flow",
+        "title": "从开工材料到实现回写",
+        "summary": "开发前取范围，写完登记代码位置和实际验收，代码变化后复查依据。",
+        "parent": "practice",
+        "status": "accepted",
+        "origin": "doc",
+        "body": {
+          "ends": [
+            "record"
+          ],
+          "start": "read",
+          "steps": [
+            {
+              "action": "AI 用 query 找 ID，以 context 读规则、接口、验收和决定。",
+              "actor": "assistant",
+              "failure": "材料不足则续读；被未决项挡住时交给用户，继续不受影响的工作。",
+              "id": "read",
+              "title": "读取材料"
+            },
+            {
+              "action": "按明确要求改设计再开工；AI 提议等待拍板。",
+              "actor": "assistant",
+              "id": "align",
+              "title": "对齐方案"
+            },
+            {
+              "action": "AI 按规则写代码并执行验收。",
+              "actor": "assistant",
+              "failure": "未运行保持未验证，失败记录实际结果。",
+              "id": "code",
+              "title": "实现和验证"
+            },
+            {
+              "action": "AI 用 change 的 implement 和 verify 修改项回写，代码再变时复查。",
+              "actor": "assistant",
+              "id": "record",
+              "title": "回写记录"
+            }
+          ],
+          "transitions": [
+            {
+              "from": "read",
+              "to": "align"
+            },
+            {
+              "from": "align",
+              "to": "code"
+            },
+            {
+              "from": "code",
+              "to": "record"
+            }
+          ],
+          "trigger": "用户要求改功能或继续开发。"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 1、4.6、11.1 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/SKILL.md",
+            "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/references/loop.md",
+            "symbol": "写代码之前、写完代码之后、用户确认之后"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "eb7c35c6766d5474f5c976a206be2ab1e85f55345f6f1d160a8d3a77652c9d57",
+              "path": "skills/arkigo/references/loop.md",
+              "symbol": "写代码之前、写完代码之后、用户确认之后"
+            },
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "13406dc12db408fde2de3f4f8d0272b45731e9e113d80889b830c9534e1955b5",
+              "path": "skills/arkigo/SKILL.md",
+              "symbol": "分工、先看这次是哪种情况"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "practice.provenance",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "practice.provenance",
+        "type": "rule",
+        "title": "事实、建议和用户决定各有出处",
+        "summary": "按已有材料建档，提议需要拍板，未知的问题单独联到受影响对象。",
+        "parent": "practice",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "constraint": "明确要求记 user/accepted；代码和文档既成事实记 code 或 doc/accepted 并带出处；建议记 ai/proposed。未知会改变做法时用有选项的决定关联受影响对象。代码与文档冲突时记录现状与两边出处，交用户选择。",
+          "when": "AI 写入或核对设计时"
+        },
+        "notes": [
+          {
+            "text": "先读入口、协议和真实调用，再按职责分块。来源说明内容从何处读来，实现依据说明在哪里做到了。尚未阅读的部分标出范围。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 1、2 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/SKILL.md",
+            "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/references/existing-system.md",
+            "symbol": "三种信息分开记、步骤"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "13406dc12db408fde2de3f4f8d0272b45731e9e113d80889b830c9534e1955b5",
+              "path": "skills/arkigo/SKILL.md",
+              "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
+            },
+            {
+              "checkedAt": "2026-11-21T10:31:09.923Z",
+              "hash": "34c2137b35841cc8cb43b7ec50a3a226aefdb3b519f9b1cd92422ca3bfc93acc",
+              "path": "skills/arkigo/references/existing-system.md",
+              "symbol": "三种信息分开记、步骤"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading",
+        "type": "module",
+        "title": "查设计与核对依据",
+        "summary": "按目标取开工材料或导出文档；列出提示、差异和需要复查的文件。",
+        "parent": "arkigo",
+        "group": "产品模块",
+        "order": 30,
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "boundaries": [
+            "不扫描仓库推断业务",
+            "指纹变化提示复查，是否符合设计由 AI 判断"
+          ],
+          "responsibilities": [
+            "按范围查询和分页",
+            "以固定顺序组织开工材料",
+            "展示历史与快照差异",
+            "核对依据文件并导出 Markdown"
+          ]
+        },
+        "notes": [
+          {
+            "text": "改读取时先看 [[reading.cli]] 的预算与退出码，再查具体接口。[[reading.context]] 说明采集深度和续读；如果省略清单有内容，用 context 的更高预算，或按其中的对象 ID 查询。",
+            "title": "从哪里开工",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 6、7、7.2 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/query.mjs",
+            "symbol": "query"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/context.mjs",
+            "symbol": "context"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+            "symbol": "designEvidence"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T14:57:49.193Z",
+              "hash": "0f1ca2743813565008c3881357b27d5cf3342cc7635ebbe4d9e5d4ae5a3ab5db",
+              "path": "skills/arkigo/scripts/commands/query.mjs",
+              "symbol": "query"
+            },
+            {
+              "checkedAt": "2026-11-20T14:57:49.193Z",
+              "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+              "path": "skills/arkigo/scripts/commands/context.mjs",
+              "symbol": "context"
+            },
+            {
+              "checkedAt": "2026-11-20T14:57:49.193Z",
+              "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+              "path": "skills/arkigo/scripts/lib/evidence.mjs",
+              "symbol": "designEvidence"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.acceptance-tests",
+      "fields": [
+        "verification"
+      ],
+      "before": {
+        "id": "reading.acceptance-tests",
+        "type": "acceptance",
+        "title": "验收变更、归属与文件回归",
+        "summary": "标准变更后不可沿用通过，模块和验收自身能找到结果及缺失文件。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "given": [
+            "门槛 100、实测 149 已通过的验收，以及缺少 verifies 的模块验收。"
+          ],
+          "then": [
+            "旧结果标待复验并保留历史，实测 149 未达 150，复验失败。",
+            "明确归属自动关联，孤立或歧义提示，相关验收和验收自身可查。",
+            "验收文件缺失可定位，严格检查失败，文字和网址不当文件检查。"
+          ],
+          "when": "提高门槛至 150，检查 CLI、导出和离线页面，再按新标准回写实测结果。"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.check",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading.check",
+        "type": "interface",
+        "title": "check 列设计提醒",
+        "summary": "检查目标自身、下级和相关验收，提示待复验、归属不明和文件缺失等问题。严格模式有提醒即返回 1。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "kind": "cli",
+          "signature": "check [--under <ID>] [--strict]"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 6、7 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/check.mjs",
+            "symbol": "check"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/warnings.mjs",
+            "symbol": "warningsFor"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "c33413b4afe3e8a036e5970f0f3967e77050006495d693366ea7a7d8de125f80",
+              "path": "skills/arkigo/scripts/commands/check.mjs",
+              "symbol": "check"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "c4f8f220a975228807a08b9b0a7fdfbcf4266241feec0afc33b96c0aaecfa23c",
+              "path": "skills/arkigo/scripts/lib/warnings.mjs",
+              "symbol": "warningsFor"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.context",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading.context",
+        "type": "interface",
+        "title": "context 取开工材料",
+        "summary": "限定 Markdown 字节数，给 AI 目标、规则、验收、相关数据和代码位置。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "kind": "cli",
+          "signature": "context <ID> [--max-bytes <字节数>]"
+        },
+        "notes": [
+          {
+            "columns": [
+              "段落顺序",
+              "采集范围"
+            ],
+            "rows": [
+              [
+                "1. 目标对象",
+                "目标的完整内容。"
+              ],
+              [
+                "2. 树中位置、项目目标与范围",
+                "祖先路径，以及系统目标和范围。"
+              ],
+              [
+                "3. 直接下级",
+                "每个直接下级的标题、ID 和摘要。"
+              ],
+              [
+                "4. 相关规则",
+                "目标及各层下级的 governed_by 目标，步骤端点归到所属流程。"
+              ],
+              [
+                "5. 相关验收",
+                "目标下的验收和验证目标或各层下级的验收，去重并带结果。验收本身作为目标时直接展示。"
+              ],
+              [
+                "6. 数据与接口",
+                "从目标发出的 reads、writes、calls 中符合类型的对象，以及直接下级接口和被调用的目标接口。"
+              ],
+              [
+                "7. 双向依赖",
+                "与目标直接相连的 depends_on 另一端摘要。"
+              ],
+              [
+                "8. 未决问题",
+                "blocks 直接指向目标的未决项。"
+              ],
+              [
+                "9. 实现情况与依据",
+                "目标及已收进材料的对象，列状态、说明、路径、符号和复查状态。"
+              ],
+              [
+                "10. 省略清单",
+                "报告被压缩或省掉的项目和取回命令。"
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "text": "预算不足时依次缩减依赖摘要、下级摘要、数据和接口字段，按块截短目标说明，然后整条移走规则、验收和未决问题。再改清单为数量，必要时继续删辅助段落、缩短目标正文；极端输入退到标题或摘要加字段取回命令。",
+            "type": "text"
+          },
+          {
+            "lang": "markdown",
+            "text": "# 开工材料：{对象标题}\n\n这是设计里「{对象标题}」（`{对象id}`）及其相关内容，取自设计版本 `{rev}`。实现时以其中的规则和验收为准；标为未决的问题由用户决定，不要自行选择；这里没有列出的内容见末尾的省略清单。写完代码后用 `change` 回写实现情况和验收结果。",
+            "title": "交给 AI 的开头",
+            "type": "code"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 7.2、11.2 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/context.mjs",
+            "symbol": "context"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/context-budget.mjs",
+            "symbol": "fitContext、fieldCommand"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/markdown.mjs",
+            "symbol": "objectMarkdown、prose"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+              "path": "skills/arkigo/scripts/commands/context.mjs",
+              "symbol": "context"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "16d3c8564afb2f61cefc7453f86414aa165166d2b01f0fcdf8d23ce205c9a906",
+              "path": "skills/arkigo/scripts/lib/context-budget.mjs",
+              "symbol": "fitContext、fieldCommand"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "aab104cc26bacad82bef03036549682cc8dcf2f4a764e0966e8e83dae467c1b8",
+              "path": "skills/arkigo/scripts/lib/markdown.mjs",
+              "symbol": "objectMarkdown、prose"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.diagnostics",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading.diagnostics",
+        "type": "rule",
+        "title": "检查提示只指出可见缺口",
+        "summary": "程序给提示和定位，不给设计评分或替作者判断是否完整。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "constraint": "提示包含代码、对象 ID 和一句说明。普通 check 和 change 不因提醒失败；check --strict 有提醒时以 1 返回。",
+          "when": "check 或 change 报告提醒时"
+        },
+        "notes": [
+          {
+            "columns": [
+              "代码",
+              "含义"
+            ],
+            "rows": [
+              [
+                "SYSTEM_INCOMPLETE",
+                "系统缺用户、目标或范围。"
+              ],
+              [
+                "THIN_MODULE",
+                "模块没有职责也没有下级。"
+              ],
+              [
+                "FLOW_NO_FAILURE",
+                "流程没有一步写失败处理。"
+              ],
+              [
+                "RULE_NO_ACCEPTANCE",
+                "规则没有验收指向它。"
+              ],
+              [
+                "ACCEPTED_BUT_BLOCKED",
+                "已接受对象连到一个未决阻塞。"
+              ],
+              [
+                "OPEN_DECISION",
+                "待定项没有选项结论。"
+              ],
+              [
+                "SUMMARY_LONG",
+                "摘要超过 90 字符。"
+              ],
+              [
+                "NO_SOURCE",
+                "代码或文档来源缺出处。"
+              ],
+              [
+                "UNUSED_ENTITY / UNUSED_INTERFACE",
+                "没有关系指向该数据或接口。"
+              ],
+              [
+                "NOT_CHECKED",
+                "可实现对象没有实现记录。"
+              ],
+              [
+                "STALE_EVIDENCE",
+                "内容出处已缺失，或实现依据缺失、指纹变化。"
+              ],
+              [
+                "VERIFICATION_STALE",
+                "验收标准有变，原结果待复验。"
+              ],
+              [
+                "ACCEPTANCE_UNLINKED",
+                "验收归属不明或冲突，请明确指定 verifies。"
+              ],
+              [
+                "VERIFICATION_EVIDENCE_MISSING",
+                "验收引用的本地文件缺失，列出路径。"
+              ]
+            ],
+            "type": "table"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 6 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/warnings.mjs",
+            "symbol": "warningsFor"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/check.mjs",
+            "symbol": "check"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "c4f8f220a975228807a08b9b0a7fdfbcf4266241feec0afc33b96c0aaecfa23c",
+              "path": "skills/arkigo/scripts/lib/warnings.mjs",
+              "symbol": "warningsFor"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "c33413b4afe3e8a036e5970f0f3967e77050006495d693366ea7a7d8de125f80",
+              "path": "skills/arkigo/scripts/commands/check.mjs",
+              "symbol": "check"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.export",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading.export",
+        "type": "interface",
+        "title": "export md 导出文档",
+        "summary": "按文档顺序导出 Markdown，流程和状态图用 Mermaid。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "kind": "cli",
+          "signature": "export md [--under <ID>] [--out <项目内文件>]"
+        },
+        "notes": [
+          {
+            "text": "默认写 stdout；--out 只允许项目内路径，避免覆盖设计、历史和其他受保护文件，成功返回 JSON 回执。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 7、8.5 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/export.mjs",
+            "symbol": "exportCommand、document"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/markdown.mjs",
+            "symbol": "objectMarkdown、prose"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "b2c50bdf022da9c83a9bcd22845b574015e0e1bb766f63d4b315bf58d6bd4ac7",
+              "path": "skills/arkigo/scripts/commands/export.mjs",
+              "symbol": "exportCommand、document"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "aab104cc26bacad82bef03036549682cc8dcf2f4a764e0966e8e83dae467c1b8",
+              "path": "skills/arkigo/scripts/lib/markdown.mjs",
+              "symbol": "objectMarkdown、prose"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.query",
+      "fields": [
+        "implementation.evidence",
+        "notes"
+      ],
+      "before": {
+        "id": "reading.query",
+        "type": "interface",
+        "title": "query 查询设计",
+        "summary": "浏览两层索引、按条件筛选、全文搜索，或读一个对象及其一跳信息。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "kind": "cli",
+          "signature": "query [--id <ID> | --field <ID> <JSON 指针> | [--search <词>] [--type <类型>] [--status <状态>] [--implementation <状态>] [--under <ID>]]"
+        },
+        "notes": [
+          {
+            "text": "目录含 rev、各类型数量、未决数量和两层对象；--id 含 object、relation、child 三种条目。搜索不区分大小写，包含 ID、标题、摘要、正文、说明和证据，按命中字段列路径。实现筛选支持 planned、partial、implemented、unknown、stale。",
+            "type": "text"
+          },
+          {
+            "text": "JSON Pointer 用数组下标；大字段按 JSON 字符串分段，响应带 encoding: json，逐页顺序拼接后解析。--id 或 --field 与其他查询模式互斥。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 7 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/query.mjs",
+            "symbol": "query、filter、matches"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/output.mjs",
+            "symbol": "page、preview"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "0f1ca2743813565008c3881357b27d5cf3342cc7635ebbe4d9e5d4ae5a3ab5db",
+              "path": "skills/arkigo/scripts/commands/query.mjs",
+              "symbol": "query、filter、matches"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "c50da4acceb297d47644e907f659802aad76faa9ad46bcfb0f0e1e294406c6da",
+              "path": "skills/arkigo/scripts/lib/output.mjs",
+              "symbol": "page、preview"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.read-tests",
+      "fields": [
+        "verification.checkedAt",
+        "verification.note"
+      ],
+      "before": {
+        "id": "reading.read-tests",
+        "type": "acceptance",
+        "title": "有界读取、诊断、依据与导出回归",
+        "summary": "列表输出可分页，字节量有界；开工材料报告省略并能进一步读字段。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "given": [
+            "设计含长 Unicode 文本、关系和不同状态的文件依据"
+          ],
+          "then": [
+            "列表输出可分页，字节量有界；开工材料报告省略并能进一步读字段。",
+            "依据变化和缺失可定位，Git 范围、Markdown 导出与字段比较有独立场景。"
+          ],
+          "when": "运行 npm run test:core 和 npm run test:e2e，检查查询、上下文及证据用例"
+        },
+        "sources": [
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/core/read.test.mjs",
+            "symbol": "有界输出、查询、diff、context 和 Markdown"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/core/workflow.test.mjs",
+            "symbol": "Git 依据、历史、退出码"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/e2e/workflow.test.mjs",
+            "symbol": "回写与复查"
+          }
+        ],
+        "verification": {
+          "checkedAt": "2026-11-20T15:14:25.556Z",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/core/read.test.mjs"
+            },
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/core/workflow.test.mjs"
+            },
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+            }
+          ],
+          "note": "npm run test:core（98）与 npm run test:e2e（11）通过。",
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.review",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading.review",
+        "type": "flow",
+        "title": "代码变动后的复查",
+        "summary": "先定位依据变化，再由 AI 判断更新内容、刷新指纹或交用户决定。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "ends": [
+            "confirm",
+            "change",
+            "ask"
+          ],
+          "start": "verify",
+          "steps": [
+            {
+              "action": "AI 运行 verify，必要时用 --since 和 --offset/--limit。",
+              "actor": "assistant",
+              "failure": "有变化或缺失时退出 1，读 stderr 的清单。",
+              "id": "verify",
+              "title": "核对已知依据"
+            },
+            {
+              "action": "AI 用 query 核对对象，并阅读对应代码和符号。",
+              "actor": "assistant",
+              "id": "read",
+              "title": "重读依据与设计"
+            },
+            {
+              "action": "AI 用 confirm-evidence 重新登记核对时间与文件指纹。",
+              "actor": "assistant",
+              "id": "confirm",
+              "title": "刷新仍有效的依据"
+            },
+            {
+              "action": "AI 更新对象和依据；被删的实现可登记为待实现。",
+              "actor": "assistant",
+              "id": "change",
+              "title": "回写用户已批准的变化"
+            },
+            {
+              "action": "未经要求的行为偏差通过待定项交用户选择改代码或设计。",
+              "actor": "assistant",
+              "id": "ask",
+              "title": "交给用户决定差异"
+            }
+          ],
+          "transitions": [
+            {
+              "from": "verify",
+              "to": "read"
+            },
+            {
+              "from": "read",
+              "to": "confirm",
+              "when": "行为仍符合设计"
+            },
+            {
+              "from": "read",
+              "to": "change",
+              "when": "用户已批准变化"
+            },
+            {
+              "from": "read",
+              "to": "ask",
+              "when": "行为与设计不符且未获得决定"
+            }
+          ],
+          "trigger": "有人改动代码，或用户问设计和代码是否还对得上。"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 1、4.6、7.2 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+            "symbol": "designEvidence、gitChanges、implementationState"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/context.mjs",
+            "symbol": "context"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/references/loop.md",
+            "symbol": "代码变了之后"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+              "path": "skills/arkigo/scripts/lib/evidence.mjs",
+              "symbol": "designEvidence、gitChanges、implementationState"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+              "path": "skills/arkigo/scripts/commands/context.mjs",
+              "symbol": "context"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "eb7c35c6766d5474f5c976a206be2ab1e85f55345f6f1d160a8d3a77652c9d57",
+              "path": "skills/arkigo/references/loop.md",
+              "symbol": "代码变了之后"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "reading.verify",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "reading.verify",
+        "type": "interface",
+        "title": "verify 核对依据",
+        "summary": "逐条检查文件存在性和内容指纹，必要时限制范围或附加 Git 改动。",
+        "parent": "reading",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "kind": "cli",
+          "signature": "verify [--under <ID>] [--since <Git 引用>]"
+        },
+        "notes": [
+          {
+            "text": "实现证据核对指纹，sources 和 verification.evidence 的 file 核对项目内文件是否存在，文字和链接不查。--under 包括本节点、下级及验证它们的验收。列出验收状态，待复验时返回 1。",
+            "type": "text"
+          },
+          {
+            "text": "changed 或 missing 返回 1，EVIDENCE_STALE 与分页清单走 stderr。--since 标记指定提交以来的改动，兼顾工作区与未跟踪文件，并保留需要复查的条目。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 4.6、7 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/verify.mjs",
+            "symbol": "verify"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+            "symbol": "designEvidence、gitChanges、implementationState"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "610a602caa3acf698a95a842d8effbfa94f5c10e6d89a720e8cf18f910428306",
+              "path": "skills/arkigo/scripts/commands/verify.mjs",
+              "symbol": "verify"
+            },
+            {
+              "checkedAt": "2026-11-20T15:04:20.796Z",
+              "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+              "path": "skills/arkigo/scripts/lib/evidence.mjs",
+              "symbol": "designEvidence、gitChanges、implementationState"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer",
+        "type": "module",
+        "title": "离线路线图",
+        "summary": "把项目设计呈现为可分层浏览的路线图，提供流程、清单、详情和查找。",
+        "parent": "arkigo",
+        "group": "产品模块",
+        "order": 40,
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "boundaries": [
+            "浏览器只保存本地交互状态",
+            "项目设计由命令持久化，页面使用生成时的依据快照"
+          ],
+          "responsibilities": [
+            "生成可双击打开的静态路线图",
+            "提供层级导航、详情和查找",
+            "保存浏览器中的地图布局并支持导出"
+          ]
+        },
+        "notes": [
+          {
+            "text": "页面入口 [[viewer.build]] 装配浏览器资源。先读要改的界面对象和 [[viewer.navigation]]；离线、证据快照与发布约定见 [[viewer.offline]]，浏览器回归见 [[viewer.reading-tests]]。",
+            "title": "从哪里开工",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/page.mjs",
+            "symbol": "buildPage, inertJson"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/app.js",
+            "symbol": "drawNavigation, navigate, select"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/readings/map.js",
+            "symbol": "地图读法的 render"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+              "path": "skills/arkigo/scripts/page.mjs",
+              "symbol": "buildPage, inertJson"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+              "path": "skills/arkigo/assets/app.js",
+              "symbol": "drawNavigation, navigate, select"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
+              "path": "skills/arkigo/assets/readings/map.js",
+              "symbol": "地图读法的 render"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.build",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer.build",
+        "type": "interface",
+        "title": "buildPage 生成离线页",
+        "summary": "接收校验后的设计快照并返回 HTML 字符串，写入由调用方负责。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "kind": "function",
+          "signature": "buildPage({design, rev, layout, evidence, generatedAt, editor, projectRoot}) → HTML 字符串"
+        },
+        "notes": [
+          {
+            "text": "design 和 rev 属于同一次读取。layout 可为 null，evidence 按对象 ID 映射为 of、path、state，可用空对象。generatedAt 是生成时间，editor 可为 null、vscode、cursor，projectRoot 仅用于编辑器链接。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8、9 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/page.mjs",
+            "symbol": "buildPage、inertJson"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/render-page.mjs",
+            "symbol": "renderPage"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+              "path": "skills/arkigo/scripts/page.mjs",
+              "symbol": "buildPage, inertJson"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "5936aae3f94a564bd16b374bf73e827134e31a0b325ce3d72192db51a9a723b6",
+              "path": "skills/arkigo/scripts/lib/render-page.mjs",
+              "symbol": "renderPage, regeneratePage"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.detail",
+      "fields": [
+        "implementation.evidence",
+        "implementation.note",
+        "summary"
+      ],
+      "before": {
+        "id": "viewer.detail",
+        "type": "screen",
+        "title": "对象详情",
+        "summary": "模块详情聚焦作用和关联文件，其他对象保留结构化内容。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "elements": [
+            "模块详情显示模块作用与关联文件。作用取摘要和补充职责，文件合并实现依据与文件来源并按路径去重，保留符号与复制路径。有下级时，标题旁的箭头进入模块。",
+            "请求、响应、字段和错误用表格，数据展示状态图，验收按给定、当、那么排列，决策列选项与结论。支持媒体和六种说明块。",
+            "其他对象的下级按类型分组并标数量，可逐个打开。查看流程的动作在流程详情中。",
+            "其他对象详情按类型列关系；关系目标和行内引用可跳转。依据核对情况以图标显示，可复制文件路径。",
+            "生成时启用编辑器才提供编辑器链接。",
+            "详情标题区省略「已接受」标记。",
+            "模块详情列相关验收、结果和跳转。验收详情标明待复验和历史记录，显示本地验收文件的缺失状态。"
+          ],
+          "purpose": "了解模块的作用和关联文件，并查看其他对象的结构化详情。",
+          "route": "当前读法中的对象详情",
+          "states": [
+            "桌面详情从右侧滑入并覆盖画布，画布的位置和视口尺寸保持稳定。窄屏详情覆盖阅读区。隐藏滚动条，内容仍可滚动；键盘可关闭并恢复焦点，减少动态效果模式直接显示详情。"
+          ]
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8.3 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/details.js",
+            "symbol": "renderDetails、appendEvidence、bodyContent"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/app.js",
+            "symbol": "render、navigate、initialize"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/page.css",
+            "symbol": "主题、窄屏与减少动态效果"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 接手时读到的用户留言：文档没必要，文档应该是某个板块点击之后的详情"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户反馈右侧详情弹出时画布生硬左移，要求改进过渡和滚动条显示。"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求模块详情只聚焦模块作用和关联文件，方便 AI 定位。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "71ba7b8c390a3d252a3fdd84becae6bc2fda076280142ddc108487e1c43d8228",
+              "path": "skills/arkigo/assets/details.js",
+              "symbol": "renderDetails、appendModuleContent、evidenceRows"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+              "path": "skills/arkigo/assets/app.js",
+              "symbol": "paintDetail、enter"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
+              "path": "skills/arkigo/assets/page.css",
+              "symbol": "模块标题、文件列表和详情面板"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+              "path": "skills/arkigo/assets/camera.js",
+              "symbol": "focusWithoutMoving"
+            }
+          ],
+          "note": "模块详情展示模块作用与关联文件。摘要和补充职责合并呈现，文件按路径去重，保留符号、核对图标和复制操作。可进入的模块在标题旁显示箭头。详情覆盖画布，隐藏滚动条并保留滚动，打开时保留画布位置和缩放。",
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.flow",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer.flow",
+        "type": "screen",
+        "title": "流程",
+        "summary": "显示步骤图、条件、角色、失败提示及步骤级规则和验收。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "elements": [
+            "从地图上的流程卡片或详情里的「查看流程」进入，自动分层排列，起终点和角色用标记表达；地址不指向流程时列出可选流程。",
+            "分支线显示条件；步骤的失败处理、规则与验收数量可从步骤打开。",
+            "连线与箭头用可区分的颜色，关系和条件标签使用对应线色的半透明底。",
+            "连线离开和接入卡片时优先留出一段直线再转弯，空间紧时可提前转弯。",
+            "步骤图在各窗口宽度下保持相同的横向排版，可平移画布查看屏幕外的步骤。"
+          ],
+          "purpose": "读一件事从触发到结果怎样走。",
+          "route": "#/flow/<流程ID>",
+          "states": [
+            "没有流程时显示「暂无流程」；未进入时显示「选择流程」。"
+          ]
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8.2 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/readings/flow.js",
+            "symbol": "registerRead 的 render"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/layout.mjs",
+            "symbol": "layoutMap、layoutFlow"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/graph.js",
+            "symbol": "graphCard、renderGraph"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "f7a4b7878d9313aa73e9331fb5e602026bcd2b36830c4faea7577cfbdeb49ba8",
+              "path": "skills/arkigo/assets/readings/flow.js",
+              "symbol": "registerRead 的 render"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
+              "path": "skills/arkigo/assets/layout.mjs",
+              "symbol": "layoutFlow"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0e6a8c335b6fe54ce1e877f1517893387da983fe352d308da8aa8258a66834f0",
+              "path": "skills/arkigo/assets/graph.js",
+              "symbol": "graphCard、renderGraph"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "71ba7b8c390a3d252a3fdd84becae6bc2fda076280142ddc108487e1c43d8228",
+              "path": "skills/arkigo/assets/details.js",
+              "symbol": "renderDetails"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
+              "path": "skills/arkigo/assets/page.css",
+              "symbol": "连线和条件标签"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
+              "path": "skills/arkigo/assets/routing.mjs",
+              "symbol": "routeConnection、roundedPath"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+              "path": "skills/arkigo/assets/camera.js",
+              "symbol": "createCamera、resize"
+            }
+          ],
+          "note": "步骤图复用共享走线渲染。条件标签使用对应线色的半透明底。 首尾转弯优先与卡片保持距离。 步骤图在各窗口宽度下共用横向排版，可平移画布浏览。",
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.inventory",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer.inventory",
+        "type": "screen",
+        "title": "清单",
+        "summary": "用六类表格横向找规则、验收、决策、数据、接口或界面。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "elements": [
+            "按设计状态与所属模块筛选，选中一行打开对应详情。",
+            "从查找面板的「按类型列出全部」打开，可由顶栏路径回到地图。",
+            "窄屏保持表头和列布局，通过横向滚动浏览完整表格。"
+          ],
+          "purpose": "按结构化类别和状态查找设计。",
+          "route": "#/inventory/<对象ID>",
+          "states": [
+            "某类型为空或筛选无匹配时显示空结果。"
+          ]
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8.4 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/readings/inventory.js",
+            "symbol": "registerRead 的 render"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/inventory.mjs",
+            "symbol": "inventoryRows"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/directory.js",
+            "symbol": "createDirectory"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "7453e0d7a7025d2094f9a2ab0b208abdf30406ca7b26f95471a5183f0dfcbbd0",
+              "path": "skills/arkigo/assets/readings/inventory.js",
+              "symbol": "inventoryTable"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
+              "path": "skills/arkigo/assets/directory.js",
+              "symbol": "createDirectory"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0aadee68a0a2f758dee8f44ed327f69e50b937a22a30b88a0b7d44b86f2319d8",
+              "path": "skills/arkigo/assets/readings.css",
+              "symbol": ".inventory-results、.inventory-table"
+            }
+          ],
+          "note": "清单保留表头与表格列。窄屏可横向滚动清单结果，键盘可聚焦结果区后使用方向键。",
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.map",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer.map",
+        "type": "screen",
+        "title": "地图",
+        "summary": "按一层归属看卡片、分区和主要关系；选中一张卡片再看它的全部关系。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "elements": [
+            "系统和模块只显示直接下级。模块、流程、数据、接口、界面成卡；角色可以从查找或详情打开，本层没有别的卡片时才成卡。规则、验收和决策可通过顶栏查找打开，也可从其他对象详情的下级或关系打开。",
+            "主界面采用顶栏、画布和底栏。画布内禁止原生文本选取和拖拽，卡片拖动和画布平移由应用管理。",
+            "有实现依据且生成时全部核对一致的卡片显示带勾圆圈，其余显示虚线圆圈。",
+            "按分组或类型分区，按固定的画布宽度安排分区并排和换行。自动排版按主要关系分层，同一输入在不同窗口宽度下位置稳定，手动位置保存在浏览器并可导出。",
+            "关系合并到当前层可见卡片，标签可以打开原关系。连线采用圆滑转角，在卡片间选择较短的通路，可跨分区和不同归属分支。分区边框只作视觉分组，连线和标签可以跨过边框。线多于卡片时默认只画主要关系，选中后突出有关连线，同时保留其他主线和标签的可读性。 连线与箭头用可区分的颜色，关系和条件标签使用对应线色的半透明底。 连线离开和接入卡片时优先留出一段直线再转弯，空间紧时可提前转弯。",
+            "在宽屏和窄屏单击卡片均打开详情。模块详情的标题旁提供进入箭头，流程详情提供查看流程。双击和画布缩放导航也可进入，顶栏路径和缩小可返回。底栏提供缩放、适应、布局重置及导出。"
+          ],
+          "purpose": "项目负责人先看组成；维护者进入一个模块找流程、接口及关系。",
+          "route": "#/map/<对象ID>",
+          "states": [
+            "无卡片时显示空层，可以点击顶栏当前路径查看本层详情。",
+            "使用指针平移或拖动卡片时，画布边缘不显示焦点轮廓。"
+          ]
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8.1 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/readings/map.js",
+            "symbol": "registerRead 的 render"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/model.mjs",
+            "symbol": "indexDesign、projectRelations"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/layout.mjs",
+            "symbol": "layoutMap、layoutFlow"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/camera.js",
+            "symbol": "createCamera"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/app.js",
+            "symbol": "render、navigate、initialize"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 接手时读到的用户留言：1.0 更清晰；同意地图照 1.0 重画的方案（卡片正常大小，默认只画主线，选中再看其他关系）"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/graph.js",
+            "symbol": "graphCard, renderGraph"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/dom.js",
+            "symbol": "codeCheckMark"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/page.css",
+            "symbol": "画布选取、焦点和导航样式"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求软化走线、提高可读性，允许跨图层和分区走线。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/routing.mjs",
+            "symbol": "routeConnection、roundedPath、placeConnectionLabel"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求用不同线色和同色半透明标签区分密集连线。"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户建议延长卡片附近的连线转弯距离或增加分区内边距，并委托选择。"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0e6a8c335b6fe54ce1e877f1517893387da983fe352d308da8aa8258a66834f0",
+              "path": "skills/arkigo/assets/graph.js",
+              "symbol": "graphCard、renderGraph"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+              "path": "skills/arkigo/assets/camera.js",
+              "symbol": "createCamera、resize"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
+              "path": "skills/arkigo/assets/readings/map.js",
+              "symbol": "地图读法的 render"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+              "path": "skills/arkigo/assets/app.js",
+              "symbol": "drawNavigation、navigate、select"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "41fc638adf6858ad783c4da8ad30def9737ac389f27438eacc2d78df68444c79",
+              "path": "skills/arkigo/assets/dom.js",
+              "symbol": "codeCheckMark"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
+              "path": "skills/arkigo/assets/page.css",
+              "symbol": "画布、分区与连线样式"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
+              "path": "skills/arkigo/assets/routing.mjs",
+              "symbol": "routeConnection、roundedPath、placeConnectionLabel"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "c13c7db280eaec3e7b446f3f1ee8dd0195fbf04cef51b5e9f23e736519693feb",
+              "path": "skills/arkigo/assets/model.mjs",
+              "symbol": "projectRelations"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
+              "path": "skills/arkigo/assets/layout.mjs",
+              "symbol": "layoutMap"
+            }
+          ],
+          "note": "分区边框仅作视觉分组，走线可穿过边框或经过分区外。箭头和半透明标签使用与连线对应的色调，悬停或键盘聚焦标签时，对应连线加粗并显示在其他线前面。 走线优先在卡片与首尾拐点之间留 28 个画布像素，转角圆滑后保留可见的直线段，狭窄通路可以缩短这段距离。 地图沿用布局引擎默认的 1280px 排版宽度。窄屏可在画布空白处滑动查看，缩放和已保存的卡片位置可继续使用。",
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.navigation",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer.navigation",
+        "type": "screen",
+        "title": "入口、查找与窄屏导航",
+        "summary": "在顶栏查看路径、打开当前层详情、查找对象和切换主题。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "elements": [
+            "顶栏路径与项目名合并，点击上级返回，点击当前层打开其详情。",
+            "查找面板搜索 ID、标题、摘要、正文、说明和依据，显示归属路径并可跳转。空查询时展示归属树及清单入口。 归属树省略「已接受」标记。",
+            "换页保留对象定位，地址可分享，流程步骤也可定位。",
+            "地图和流程保持横向排版，窗口变化只调整可见范围，用户可平移画布浏览。宽度不超过 760px 时详情占满屏幕。主题默认跟随系统，手动设置保存在浏览器。"
+          ],
+          "purpose": "按词、归属、内容或链接找到同一对象。",
+          "route": "#/<读法>/<对象ID>",
+          "states": [
+            "尊重减少动态效果偏好；使用键盘可阅读和导航。",
+            "窄屏初始比例的卡片字号目标至少 12px。"
+          ]
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8、8.9、8.10 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/app.js",
+            "symbol": "render、navigate、initialize"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/directory.js",
+            "symbol": "createDirectory"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/search.mjs",
+            "symbol": "buildSearchIndex、searchDesign"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/page.css",
+            "symbol": "主题、窄屏与减少动态效果"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 接手时读到的用户留言：同意搜索和目录合成一个、进度和变更不占入口的方案"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/page.html",
+            "symbol": "顶栏、画布、底栏"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+              "path": "skills/arkigo/assets/app.js",
+              "symbol": "drawNavigation, navigate, select"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
+              "path": "skills/arkigo/assets/directory.js",
+              "symbol": "createDirectory"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "bf79ffc877bf003c20101e9f8060846d18a4f8958931a68f568e212b69d9f510",
+              "path": "skills/arkigo/assets/page.html",
+              "symbol": "顶栏、画布、底栏"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
+              "path": "skills/arkigo/assets/page.css",
+              "symbol": "画布选取、焦点和导航样式"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+              "path": "skills/arkigo/assets/camera.js",
+              "symbol": "createCamera、resize"
+            }
+          ],
+          "note": "顶栏仅显示路径、查找和主题。查找的归属树和详情省略已接受标记，其他设计状态仍显示。版本保留在页面数据中。 窗口大小变化时，画布保留当前缩放与视图中心。",
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.offline",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "viewer.offline",
+        "type": "rule",
+        "title": "离线页携带内容快照",
+        "summary": "同一份数据支撑每种读法，页面可在无网络环境直接打开。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "constraint": "内联模板、样式、运行时及安全转义的设计数据；用户图片以相对路径引用。公开生成不带 --editor，避免把本机路径带进页面。",
+          "when": "打包、读取和对外交付页面时"
+        },
+        "notes": [
+          {
+            "text": "边界为命令分发、命令处理器、共享数据与文件操作、页面生成、浏览器运行时和源码旁的 Schema、指引、测试。布局与关系投影模块可被 Node 导入测试，也由浏览器运行时使用。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 2、7.3、8、9 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/page.mjs",
+            "symbol": "buildPage、inertJson"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/assets/app.js",
+            "symbol": "render、navigate、initialize"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/render-page.mjs",
+            "symbol": "renderPage"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+              "path": "skills/arkigo/scripts/page.mjs",
+              "symbol": "buildPage、inertJson"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+              "path": "skills/arkigo/assets/app.js",
+              "symbol": "render、navigate、initialize"
+            },
+            {
+              "checkedAt": "2026-11-24T05:19:47.462Z",
+              "hash": "5936aae3f94a564bd16b374bf73e827134e31a0b325ce3d72192db51a9a723b6",
+              "path": "skills/arkigo/scripts/lib/render-page.mjs",
+              "symbol": "renderPage"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "viewer.reading-tests",
+      "fields": [
+        "verification.checkedAt",
+        "verification.note"
+      ],
+      "before": {
+        "id": "viewer.reading-tests",
+        "type": "acceptance",
+        "title": "离线读法和交互回归",
+        "summary": "从文件打开路线图，验证导航、详情、画布拖动与核对图标。",
+        "parent": "viewer",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "given": [
+            "桌面与窄屏离线页面，含跨层关系、长内容及不同的代码依据状态"
+          ],
+          "then": [
+            "顶栏、画布与底栏可用，详情操作从对象进入，旧拍板、进度及变更地址回到地图。",
+            "拖动画布不选中文字，指针操作不显示画布焦点轮廓，键盘仍可导航。",
+            "核对图标遵循代码依据快照，地图、流程、查找、清单、主题和布局交互通过回归。",
+            "跨分区、跨层投影和绕行卡片的走线保持可见，转角圆滑，选中后仍可辨认其他主线。",
+            "连线可以从分区内部穿过边框并连续显示，跨分区的关系标签仍可打开原关系。",
+            "浅色和深色模式下，不同连线可用颜色区分，标签底色与相应连线对应，选中后颜色保持对应。",
+            "在有足够空间的绕行中，首尾转角与卡片保持间距。",
+            "顶栏省略设计版本号，查找的归属树和对象详情省略「已接受」标记。",
+            "详情开合时画布的视口尺寸、位置和缩放保持稳定；详情支持滚动及减少动态效果。",
+            "模块详情展示作用及合并去重后的关联文件，可以复制文件路径，通过标题旁的箭头进入模块。",
+            "缩窄窗口时地图和流程保留卡片位置、排列方向及当前缩放，可平移查看屏幕外的内容。窄屏清单保留表头和列布局，支持横向滚动。"
+          ],
+          "when": "运行 npm run test:page、npm run test:browser 和 npm run test:e2e"
+        },
+        "sources": [
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/browser/page.test.mjs"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/browser/readings.test.mjs"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/page/page.test.mjs"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+          }
+        ],
+        "verification": {
+          "checkedAt": "2026-11-24T05:19:47.462Z",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/page/page.test.mjs"
+            },
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/browser/page.test.mjs"
+            },
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/browser/readings.test.mjs"
+            },
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+            }
+          ],
+          "note": "在 skills/arkigo/ 运行 npm test，162 项全部通过，含 Chromium 和 WebKit 的 38 项浏览器用例。验证地图和流程缩窄时的卡片坐标及缩放、触摸平移、清单横向滚动及详情操作。另用 Chromium 在 320px 模拟触屏中验证清单水平滑动和调整窗口后保留筛选。",
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "workspace.change",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "workspace.change",
+        "type": "interface",
+        "title": "change 应用修改",
+        "summary": "从 JSON 修改项或决定文件读入内容，可试跑或检查所读版本。",
+        "parent": "workspace",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "errors": [
+            {
+              "code": "BASE_CONFLICT / 3",
+              "when": "--base 与当前 rev 不同，重新读取后再决定如何处理。"
+            },
+            {
+              "code": "VALIDATION_FAILED / 1",
+              "when": "候选内容有结构或语义错误。"
+            },
+            {
+              "code": "OP_INVALID / 1",
+              "when": "修改项形状、字段、类型或目标不允许。"
+            }
+          ],
+          "kind": "cli",
+          "signature": "change --reason <说明> (--ops <文件|-> | --from-decisions <文件>) [--by <名字>] [--base <rev>] [--dry-run]"
+        },
+        "notes": [
+          {
+            "columns": [
+              "修改项",
+              "作用"
+            ],
+            "rows": [
+              [
+                "add、move",
+                "新增完整对象；调整归属。"
+              ],
+              [
+                "update",
+                "按点分路径 set；用 [id 或 name] 匹配数组元素，[+] 追加，null 删除。保护对象身份、归属字段和结果记录。"
+              ],
+              [
+                "remove",
+                "缺省拒绝带子项或引用的目标。cascade 删除下级和相关关系；遗留正文引用或步骤角色须同组修正。"
+              ],
+              [
+                "link、unlink",
+                "增删关系。移除按 from、type、to 定位。"
+              ],
+              [
+                "accept、retire",
+                "更新设计决定状态。"
+              ],
+              [
+                "decide",
+                "记录从零开始的选项、理由、谁定的和时间；提议同时变为已接受。"
+              ],
+              [
+                "implement、confirm-evidence",
+                "登记实现与 SHA-256，或重新核对刷新指纹；status: null 清除实现记录。planned 需要传 evidence 数组。"
+              ],
+              [
+                "verify",
+                "只为验收写 passed 或 failed；保存时间和可选说明、证据。"
+              ]
+            ],
+            "type": "table"
+          },
+          {
+            "text": "成功 JSON 包含 ok、rev、base、applied、changed、history、warnings；写入后增加 page，删除时可增加 removed，试跑时 dryRun，决定导入时 decisions。warnings 只列新出现的提醒并限量。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 7、7.1 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/change.mjs",
+            "symbol": "change、recordPath"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/operations.mjs",
+            "symbol": "applyOperations、setPath、remove、applyDecisions"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-20T15:01:42.170Z",
+              "hash": "f2b644d97fe91ebb7c8d5bb3d8bea940ea132e1297b3b3b7fd37b39d37bd2b85",
+              "path": "skills/arkigo/scripts/commands/change.mjs",
+              "symbol": "change、recordPath"
+            },
+            {
+              "checkedAt": "2026-11-20T15:01:42.170Z",
+              "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+              "path": "skills/arkigo/scripts/lib/operations.mjs",
+              "symbol": "applyOperations、setPath、remove、applyDecisions"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "workspace.change-tests",
+      "fields": [
+        "verification.checkedAt",
+        "verification.note"
+      ],
+      "before": {
+        "id": "workspace.change-tests",
+        "type": "acceptance",
+        "title": "更改和并发写入回归",
+        "summary": "错误操作、试跑和基线冲突不发布；变更后可读历史。",
+        "parent": "workspace",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "given": [
+            "已有设计、临时目录及不同基线和失败输入"
+          ],
+          "then": [
+            "错误操作、试跑和基线冲突不发布；变更后可读历史。",
+            "同一写锁协调并行请求；失败的页面生成有独立结果。",
+            "旧版本决定中的评论保留、不能应用的动作有报告。"
+          ],
+          "when": "运行 npm run test:core 和 npm run test:e2e"
+        },
+        "sources": [
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/core/workflow.test.mjs",
+            "symbol": "change、锁、布局、版本与安装用例"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/e2e/workflow.test.mjs",
+            "symbol": "自动生成、失败恢复、编辑器路径和锁用例"
+          }
+        ],
+        "verification": {
+          "checkedAt": "2026-11-20T15:14:25.556Z",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/core/workflow.test.mjs"
+            },
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+            }
+          ],
+          "note": "npm run test:core（98）与 npm run test:e2e（11）通过。",
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "workspace.decisions-data",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "workspace.decisions-data",
+        "type": "entity",
+        "title": "旧版决定交换文件",
+        "summary": "决定和批注保留操作顺序与所见版本，供 AI 导入或人工核对。",
+        "parent": "workspace",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "fields": [
+            {
+              "description": "arkigo-decisions/1",
+              "name": "format",
+              "required": true,
+              "type": "常量"
+            },
+            {
+              "description": "用户看到的设计版本。",
+              "name": "base",
+              "required": true,
+              "type": "rev"
+            },
+            {
+              "description": "accept、retire、decide、comment；每项有 id，选择项用从零开始的 chosen 和可选理由，批注用 text。",
+              "name": "items",
+              "required": true,
+              "type": "数组"
+            }
+          ],
+          "ownership": "由旧版离线页导出。change 读取并验证，批注随 CLI 输出返回。"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 8.8 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/schemas/decisions-v1.schema.json",
+            "symbol": "items"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/operations.mjs",
+            "symbol": "applyOperations、setPath、remove、applyDecisions"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "1efc4c59844ae3df9b0b6cc7b2ca91976661506bb5711e1647b488d15d268110",
+              "path": "skills/arkigo/schemas/decisions-v1.schema.json",
+              "symbol": "旧版决定文件格式"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+              "path": "skills/arkigo/scripts/lib/operations.mjs",
+              "symbol": "applyDecisions"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "workspace.import",
+      "fields": [
+        "implementation.evidence"
+      ],
+      "before": {
+        "id": "workspace.import",
+        "type": "flow",
+        "title": "把决定文件带回设计",
+        "summary": "命令按 ID 写入决定，并把批注与无法应用的条目交给 AI。",
+        "parent": "workspace",
+        "status": "accepted",
+        "origin": "user",
+        "body": {
+          "ends": [
+            "followup"
+          ],
+          "start": "preview",
+          "steps": [
+            {
+              "action": "AI 用 --from-decisions 与 --dry-run 读 base、stale、comments、skipped。",
+              "actor": "assistant",
+              "failure": "决定文件无效或同版本有无效操作时，不写入设计。",
+              "id": "preview",
+              "title": "先试跑"
+            },
+            {
+              "action": "AI 在版本不符时查看有关对象的历史；对象已变化时交用户重新确认。",
+              "actor": "assistant",
+              "failure": "程序只按 ID 核对操作的可应用性，不能代替人工核对含义。",
+              "id": "review",
+              "title": "核对用户所见内容"
+            },
+            {
+              "action": "程序写入接受、否决、选择。不同版本逐条跳过无法应用的操作并在输出中报告。",
+              "id": "apply",
+              "title": "写入有效决定"
+            },
+            {
+              "action": "AI 把文件中的否决理由补为对象说明块，按批注意图更新、提议或回复。",
+              "actor": "assistant",
+              "id": "followup",
+              "title": "处理理由与批注"
+            }
+          ],
+          "transitions": [
+            {
+              "from": "preview",
+              "to": "review"
+            },
+            {
+              "from": "review",
+              "to": "apply"
+            },
+            {
+              "from": "apply",
+              "to": "followup"
+            }
+          ],
+          "trigger": "AI 收到需要应用的既有决定文件。"
+        },
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 7、8.8、11.3 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/change.mjs",
+            "symbol": "change、recordPath"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/lib/operations.mjs",
+            "symbol": "applyOperations、setPath、remove、applyDecisions"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/references/loop.md",
+            "symbol": "写代码之前、写完代码之后、用户确认之后"
+          },
+          {
+            "kind": "conversation",
+            "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "f2b644d97fe91ebb7c8d5bb3d8bea940ea132e1297b3b3b7fd37b39d37bd2b85",
+              "path": "skills/arkigo/scripts/commands/change.mjs",
+              "symbol": "change、recordPath"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+              "path": "skills/arkigo/scripts/lib/operations.mjs",
+              "symbol": "applyOperations、setPath、remove、applyDecisions"
+            },
+            {
+              "checkedAt": "2026-11-21T07:55:15.127Z",
+              "hash": "eb7c35c6766d5474f5c976a206be2ab1e85f55345f6f1d160a8d3a77652c9d57",
+              "path": "skills/arkigo/references/loop.md",
+              "symbol": "写代码之前、写完代码之后、用户确认之后"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    }
+  ]
+}

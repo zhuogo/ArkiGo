@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const readings = ['map', 'flow', 'inventory'];
 const scripts = [
-  'model.mjs', 'layout.mjs', 'routing.mjs', 'inline.mjs', 'search.mjs',
+  'acceptance.mjs', 'model.mjs', 'layout.mjs', 'routing.mjs', 'inline.mjs', 'search.mjs',
   'inventory.mjs',
   'icons.js', 'dom.js', 'details.js', 'directory.js', 'graph.js', 'camera.js',
   ...readings.map((name) => 'readings/' + name + '.js'),

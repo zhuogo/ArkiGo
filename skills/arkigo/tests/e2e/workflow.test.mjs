@@ -318,3 +318,43 @@ test('11 a 500-object, 800-relation design renders after a CLI change', async t 
   await page.locator('#view-detail').click();
   assert.match(await page.locator('#detail').innerText(), /规模样例实测/);
 });
+
+test('a changed threshold invalidates the old run on the map, in details and in inventory', async t => {
+  const area = await project(t);
+  await area.init();
+  const id = 'page-reset.check';
+  const measured = 149;
+  const run = threshold => ({ op: 'verify', id, status: measured >= threshold ? 'passed' : 'failed',
+    note: '实测 ' + measured, evidence: [{ kind: 'file', ref: 'result.txt' }] });
+  await writeFile(join(area.root, 'result.txt'), String(measured));
+  await area.change([
+    add('page-reset', 'module', '页面重置'),
+    add(id, 'acceptance', '批量重置', { when: '并发重置', then: ['至少 100 项成功'] }, 'page-reset'),
+    run(100),
+  ]);
+  const { page, navigate, errors } = await openPage(t, browser, area.html);
+  const detail = page.locator('#detail');
+  await page.locator('[data-id="page-reset"] [title="验收 1"]').click();
+  const checks = detail.locator('[data-field="acceptance"]');
+  assert.match(await checks.innerText(), /批量重置.*通过/s);
+  await rm(join(area.root, 'result.txt'));
+  await area.change([update(id, { 'body.then': ['至少 150 项成功'] })]);
+  await page.reload();
+  await navigate('#/map/page-reset');
+  await page.locator('#view-detail').click();
+  assert.match(await checks.innerText(), /待复验.*验收证据文件缺失/);
+  await checks.locator('a').click();
+  await page.waitForFunction(() => window.arkigoCanvas.getState().detail === 'page-reset.check');
+  assert.match(await detail.innerText(), /150.*待复验.*上次记录.*实测 149/s);
+  assert.equal(await detail.locator('.evidence-row .check-status').getAttribute('aria-label'), '文件缺失');
+  await navigate('#/inventory/shop');
+  assert.match(await page.locator('table[aria-label="验收"]').innerText(), /待复验/);
+  await writeFile(join(area.root, 'result.txt'), String(measured));
+  await area.change([run(150)]);
+  await page.reload();
+  await navigate('#/map/page-reset.check');
+  assert.match(await detail.innerText(), /未通过/);
+  assert.doesNotMatch(await detail.innerText(), /待复验/);
+  assert.equal(await detail.locator('.evidence-row .check-status').getAttribute('aria-label'), '正常');
+  assert.deepEqual(errors, []);
+});

@@ -132,7 +132,8 @@ export function objectMarkdown(item, { level = 3, folder = 'assets' } = {}) {
   }
   for (const [key, title] of [['sources', '依据'], ['implementation', '实现情况'], ['verification', '验收结果']]) {
     if (item[key] !== undefined) {
-      parts.push('**' + title + '**\n\n' + fence(JSON.stringify(item[key], null, 2), 'json'));
+      const stale = key === 'verification' && item[key].status === 'stale';
+      parts.push('**' + title + (stale ? ' · 待复验（以下为上次记录）' : '') + '**\n\n' + fence(JSON.stringify(item[key], null, 2), 'json'));
     }
   }
   return parts.filter(Boolean).join('\n\n');

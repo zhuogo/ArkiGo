@@ -129,7 +129,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "status": {"enum":["passed","failed"]},
+        "status": {"enum":["passed","failed","stale"]},
         "note": {"type":"string"},
         "evidence": {"type":"array","items":{"$ref":"#/definitions/source"}},
         "checkedAt": {

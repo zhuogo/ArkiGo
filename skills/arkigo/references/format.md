@@ -257,6 +257,8 @@
 
 `depends_on`、`calls`、`reads`、`writes`、`uses`、`relates` 在地图上画成连线，`label` 显示在线上，写成短语。`governed_by`、`verifies`、`blocks` 不画线，显示为卡片上的数量标记，并出现在详情和开工材料里。
 
+验收优先按显式 `verifies` 关联。没有这类关系时，直接上级是模块、流程、规则、数据、接口或界面，且验收 ID 去掉最后一段后的前缀没有指向另一个此类对象，程序自动关联上级。例如 `page-reset.check` 属于 `page-reset`，省略关系仍能从模块找到验收。推导关系只用于读取，`query --id` 以 `inferred: true` 标记，原始设计和历史不变。归属不明确、跨模块或验证某个步骤时，用 `link` 指定实际目标。
+
 关系用 `link` 修改项增加：
 
 ```json
@@ -329,5 +331,7 @@
 - `implement` 只能用在 `module`、`flow`、`rule`、`entity`、`interface`、`screen` 上。`status` 是 `planned`、`partial`、`implemented`，或 `null`（清除记录，回到未核对）。
 - `implemented` 和 `partial` 至少要有一条 `evidence`；`partial` 必须用 `note` 写明还缺什么。`planned` 还没有代码，写 `"evidence": []`。
 - `evidence` 的 `path` 相对项目根，文件必须存在；`symbol` 写函数、类或路由名，方便定位。程序会记下文件当时的内容指纹和核对时间，之后文件变了就能发现。不要自己填 `hash` 和 `checkedAt`。
-- `verify` 只能用在 `acceptance` 上，`status` 是 `passed` 或 `failed`。`note` 写实际执行的命令和结果。验收结果不能清除，重新验证后用新的结果覆盖。
+- `verify` 只能用在 `acceptance` 上，`status` 是 `passed` 或 `failed`。`note` 写实际执行的命令和结果。验收结果不能手动清除。程序自动标记的 `stale` 表示待复验，时间、说明、证据属于上次执行，原判定保存在历史里。
+- 修改验收 `given`、`when`、`then`，调整验证目标或关系条件，更改直接验证的规则条件、约束、例外或系统成功标准，都会触发待复验。首尾空白、展示标题、摘要和排列顺序不触发。门槛和用例应写进结构化正文。一次修改里先改标准，再记录复验结果，顺序反过来会使刚写的结果待复验。
+- 验收证据与 `sources` 同格式。`kind: "file"` 使用项目相对路径，文件缺失会提醒。文档说明、对话和 URL 不检查本地文件。
 - `confirm-evidence` 用在依据文件变了、你重新读过代码并确认它仍然做到这个对象描述的事之后。

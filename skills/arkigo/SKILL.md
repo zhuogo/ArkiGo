@@ -90,7 +90,7 @@ arkigo change --reason "按用户要求增加退款审核" --by codex --ops ops.
 
 **代码做到哪了：`implementation`。** 取值 `planned`、`partial`、`implemented`，没有这个字段表示没核对过。写 `implemented` 的前提是你读过代码，确认它做到了这个对象描述的事，并给出代码位置；找到一个同名文件不算。它不代表测试通过，也不代表已经上线。
 
-**验收跑过没有：`verification`。** 只有实际执行过的验证才写 `passed` 或 `failed`。读过测试代码不算跑过。
+**验收跑过没有：`verification`。** 只有实际执行过的验证才写 `passed` 或 `failed`。读过测试代码不算跑过。验收标准变动后，原结果会变成 `stale`（待复验）。按新标准重新执行，再用 `verify` 修改项记录结果。用 `check --strict` 排查待复验、验收归属不明和验收证据文件缺失。
 
 ## 没定的事交给用户
 

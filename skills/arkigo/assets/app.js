@@ -1,5 +1,6 @@
 const input = JSON.parse(byId('arkigo-data').textContent);
 const index = indexDesign(input.design);
+const acceptance = acceptanceIndex(input.design, index.objects);
 const root = index.root.id;
 const detail = byId('detail');
 const restored = new Map();
@@ -44,7 +45,7 @@ function canEnter(address) {
 }
 
 const ctx = {
-  ...input, index, positions, modeFor, canEnter,
+  ...input, index, acceptance, design: { ...input.design, relations: acceptance.relations }, positions, modeFor, canEnter,
   get viewId() { return state.viewId; },
   selection: () => state?.selected,
   select, enter, back, move, jump,

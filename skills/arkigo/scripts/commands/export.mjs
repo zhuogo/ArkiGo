@@ -58,15 +58,15 @@ function document(design, index, selected, folder) {
   const relations = design.relations.filter(row =>
     included.has(row.from.split('#')[0]) || included.has(row.to.split('#')[0]));
   if (relations.length) result.push('## 关系\n\n' + relations.map(row => '- ' + prose('[[' + row.from + ']]') +
-    ' · ' + row.type + ' → ' + prose('[[' + row.to + ']]') + (row.label ? ' · ' + prose(row.label) : '') +
-    (row.when ? ' · ' + prose(row.when) : '')).join('\n'));
+    ' · ' + row.type + (row.inferred ? '（按归属）' : '') + ' → ' + prose('[[' + row.to + ']]') +
+    (row.label ? ' · ' + prose(row.label) : '') + (row.when ? ' · ' + prose(row.when) : '')).join('\n'));
   return result.join('\n\n') + '\n';
 }
 
 export default function exportCommand(options, [mode]) {
   if (mode !== 'md') fail('INVALID_ARGUMENT', 'Expected export md.');
-  const { locations, design, index } = readModel(options);
-  const selected = scope(index, options.under);
+  const { locations, design, index, acceptance } = readModel(options);
+  const selected = scope(index, options.under, acceptance);
   const out = options.out === undefined ? null : resolve(options.out);
   if (out && options.out === '-') fail('INVALID_ARGUMENT', 'Omit --out to write to stdout.');
   if (out) {
@@ -80,7 +80,7 @@ export default function exportCommand(options, [mode]) {
       join(locations.root, 'AGENTS.md'), join(locations.root, 'CLAUDE.md')]);
   }
   const folder = assetFolder(out ? dirname(out) : locations.root, locations.assets);
-  const markdown = document(design, index, selected, folder);
+  const markdown = document({ ...design, relations: acceptance.relations }, index, selected, folder);
   if (!out) return markdown;
   writeAtomic(out, markdown);
   return { ok: true, path: projectPath(locations.root, out), bytes: Buffer.byteLength(markdown) };

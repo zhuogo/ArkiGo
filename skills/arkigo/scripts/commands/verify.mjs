@@ -7,8 +7,8 @@ export const flags = { under: 1, since: 1 };
 export const paging = true;
 
 export default function verify(options) {
-  const { locations, design, index, rev } = readModel(options);
-  const selected = scope(index, options.under);
+  const { locations, design, index, acceptance, rev } = readModel(options);
+  const selected = scope(index, options.under, acceptance);
   const changed = options.since === undefined ? null : gitChanges(locations.root, options.since);
   const rows = [], affected = new Set();
   for (const evidence of designEvidence(design, locations.root, selected)) {
@@ -16,11 +16,17 @@ export default function verify(options) {
     if (since) affected.add(evidence.id);
     rows.push({ ...evidence, ...(since !== undefined && { changedSince: since }) });
   }
-  const bad = rows.some(needsReview);
-  const meta = { ok: !bad, rev, ...(bad && { code: 'EVIDENCE_STALE', message: 'Evidence is missing or changed.' }),
+  for (const item of design.objects) {
+    if (item.type !== 'acceptance' || (selected && !selected.has(item.id))) continue;
+    rows.push({ id: item.id, of: 'acceptance', state: item.verification?.status ?? 'unknown' });
+  }
+  const review = row => needsReview(row) || row.state === 'stale';
+  const bad = rows.some(review);
+  const meta = { ok: !bad, rev,
+    ...(bad && { code: 'EVIDENCE_STALE', message: 'Evidence needs review or acceptance needs retesting.' }),
     ...(changed && { since: options.since, changedCount: affected.size }) };
-  const selectedRows = changed ? rows.filter(row => row.changedSince || needsReview(row)) : rows;
+  const selectedRows = changed ? rows.filter(row => row.changedSince || review(row)) : rows;
   const result = page(meta, 'evidence', selectedRows, options);
-  if (bad) throw new CliError('EVIDENCE_STALE', 'Evidence is missing or changed.', 1, result);
+  if (bad) throw new CliError(meta.code, meta.message, 1, result);
   return result;
 }

@@ -145,13 +145,13 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:57:49.193Z",
-            "hash": "f56f76cb9ca708112ad82d6aa6c72a974dd4963c5c5406b1004fd7dc1a2e6de6",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "cc2237897aa16d4eadd02dc62cb216d4f9684b181a6b97eb93019cb8ddf44870",
             "path": "skills/arkigo/scripts/lib/design.mjs",
             "symbol": "normalizeDesign"
           },
           {
-            "checkedAt": "2026-11-20T14:57:49.193Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
             "path": "skills/arkigo/scripts/lib/validate.mjs",
             "symbol": "validateDesign"
@@ -187,8 +187,8 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "f56f76cb9ca708112ad82d6aa6c72a974dd4963c5c5406b1004fd7dc1a2e6de6",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "cc2237897aa16d4eadd02dc62cb216d4f9684b181a6b97eb93019cb8ddf44870",
             "path": "skills/arkigo/scripts/lib/design.mjs",
             "symbol": "normalizeDesign、serializeDesign、revision"
           }
@@ -227,14 +227,14 @@
         }
       ],
       "verification": {
-        "checkedAt": "2026-11-20T15:14:25.556Z",
+        "checkedAt": "2026-12-15T08:24:16.495Z",
         "evidence": [
           {
             "kind": "file",
             "ref": "skills/arkigo/tests/core/format.test.mjs"
           }
         ],
-        "note": "npm run test:core，98 项通过。",
+        "note": "npm test 全套通过，包含核心、页面、Chromium 与 WebKit 浏览器及端到端测试。",
         "status": "passed"
       }
     },
@@ -302,14 +302,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "a6986f733ad37bd2b00d354c34645d79f9670fdadd513361085cf40a1686a930",
             "path": "skills/arkigo/schemas/design-v2.schema.json",
             "symbol": "顶层、definitions.object 和各类型 body"
           },
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "f56f76cb9ca708112ad82d6aa6c72a974dd4963c5c5406b1004fd7dc1a2e6de6",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "cc2237897aa16d4eadd02dc62cb216d4f9684b181a6b97eb93019cb8ddf44870",
             "path": "skills/arkigo/scripts/lib/design.mjs",
             "symbol": "normalizeDesign、serializeDesign、revision"
           }
@@ -398,20 +398,20 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T08:59:32.639Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "4fa2067851f942190ea0d166486cc30973a490fd71ea51163649a1cf33a6b915",
             "path": "skills/arkigo/scripts/lib/inline.mjs",
             "symbol": "references、strings"
           },
           {
-            "checkedAt": "2026-11-21T08:59:32.639Z",
-            "hash": "0e6a8c335b6fe54ce1e877f1517893387da983fe352d308da8aa8258a66834f0",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "83a0adc086920f703d7b74131325bf8b8932d4287fd3ad9d4cde735dc7469bdc",
             "path": "skills/arkigo/assets/graph.js",
             "symbol": "graphCard"
           },
           {
-            "checkedAt": "2026-11-21T08:59:32.639Z",
-            "hash": "71ba7b8c390a3d252a3fdd84becae6bc2fda076280142ddc108487e1c43d8228",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "54bc3ea65537026ebb35d1ec1fd1404fc169e74849a4dbad36d7491284833416",
             "path": "skills/arkigo/assets/details.js",
             "symbol": "renderDetails、inlinePlain"
           }
@@ -580,13 +580,13 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "a6986f733ad37bd2b00d354c34645d79f9670fdadd513361085cf40a1686a930",
             "path": "skills/arkigo/schemas/design-v2.schema.json",
             "symbol": "顶层、definitions.object 和各类型 body"
           },
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
             "path": "skills/arkigo/scripts/lib/validate.mjs",
             "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
@@ -622,7 +622,7 @@
             "type": "字符串"
           },
           {
-            "description": "只用于验收对象。passed 或 failed，另有核对时间、可选说明和出处。",
+            "description": "仅验收对象。执行后登记 passed 或 failed、时间、说明和证据。验收正文或验证的门槛等实质变化后自动转为 stale（待复验），保留原记录和历史，重新执行后才可替换。",
             "name": "verification",
             "type": "验收记录"
           }
@@ -668,6 +668,10 @@
         {
           "text": "需复查是查询时计算的结果。代码文件缺失或内容变动，不会自动改写已登记的实现情况。模块不汇总下级状态；已实现表示已读过并核对范围内的行为，验收需另外执行和记录。",
           "type": "text"
+        },
+        {
+          "text": "验收 given、when、then，验证目标和关系条件，直接验证的规则条件、约束、例外与系统成功标准参与比较。忽略首尾空白与展示信息，按修改项顺序认定复验依据。",
+          "type": "text"
         }
       ],
       "sources": [
@@ -690,16 +694,22 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
             "path": "skills/arkigo/scripts/lib/evidence.mjs",
             "symbol": "evidenceFor、stampEvidence、implementationState"
           },
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "d782e1bfc764de2fe96353220b802f068c071817dea9414262c1561251c37d22",
             "path": "skills/arkigo/scripts/lib/operations.mjs",
-            "symbol": "modifyImplementation、apply"
+            "symbol": "modifyImplementation、apply、standards、applyOperations"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "bb8a958502c113ad66d658954fa2c1616668caeb8dcafbd10830cbcc3096434d",
+            "path": "skills/arkigo/assets/acceptance.mjs",
+            "symbol": "acceptanceIndex、descendants"
           }
         ],
         "status": "implemented"
@@ -781,6 +791,10 @@
             ]
           ],
           "type": "table"
+        },
+        {
+          "text": "验收优先使用明确的 verifies。缺少时按明确的父对象自动关联，读旧设计也生效，不改原始数据。归属不明时提醒补关系。",
+          "type": "text"
         }
       ],
       "sources": [
@@ -803,16 +817,22 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "a6986f733ad37bd2b00d354c34645d79f9670fdadd513361085cf40a1686a930",
             "path": "skills/arkigo/schemas/design-v2.schema.json",
             "symbol": "顶层、definitions.object 和各类型 body"
           },
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
             "path": "skills/arkigo/scripts/lib/validate.mjs",
             "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "bb8a958502c113ad66d658954fa2c1616668caeb8dcafbd10830cbcc3096434d",
+            "path": "skills/arkigo/assets/acceptance.mjs",
+            "symbol": "acceptanceIndex、descendants"
           }
         ],
         "status": "implemented"
@@ -975,14 +995,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "5fb6db96b4b85a84a8c24516a657c57941fbe1aa2bae11154e857d1bb250a810",
             "path": "skills/arkigo/scripts/lib/validate.mjs",
             "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
           },
           {
-            "checkedAt": "2026-11-20T14:59:35.860Z",
-            "hash": "c84b20374b308aa1709c5b6adda613ae44dc7e45bb9f845dfce70121811ae5db",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "a6986f733ad37bd2b00d354c34645d79f9670fdadd513361085cf40a1686a930",
             "path": "skills/arkigo/schemas/design-v2.schema.json",
             "symbol": "顶层、definitions.object 和各类型 body"
           }
@@ -1080,19 +1100,19 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
-            "hash": "13406dc12db408fde2de3f4f8d0272b45731e9e113d80889b830c9534e1955b5",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9931c8e1140848a7b32c59be94ce8bc101dd24fddcfb9bc7401ebda461cc3bf5",
             "path": "skills/arkigo/SKILL.md",
             "symbol": "分工、先看这次是哪种情况"
           },
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "ad87dab2fd8c0f6fd8c1543e22a4ffa2de6b0b10f77f5f5f46a5700027d149c2",
             "path": "skills/arkigo/scripts/commands/install.mjs",
             "symbol": "install"
           },
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "fe6ffea43ddc1c64d1396e4070cee2b923f1744b02ecf5b62b380bca708a220f",
             "path": "skills/arkigo/scripts/commands/version.mjs",
             "symbol": "version"
@@ -1141,14 +1161,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "187e0f4beb48e3e4487a4e29cbcf8ff1a2bb348ff15cddc70b560be0172725c1",
             "path": "skills/arkigo/scripts/commands/init.mjs",
             "symbol": "rules, updateRules"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "ca77e844a23cb9ff4803157ec366a230a1baeabee4446c1238112671100d94fe",
             "path": "skills/arkigo/scripts/commands/context.mjs",
             "symbol": "prelude"
           }
@@ -1225,14 +1245,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "c08fefadc518fcf668ba50159855fb332fd2d53e49ecd0f783e4447cce502fdc",
             "path": "skills/arkigo/scripts/arkigo.mjs",
             "symbol": "入口分发"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "c7552e9e309ab22a53167c47dfe115c10324d0ce9c8d514e5cc47971b853c590",
             "path": "skills/arkigo/scripts/page.mjs",
             "symbol": "buildPage"
           }
@@ -1353,14 +1373,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
-            "hash": "eb7c35c6766d5474f5c976a206be2ab1e85f55345f6f1d160a8d3a77652c9d57",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
             "path": "skills/arkigo/references/loop.md",
             "symbol": "写代码之前、写完代码之后、用户确认之后"
           },
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
-            "hash": "13406dc12db408fde2de3f4f8d0272b45731e9e113d80889b830c9534e1955b5",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9931c8e1140848a7b32c59be94ce8bc101dd24fddcfb9bc7401ebda461cc3bf5",
             "path": "skills/arkigo/SKILL.md",
             "symbol": "分工、先看这次是哪种情况"
           }
@@ -1675,13 +1695,13 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
-            "hash": "13406dc12db408fde2de3f4f8d0272b45731e9e113d80889b830c9534e1955b5",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9931c8e1140848a7b32c59be94ce8bc101dd24fddcfb9bc7401ebda461cc3bf5",
             "path": "skills/arkigo/SKILL.md",
             "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
           },
           {
-            "checkedAt": "2026-11-21T10:31:09.923Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "34c2137b35841cc8cb43b7ec50a3a226aefdb3b519f9b1cd92422ca3bfc93acc",
             "path": "skills/arkigo/references/existing-system.md",
             "symbol": "三种信息分开记、步骤"
@@ -1947,20 +1967,20 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T14:57:49.193Z",
-            "hash": "0f1ca2743813565008c3881357b27d5cf3342cc7635ebbe4d9e5d4ae5a3ab5db",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "55d666d66cebf32d7fc78dc271e2bd7846a46cdfca0bfdd65fdc787ecdac5038",
             "path": "skills/arkigo/scripts/commands/query.mjs",
             "symbol": "query"
           },
           {
-            "checkedAt": "2026-11-20T14:57:49.193Z",
-            "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "ca77e844a23cb9ff4803157ec366a230a1baeabee4446c1238112671100d94fe",
             "path": "skills/arkigo/scripts/commands/context.mjs",
             "symbol": "context"
           },
           {
-            "checkedAt": "2026-11-20T14:57:49.193Z",
-            "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
             "path": "skills/arkigo/scripts/lib/evidence.mjs",
             "symbol": "designEvidence"
           }
@@ -1969,10 +1989,49 @@
       }
     },
     {
+      "id": "reading.acceptance-tests",
+      "type": "acceptance",
+      "title": "验收变更、归属与文件回归",
+      "summary": "标准变更后不可沿用通过，模块和验收自身能找到结果及缺失文件。",
+      "parent": "reading",
+      "status": "accepted",
+      "origin": "user",
+      "body": {
+        "given": [
+          "门槛 100、实测 149 已通过的验收，以及缺少 verifies 的模块验收。"
+        ],
+        "then": [
+          "旧结果标待复验并保留历史，实测 149 未达 150，复验失败。",
+          "明确归属自动关联，孤立或歧义提示，相关验收和验收自身可查。",
+          "验收文件缺失可定位，严格检查失败，文字和网址不当文件检查。"
+        ],
+        "when": "提高门槛至 150，检查 CLI、导出和离线页面，再按新标准回写实测结果。"
+      },
+      "verification": {
+        "checkedAt": "2026-12-15T08:24:16.495Z",
+        "evidence": [
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/core/acceptance.test.mjs"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/browser/page.test.mjs"
+          }
+        ],
+        "note": "npm test 全部通过。门槛 100 改 150 后原结果待复验，实测 149 回写失败。DraftGo 临时副本未补 verifies，模块与验收均可查。移走验收文件后严格检查失败，恢复后通过，Chromium 和 WebKit 均核对两种状态。",
+        "status": "passed"
+      }
+    },
+    {
       "id": "reading.check",
       "type": "interface",
       "title": "check 列设计提醒",
-      "summary": "给出内容缺口和复查线索，可按归属限定，也可把提醒变成退出码 1。",
+      "summary": "检查目标自身、下级和相关验收，提示待复验、归属不明和文件缺失等问题。严格模式有提醒即返回 1。",
       "parent": "reading",
       "status": "accepted",
       "origin": "code",
@@ -2000,16 +2059,22 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "c33413b4afe3e8a036e5970f0f3967e77050006495d693366ea7a7d8de125f80",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "4660a3bbc4a53b9664b8c28b53b99e03cf6a96deb6f0b07dc0b76c0489cf0f4b",
             "path": "skills/arkigo/scripts/commands/check.mjs",
             "symbol": "check"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "c4f8f220a975228807a08b9b0a7fdfbcf4266241feec0afc33b96c0aaecfa23c",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "2e890063ac83cdf1a92a81aa4f460f628a674f798df281f02188389f243c39b6",
             "path": "skills/arkigo/scripts/lib/warnings.mjs",
             "symbol": "warningsFor"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+            "path": "skills/arkigo/scripts/lib/read-model.mjs",
+            "symbol": "readModel、scope"
           }
         ],
         "status": "implemented"
@@ -2142,7 +2207,7 @@
             ],
             [
               "5. 相关验收",
-              "指向目标及各层下级的 verifies 来源，带结果。"
+              "目标下的验收和验证目标或各层下级的验收，去重并带结果。验收本身作为目标时直接展示。"
             ],
             [
               "6. 数据与接口",
@@ -2203,22 +2268,28 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "ca77e844a23cb9ff4803157ec366a230a1baeabee4446c1238112671100d94fe",
             "path": "skills/arkigo/scripts/commands/context.mjs",
             "symbol": "context"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "16d3c8564afb2f61cefc7453f86414aa165166d2b01f0fcdf8d23ce205c9a906",
             "path": "skills/arkigo/scripts/lib/context-budget.mjs",
             "symbol": "fitContext、fieldCommand"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "aab104cc26bacad82bef03036549682cc8dcf2f4a764e0966e8e83dae467c1b8",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "a3a5dc72ec22217295bf26747ee03b18260b53aedde95594d755b37cd1ba962d",
             "path": "skills/arkigo/scripts/lib/markdown.mjs",
             "symbol": "objectMarkdown、prose"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "bb8a958502c113ad66d658954fa2c1616668caeb8dcafbd10830cbcc3096434d",
+            "path": "skills/arkigo/assets/acceptance.mjs",
+            "symbol": "acceptanceIndex、descendants"
           }
         ],
         "status": "implemented"
@@ -2325,6 +2396,18 @@
             [
               "STALE_EVIDENCE",
               "内容出处已缺失，或实现依据缺失、指纹变化。"
+            ],
+            [
+              "VERIFICATION_STALE",
+              "验收标准有变，原结果待复验。"
+            ],
+            [
+              "ACCEPTANCE_UNLINKED",
+              "验收归属不明或冲突，请明确指定 verifies。"
+            ],
+            [
+              "VERIFICATION_EVIDENCE_MISSING",
+              "验收引用的本地文件缺失，列出路径。"
             ]
           ],
           "type": "table"
@@ -2350,14 +2433,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "c4f8f220a975228807a08b9b0a7fdfbcf4266241feec0afc33b96c0aaecfa23c",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "2e890063ac83cdf1a92a81aa4f460f628a674f798df281f02188389f243c39b6",
             "path": "skills/arkigo/scripts/lib/warnings.mjs",
             "symbol": "warningsFor"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "c33413b4afe3e8a036e5970f0f3967e77050006495d693366ea7a7d8de125f80",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "4660a3bbc4a53b9664b8c28b53b99e03cf6a96deb6f0b07dc0b76c0489cf0f4b",
             "path": "skills/arkigo/scripts/commands/check.mjs",
             "symbol": "check"
           }
@@ -2456,16 +2539,22 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "b2c50bdf022da9c83a9bcd22845b574015e0e1bb766f63d4b315bf58d6bd4ac7",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "f14e5e6f31aafac59b6bb00daabed7331f79356e1ba2c6655604c4ad7c7308d4",
             "path": "skills/arkigo/scripts/commands/export.mjs",
             "symbol": "exportCommand、document"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "aab104cc26bacad82bef03036549682cc8dcf2f4a764e0966e8e83dae467c1b8",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "a3a5dc72ec22217295bf26747ee03b18260b53aedde95594d755b37cd1ba962d",
             "path": "skills/arkigo/scripts/lib/markdown.mjs",
             "symbol": "objectMarkdown、prose"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+            "path": "skills/arkigo/scripts/lib/read-model.mjs",
+            "symbol": "readModel、scope"
           }
         ],
         "status": "implemented"
@@ -2538,6 +2627,10 @@
         {
           "text": "JSON Pointer 用数组下标；大字段按 JSON 字符串分段，响应带 encoding: json，逐页顺序拼接后解析。--id 或 --field 与其他查询模式互斥。",
           "type": "text"
+        },
+        {
+          "text": "--id 对按归属推导的 verifies 标出 inferred。--under 在归属子树之外纳入验证该范围的验收，与检查和导出一致。",
+          "type": "text"
         }
       ],
       "sources": [
@@ -2560,16 +2653,22 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "0f1ca2743813565008c3881357b27d5cf3342cc7635ebbe4d9e5d4ae5a3ab5db",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "55d666d66cebf32d7fc78dc271e2bd7846a46cdfca0bfdd65fdc787ecdac5038",
             "path": "skills/arkigo/scripts/commands/query.mjs",
             "symbol": "query、filter、matches"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "c50da4acceb297d47644e907f659802aad76faa9ad46bcfb0f0e1e294406c6da",
             "path": "skills/arkigo/scripts/lib/output.mjs",
             "symbol": "page、preview"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+            "path": "skills/arkigo/scripts/lib/read-model.mjs",
+            "symbol": "readModel、scope"
           }
         ],
         "status": "implemented"
@@ -2611,7 +2710,7 @@
         }
       ],
       "verification": {
-        "checkedAt": "2026-11-20T15:14:25.556Z",
+        "checkedAt": "2026-12-15T08:24:16.495Z",
         "evidence": [
           {
             "kind": "file",
@@ -2626,7 +2725,7 @@
             "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
           }
         ],
-        "note": "npm run test:core（98）与 npm run test:e2e（11）通过。",
+        "note": "npm test 全套通过，包含核心、页面、Chromium 与 WebKit 浏览器及端到端测试。",
         "status": "passed"
       }
     },
@@ -2726,20 +2825,20 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
             "path": "skills/arkigo/scripts/lib/evidence.mjs",
             "symbol": "designEvidence、gitChanges、implementationState"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "fb72848272b8fdd9baa3377b2b1913df6edfbc823eb49ee54bee8c4d3b1ff587",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "ca77e844a23cb9ff4803157ec366a230a1baeabee4446c1238112671100d94fe",
             "path": "skills/arkigo/scripts/commands/context.mjs",
             "symbol": "context"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "eb7c35c6766d5474f5c976a206be2ab1e85f55345f6f1d160a8d3a77652c9d57",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
             "path": "skills/arkigo/references/loop.md",
             "symbol": "代码变了之后"
           }
@@ -2761,7 +2860,7 @@
       },
       "notes": [
         {
-          "text": "实现证据可为 ok、changed、missing、unrecorded；sources 中 file 只检查存在。verification.evidence 作为验收出处保存，verify 命令不核对它。",
+          "text": "实现证据核对指纹，sources 和 verification.evidence 的 file 核对项目内文件是否存在，文字和链接不查。--under 包括本节点、下级及验证它们的验收。列出验收状态，待复验时返回 1。",
           "type": "text"
         },
         {
@@ -2789,16 +2888,22 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "610a602caa3acf698a95a842d8effbfa94f5c10e6d89a720e8cf18f910428306",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "b51a6f8f994304dd1e50d7c4edf71bde9a9bd8df81b3cf3e1b15f69695b4384d",
             "path": "skills/arkigo/scripts/commands/verify.mjs",
             "symbol": "verify"
           },
           {
-            "checkedAt": "2026-11-20T15:04:20.796Z",
-            "hash": "20adac35980b4c19c6ae98b4d15d892f3b627f94cabf09ecd57bd185ea696cb3",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
             "path": "skills/arkigo/scripts/lib/evidence.mjs",
             "symbol": "designEvidence、gitChanges、implementationState"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+            "path": "skills/arkigo/scripts/lib/read-model.mjs",
+            "symbol": "readModel、scope"
           }
         ],
         "status": "implemented"
@@ -2856,19 +2961,19 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "c7552e9e309ab22a53167c47dfe115c10324d0ce9c8d514e5cc47971b853c590",
             "path": "skills/arkigo/scripts/page.mjs",
             "symbol": "buildPage, inertJson"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "15674711e4dac3c5cffba9ad182cca2e63f22d4ca20818f52a8ef1846aa380d4",
             "path": "skills/arkigo/assets/app.js",
             "symbol": "drawNavigation, navigate, select"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
             "path": "skills/arkigo/assets/readings/map.js",
             "symbol": "地图读法的 render"
@@ -2919,13 +3024,13 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "c7552e9e309ab22a53167c47dfe115c10324d0ce9c8d514e5cc47971b853c590",
             "path": "skills/arkigo/scripts/page.mjs",
             "symbol": "buildPage, inertJson"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "5936aae3f94a564bd16b374bf73e827134e31a0b325ce3d72192db51a9a723b6",
             "path": "skills/arkigo/scripts/lib/render-page.mjs",
             "symbol": "renderPage, regeneratePage"
@@ -2938,7 +3043,7 @@
       "id": "viewer.detail",
       "type": "screen",
       "title": "对象详情",
-      "summary": "模块详情聚焦作用和关联文件，其他对象保留结构化内容。",
+      "summary": "模块详情展示作用、关联文件和相关验收，验收详情区分本次状态与上次执行记录。",
       "parent": "viewer",
       "status": "accepted",
       "origin": "user",
@@ -2949,7 +3054,8 @@
           "其他对象的下级按类型分组并标数量，可逐个打开。查看流程的动作在流程详情中。",
           "其他对象详情按类型列关系；关系目标和行内引用可跳转。依据核对情况以图标显示，可复制文件路径。",
           "生成时启用编辑器才提供编辑器链接。",
-          "详情标题区省略「已接受」标记。"
+          "详情标题区省略「已接受」标记。",
+          "模块详情列相关验收、结果和跳转。验收详情标明待复验和历史记录，显示本地验收文件的缺失状态。"
         ],
         "purpose": "了解模块的作用和关联文件，并查看其他对象的结构化详情。",
         "route": "当前读法中的对象详情",
@@ -2998,31 +3104,36 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "71ba7b8c390a3d252a3fdd84becae6bc2fda076280142ddc108487e1c43d8228",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "54bc3ea65537026ebb35d1ec1fd1404fc169e74849a4dbad36d7491284833416",
             "path": "skills/arkigo/assets/details.js",
             "symbol": "renderDetails、appendModuleContent、evidenceRows"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "15674711e4dac3c5cffba9ad182cca2e63f22d4ca20818f52a8ef1846aa380d4",
             "path": "skills/arkigo/assets/app.js",
             "symbol": "paintDetail、enter"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
             "path": "skills/arkigo/assets/page.css",
             "symbol": "模块标题、文件列表和详情面板"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
             "path": "skills/arkigo/assets/camera.js",
             "symbol": "focusWithoutMoving"
+          },
+          {
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "bb8a958502c113ad66d658954fa2c1616668caeb8dcafbd10830cbcc3096434d",
+            "path": "skills/arkigo/assets/acceptance.mjs",
+            "symbol": "acceptanceIndex、descendants"
           }
         ],
-        "note": "模块详情展示模块作用与关联文件。摘要和补充职责合并呈现，文件按路径去重，保留符号、核对图标和复制操作。可进入的模块在标题旁显示箭头。详情覆盖画布，隐藏滚动条并保留滚动，打开时保留画布位置和缩放。",
         "status": "implemented"
       }
     },
@@ -3077,43 +3188,43 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "f7a4b7878d9313aa73e9331fb5e602026bcd2b36830c4faea7577cfbdeb49ba8",
             "path": "skills/arkigo/assets/readings/flow.js",
             "symbol": "registerRead 的 render"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
             "path": "skills/arkigo/assets/layout.mjs",
             "symbol": "layoutFlow"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "0e6a8c335b6fe54ce1e877f1517893387da983fe352d308da8aa8258a66834f0",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "83a0adc086920f703d7b74131325bf8b8932d4287fd3ad9d4cde735dc7469bdc",
             "path": "skills/arkigo/assets/graph.js",
             "symbol": "graphCard、renderGraph"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "71ba7b8c390a3d252a3fdd84becae6bc2fda076280142ddc108487e1c43d8228",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "54bc3ea65537026ebb35d1ec1fd1404fc169e74849a4dbad36d7491284833416",
             "path": "skills/arkigo/assets/details.js",
             "symbol": "renderDetails"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
             "path": "skills/arkigo/assets/page.css",
             "symbol": "连线和条件标签"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
             "path": "skills/arkigo/assets/routing.mjs",
             "symbol": "routeConnection、roundedPath"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
             "path": "skills/arkigo/assets/camera.js",
             "symbol": "createCamera、resize"
@@ -3176,19 +3287,19 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "7453e0d7a7025d2094f9a2ab0b208abdf30406ca7b26f95471a5183f0dfcbbd0",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "59577a62fb5fa1f064f42f7674a0a40a48966ff023b8e9dc64a76b04ceed2c29",
             "path": "skills/arkigo/assets/readings/inventory.js",
             "symbol": "inventoryTable"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
             "path": "skills/arkigo/assets/directory.js",
             "symbol": "createDirectory"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "0aadee68a0a2f758dee8f44ed327f69e50b937a22a30b88a0b7d44b86f2319d8",
             "path": "skills/arkigo/assets/readings.css",
             "symbol": ".inventory-results、.inventory-table"
@@ -3301,55 +3412,55 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "0e6a8c335b6fe54ce1e877f1517893387da983fe352d308da8aa8258a66834f0",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "83a0adc086920f703d7b74131325bf8b8932d4287fd3ad9d4cde735dc7469bdc",
             "path": "skills/arkigo/assets/graph.js",
             "symbol": "graphCard、renderGraph"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
             "path": "skills/arkigo/assets/camera.js",
             "symbol": "createCamera、resize"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
             "path": "skills/arkigo/assets/readings/map.js",
             "symbol": "地图读法的 render"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "15674711e4dac3c5cffba9ad182cca2e63f22d4ca20818f52a8ef1846aa380d4",
             "path": "skills/arkigo/assets/app.js",
             "symbol": "drawNavigation、navigate、select"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "41fc638adf6858ad783c4da8ad30def9737ac389f27438eacc2d78df68444c79",
             "path": "skills/arkigo/assets/dom.js",
             "symbol": "codeCheckMark"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
             "path": "skills/arkigo/assets/page.css",
             "symbol": "画布、分区与连线样式"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
             "path": "skills/arkigo/assets/routing.mjs",
             "symbol": "routeConnection、roundedPath、placeConnectionLabel"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "c13c7db280eaec3e7b446f3f1ee8dd0195fbf04cef51b5e9f23e736519693feb",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "d3d3b17ecf428b887ac8c4c129f63c93b3f4e9f1531fba74b5fbaecf29ca456d",
             "path": "skills/arkigo/assets/model.mjs",
             "symbol": "projectRelations"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
             "path": "skills/arkigo/assets/layout.mjs",
             "symbol": "layoutMap"
@@ -3428,31 +3539,31 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "15674711e4dac3c5cffba9ad182cca2e63f22d4ca20818f52a8ef1846aa380d4",
             "path": "skills/arkigo/assets/app.js",
             "symbol": "drawNavigation, navigate, select"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
             "path": "skills/arkigo/assets/directory.js",
             "symbol": "createDirectory"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "bf79ffc877bf003c20101e9f8060846d18a4f8958931a68f568e212b69d9f510",
             "path": "skills/arkigo/assets/page.html",
             "symbol": "顶栏、画布、底栏"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "0d3827bb1a73112ef3c0e31f622642373520bca9342aae08a6fd9c81accb26b3",
             "path": "skills/arkigo/assets/page.css",
             "symbol": "画布选取、焦点和导航样式"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
             "path": "skills/arkigo/assets/camera.js",
             "symbol": "createCamera、resize"
@@ -3505,19 +3616,19 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "03e9616fd419981004f027119b72b42bf6bd2a2636a2949b49787ef0e4e72eb7",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "c7552e9e309ab22a53167c47dfe115c10324d0ce9c8d514e5cc47971b853c590",
             "path": "skills/arkigo/scripts/page.mjs",
             "symbol": "buildPage、inertJson"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
-            "hash": "f0278231cdfd1ed0ed975778cc97d7862229b14188b27fbf0315bf2892c8050e",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "15674711e4dac3c5cffba9ad182cca2e63f22d4ca20818f52a8ef1846aa380d4",
             "path": "skills/arkigo/assets/app.js",
             "symbol": "render、navigate、initialize"
           },
           {
-            "checkedAt": "2026-11-24T05:19:47.462Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "5936aae3f94a564bd16b374bf73e827134e31a0b325ce3d72192db51a9a723b6",
             "path": "skills/arkigo/scripts/lib/render-page.mjs",
             "symbol": "renderPage"
@@ -3642,7 +3753,7 @@
         }
       ],
       "verification": {
-        "checkedAt": "2026-11-24T05:19:47.462Z",
+        "checkedAt": "2026-12-15T08:24:16.495Z",
         "evidence": [
           {
             "kind": "file",
@@ -3661,7 +3772,7 @@
             "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
           }
         ],
-        "note": "在 skills/arkigo/ 运行 npm test，162 项全部通过，含 Chromium 和 WebKit 的 38 项浏览器用例。验证地图和流程缩窄时的卡片坐标及缩放、触摸平移、清单横向滚动及详情操作。另用 Chromium 在 320px 模拟触屏中验证清单水平滑动和调整窗口后保留筛选。",
+        "note": "npm test 全套通过，包含核心、页面、Chromium 与 WebKit 浏览器及端到端测试。",
         "status": "passed"
       }
     },
@@ -4061,14 +4172,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-20T15:01:42.170Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "f2b644d97fe91ebb7c8d5bb3d8bea940ea132e1297b3b3b7fd37b39d37bd2b85",
             "path": "skills/arkigo/scripts/commands/change.mjs",
             "symbol": "change、recordPath"
           },
           {
-            "checkedAt": "2026-11-20T15:01:42.170Z",
-            "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "d782e1bfc764de2fe96353220b802f068c071817dea9414262c1561251c37d22",
             "path": "skills/arkigo/scripts/lib/operations.mjs",
             "symbol": "applyOperations、setPath、remove、applyDecisions"
           }
@@ -4108,7 +4219,7 @@
         }
       ],
       "verification": {
-        "checkedAt": "2026-11-20T15:14:25.556Z",
+        "checkedAt": "2026-12-15T08:24:16.495Z",
         "evidence": [
           {
             "kind": "file",
@@ -4119,7 +4230,7 @@
             "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
           }
         ],
-        "note": "npm run test:core（98）与 npm run test:e2e（11）通过。",
+        "note": "npm test 全套通过，包含核心、页面、Chromium 与 WebKit 浏览器及端到端测试。",
         "status": "passed"
       }
     },
@@ -4217,14 +4328,14 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "1efc4c59844ae3df9b0b6cc7b2ca91976661506bb5711e1647b488d15d268110",
             "path": "skills/arkigo/schemas/decisions-v1.schema.json",
             "symbol": "旧版决定文件格式"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "d782e1bfc764de2fe96353220b802f068c071817dea9414262c1561251c37d22",
             "path": "skills/arkigo/scripts/lib/operations.mjs",
             "symbol": "applyDecisions"
           }
@@ -4479,20 +4590,20 @@
       "implementation": {
         "evidence": [
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
             "hash": "f2b644d97fe91ebb7c8d5bb3d8bea940ea132e1297b3b3b7fd37b39d37bd2b85",
             "path": "skills/arkigo/scripts/commands/change.mjs",
             "symbol": "change、recordPath"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "687f8c5969a65c4ed3eafbe52abd5aa04e1e374e249aa60801c9a9b536b88e17",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "d782e1bfc764de2fe96353220b802f068c071817dea9414262c1561251c37d22",
             "path": "skills/arkigo/scripts/lib/operations.mjs",
             "symbol": "applyOperations、setPath、remove、applyDecisions"
           },
           {
-            "checkedAt": "2026-11-21T07:55:15.127Z",
-            "hash": "eb7c35c6766d5474f5c976a206be2ab1e85f55345f6f1d160a8d3a77652c9d57",
+            "checkedAt": "2026-12-15T08:24:16.495Z",
+            "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
             "path": "skills/arkigo/references/loop.md",
             "symbol": "写代码之前、写完代码之后、用户确认之后"
           }
@@ -5208,6 +5319,51 @@
       "from": "reading",
       "to": "workspace.history-data",
       "type": "reads"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "model.records",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "model.relations",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.check",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.context",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.diagnostics",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.export",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.verify",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "viewer.detail",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "workspace.change",
+      "type": "verifies"
     },
     {
       "from": "reading.context",

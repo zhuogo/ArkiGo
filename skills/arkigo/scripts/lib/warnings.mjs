@@ -1,9 +1,10 @@
+import { acceptanceIndex } from '../../assets/acceptance.mjs';
 import { openDecision, ownerId, implementable } from './design.mjs';
 import { evidenceFor, needsReview } from './evidence.mjs';
 
-export function warningsFor(design, index, root, selected) {
+export function warningsFor(design, index, root, selected, acceptance = acceptanceIndex(design, index.objects)) {
   const targets = new Set(), verified = new Set(), blocked = new Set();
-  for (const relation of design.relations) {
+  for (const relation of acceptance.relations) {
     const to = ownerId(relation.to);
     targets.add(to);
     if (relation.type === 'verifies') verified.add(to);
@@ -20,6 +21,8 @@ export function warningsFor(design, index, root, selected) {
       warn('THIN_MODULE', '模块没有职责或下级。');
     }
     if (type === 'flow' && !body.steps.some(step => step.failure?.trim())) warn('FLOW_NO_FAILURE', '补充失败处理。');
+    if (acceptance.unlinked.has(id)) warn('ACCEPTANCE_UNLINKED', '验收归属不明，请用 verifies 指定验证对象。');
+    if (item.verification?.status === 'stale') warn('VERIFICATION_STALE', '验收标准已变，待复验。');
     if (type === 'rule' && !verified.has(id)) warn('RULE_NO_ACCEPTANCE', '没有指向该规则的验收。');
     if (status === 'accepted' && blocked.has(id)) warn('ACCEPTED_BUT_BLOCKED', '已接受，但仍受未决问题阻塞。');
     if (openDecision(item)) warn('OPEN_DECISION', '需要用户定结论。');
@@ -30,7 +33,10 @@ export function warningsFor(design, index, root, selected) {
     }
     if (implementable.has(type) && !item.implementation) warn('NOT_CHECKED', '尚未核对实现情况。');
     for (const row of evidenceFor(item, root, cache)) {
-      if (needsReview(row)) warn('STALE_EVIDENCE', '依据需复查：' + row.path + (row.symbol ? '#' + row.symbol : ''));
+      if (!needsReview(row)) continue;
+      const path = row.path + (row.symbol ? '#' + row.symbol : '');
+      if (row.of === 'verification') warn('VERIFICATION_EVIDENCE_MISSING', '验收证据文件缺失：' + path);
+      else warn('STALE_EVIDENCE', '依据需复查：' + path);
     }
   }
   return result;

@@ -1,5 +1,6 @@
 import { fail, CliError } from './errors.mjs';
-import { indexDesign, descendants, ownerId, implementable, relationKey } from './design.mjs';
+import { acceptanceIndex } from '../../assets/acceptance.mjs';
+import { compare, indexDesign, descendants, ownerId, implementable, relationKey } from './design.mjs';
 import { stampEvidence } from './evidence.mjs';
 import { references } from './inline.mjs';
 
@@ -183,15 +184,45 @@ function apply(design, op, { root, now, by }) {
   }
 }
 
+// Compare only the executable case, its targets and their constraints. Metadata and
+// presentation edits do not require a new run, nor does making an inferred link explicit.
+function standards(design) {
+  const objects = new Map(design.objects.map(item => [item.id, item]));
+  const { targets } = acceptanceIndex(design, objects);
+  return id => {
+    const body = objects.get(id)?.body;
+    const checks = (targets.get(id) ?? []).map(({ to, when }) => {
+      const target = objects.get(ownerId(to));
+      const rule = target?.type === 'rule' ? target.body : null;
+      return [to, when, rule?.when, rule?.constraint, rule?.exceptions ?? [], target?.body?.success ?? []];
+    }).sort(([a], [b]) => compare(a, b));
+    return JSON.stringify([body?.given ?? [], body?.when, body?.then, checks],
+      (_, value) => typeof value === 'string' ? value.trim() : value);
+  };
+}
+
 export function applyOperations(design, ops, options) {
   if (!Array.isArray(ops)) invalid('Expected a JSON array of operations.');
   const result = structuredClone(design);
+  const recorded = new Map();
+  let current;
   for (const [index, op] of ops.entries()) {
-    try { apply(result, op, options); }
-    catch (error) {
+    try {
+      apply(result, op, options);
+      if (op.op === 'verify') {
+        // A verify applies to the standard at this point in the batch, not to later edits.
+        current ??= standards(result);
+        recorded.set(op.id, current(op.id));
+      } else current = null;
+    } catch (error) {
       if (error instanceof CliError) error.details = { index, ...(text(op?.id) && { id: op.id }), ...error.details };
       throw error;
     }
+  }
+  const before = standards(design);
+  const after = current ?? standards(result);
+  for (const { id, verification } of result.objects) {
+    if (verification && (recorded.get(id) ?? before(id)) !== after(id)) verification.status = 'stale';
   }
   return result;
 }

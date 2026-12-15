@@ -12,7 +12,14 @@ const fieldLabels = {
   from: '从', to: '到', code: '错误码'
 };
 const evidenceLabels = { ok: '正常', changed: '内容已变', missing: '文件缺失', unrecorded: '待核对' };
-const verificationStates = { passed: '通过', failed: '未通过', unknown: '未验证' };
+const verificationStates = { passed: '通过', failed: '未通过', stale: '待复验', unknown: '未验证' };
+function verificationLabel(object, ctx) {
+  const status = verificationStates[object.verification?.status ?? 'unknown'];
+  const missing = Object.hasOwn(ctx.evidence, object.id) && ctx.evidence[object.id]
+    .some(row => row.of === 'verification' && row.state === 'missing');
+  return missing ? status + ' · 验收证据文件缺失' : status;
+}
+
 const origins = { user: '来自用户', ai: '来自 AI', code: '来自代码', doc: '来自文档' };
 
 function detailSection(title, content, key) {
@@ -264,6 +271,18 @@ function appendModuleContent(content, object, ctx) {
   }
   const relatedFiles = files.size ? evidenceRows(ctx, files.values()) : make('p', 'muted', '暂无关联文件');
   content.append(detailSection('关联文件', relatedFiles, 'files'));
+
+  const checks = ctx.acceptance.related(descendants(ctx.index, object.id));
+  if (checks.size) {
+    const list = make('ul', 'child-list');
+    for (const id of checks) {
+      const item = ctx.index.get(id);
+      const row = make('li');
+      row.append(objectLink(ctx, id), make('span', 'relation-note', verificationLabel(item, ctx)));
+      list.append(row);
+    }
+    content.append(detailSection('相关验收', list, 'acceptance'));
+  }
 }
 
 function relationRows(ctx, entries, subject) {
@@ -365,7 +384,11 @@ function appendEvidence(content, object, ctx) {
   if (object.type === 'acceptance') {
     const verification = object.verification;
     const body = make('div');
-    body.append(make('p', 'muted', verificationStates[verification?.status ?? 'unknown']));
+    body.append(make('p', 'muted', verificationLabel(object, ctx)));
+    if (ctx.acceptance.unlinked.has(object.id)) body.append(make('p', 'muted', '验收归属不明，请补充验证关系。'));
+    if (verification?.status === 'stale') {
+      body.append(make('p', 'muted', '标准已变，以下为上次记录 · ' + verification.checkedAt));
+    }
     if (verification?.note) body.append(rich(make('p'), verification.note, ctx));
     if (verification?.evidence?.length) {
       body.append(evidenceRows(ctx, evidenceEntries(ctx, object, verification.evidence, 'verification')));

@@ -12,7 +12,7 @@ const brief = item => '- **' + prose(item.title) + '** (`' + item.id + '`)';
 const summarized = item => brief(item) + (item.summary ? ' · ' + prose(item.summary) : '');
 
 export default function context(options, [id]) {
-  const { locations, design, index, rev } = readModel(options);
+  const { locations, design, index, acceptance, rev } = readModel(options);
   const item = getObject(index, id);
   const dir = projectPath(locations.root, locations.dir);
   const folder = assetFolder(locations.root, locations.assets);
@@ -56,7 +56,6 @@ export default function context(options, [id]) {
     const { from, to, type } = relation;
     const a = ownerId(from), b = ownerId(to);
     if (type === 'governed_by' && target.has(a)) add(3, to);
-    if (type === 'verifies' && target.has(b)) add(4, from);
     if (['reads', 'writes', 'calls'].includes(type) && a === id) {
       if (['entity', 'interface'].includes(index.objects.get(b).type)) add(5, to);
     }
@@ -65,6 +64,7 @@ export default function context(options, [id]) {
     if (type === 'depends_on' && b === id && a !== id) add(6, from);
     if (type === 'blocks' && b === id && openDecision(index.objects.get(a))) add(7, from);
   }
+  for (const check of acceptance.related(target)) if (check !== id) add(4, check);
   for (const child of index.children.get(id) ?? []) if (child.type === 'interface') add(5, child.id);
   const relevant = new Set([id, ...parts.flat().map(row => row.id)]);
   const cache = new Map();
@@ -72,13 +72,15 @@ export default function context(options, [id]) {
     const target = index.objects.get(id);
     const evidence = evidenceFor(target, locations.root, cache);
     if (!target.implementation && !evidence.length && id !== item.id) continue;
-    const state = target.implementation?.status ?? '未核对';
+    const state = target.type === 'acceptance' ? target.verification?.status ?? '未验证'
+      : target.implementation?.status ?? '未核对';
     const lines = [brief(target) + ' · ' + state];
     if (target.implementation?.note) lines.push('  - ' + prose(target.implementation.note));
     for (const entry of evidence) {
       const status = { missing: '缺失，需复查', changed: '内容已变，需复查', unrecorded: '未记录哈希', ok: '正常' };
-      lines.push('  - ' + prose(entry.path) + (entry.symbol ? ' · ' + prose(entry.symbol) : '') + ' · ' +
-        status[entry.state]);
+      const label = entry.of === 'verification' ? '验收证据 · ' : '';
+      const symbol = entry.symbol ? ' · ' + prose(entry.symbol) : '';
+      lines.push('  - ' + label + prose(entry.path) + symbol + ' · ' + status[entry.state]);
     }
     parts[8].push(row(target, lines.join('\n')));
   }

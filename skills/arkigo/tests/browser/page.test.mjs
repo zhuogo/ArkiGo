@@ -175,13 +175,13 @@ for (const name of selected) {
     assert.deepEqual(errors, []);
   });
 
-  test(`${name}: a module shows its purpose and files and can be entered from the title`, async (t) => {
+  test(`${name}: a module shows purpose, files and related acceptance and can be entered from the title`, async (t) => {
     const { page } = await open(t);
     await card(page, 'booking').click();
     assert.deepEqual({ selected: (await state(page)).selected, detail: (await state(page)).detail },
       { selected: 'booking', detail: 'booking' });
     const detail = page.locator('#detail');
-    assert.deepEqual(await detail.locator('h3').allTextContents(), ['模块作用', '关联文件']);
+    assert.deepEqual(await detail.locator('h3').allTextContents(), ['模块作用', '关联文件', '相关验收']);
     assert.match(await detail.locator('[data-field="purpose"]').innerText(), /管理医生排班.*锁定号源并写入预约单/s);
     assert.deepEqual(await detail.locator('.source-path').allTextContents(), ['src/booking/reserve.ts']);
     assert.equal(await detail.locator('.detail-meta').count(), 0);

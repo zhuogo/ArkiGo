@@ -1,7 +1,6 @@
 const inventoryColumns = {
   rule: [['触发条件', ({ body }) => body.when], ['约束', ({ body }) => body.constraint]],
-  acceptance: [['当', ({ body }) => body.when], ['验收结果', (object) =>
-    verificationStates[object.verification?.status ?? 'unknown']]],
+  acceptance: [['当', ({ body }) => body.when], ['验收结果', verificationLabel]],
   decision: [['问题', ({ body }) => body.question], ['结论', ({ body }) => body.chosen == null
     ? '待定' : body.options?.[body.chosen]?.title]],
   entity: [['字段数', ({ body }) => body.fields?.length ?? 0], ['归属', ({ body }) => body.ownership]],
@@ -42,7 +41,7 @@ function inventoryTable(ctx, type, rows) {
     const first = row.insertCell();
     const action = inspectButton(ctx, object);
     first.append(action);
-    const values = [...inventoryColumns[type].map(([, value]) => value(object)),
+    const values = [...inventoryColumns[type].map(([, value]) => value(object, ctx)),
       module?.title, statuses[object.status]];
     for (const value of values) {
       row.insertCell().append(rich(make('span'), String(value ?? '—'), ctx));

@@ -12,7 +12,7 @@ const required = new Set(definitions.object.required);
 const bodySchemas = new Map(definitions.object.allOf.map(rule =>
   [rule.if.properties.type.const, rule.then.properties.body]));
 const blockSchemas = new Map(definitions.block.allOf.map(rule => [rule.if.properties.type.const, rule.then]));
-export const implementable = new Set(['module', 'flow', 'rule', 'entity', 'interface', 'screen']);
+export { descendants, implementable } from '../../assets/acceptance.mjs';
 export const types = ['system', 'actor', 'module', 'flow', 'rule', 'entity', 'interface', 'screen',
   'acceptance', 'decision'];
 const optionalEmpty = value => value === '' || (Array.isArray(value) && value.length === 0);
@@ -70,17 +70,6 @@ export function indexDesign(design) {
     siblings.sort((a, b) => (a.order ?? 0) - (b.order ?? 0) || compare(a.id, b.id));
   }
   return { objects, children, system: children.get(null)?.[0] };
-}
-
-export function descendants(index, id) {
-  const ids = new Set(), pending = [id];
-  while (pending.length) {
-    const current = pending.pop();
-    if (ids.has(current)) continue;
-    ids.add(current);
-    for (const child of index.children.get(current) ?? []) pending.push(child.id);
-  }
-  return ids;
 }
 
 export function ancestry(index, id) {

@@ -104,6 +104,8 @@ arkigo change --from-decisions decisions.json --reason "用户在页面上拍板
 | `ASSET_MISSING` | 图片不在 `docs/arkigo/assets/` 里 |
 | `OP_INVALID` | 修改项本身不成立，例如对验收用 `implement`，或用 `update` 改 `implementation` |
 
+`query`、`check`、`verify` 和 `export md` 的 `--under` 包含指定对象本身、各层下级，以及通过 `verifies` 验证这些对象或流程步骤的验收。多条关系命中同一验收只收一次。`context` 也按这个范围收集验收。
+
 ## `check`
 
 ```bash
@@ -119,6 +121,9 @@ arkigo check --strict        # 有提醒时退出码 1
 | `SYSTEM_INCOMPLETE` | 项目缺用户、目标或范围 | 补上；不知道就问用户 |
 | `THIN_MODULE` | 模块没有职责也没有下级 | 写清它负责什么，或删掉这个空壳 |
 | `FLOW_NO_FAILURE` | 流程没有任何一步说明失败时怎么办 | 找出会失败的步骤，写 `failure` |
+| `VERIFICATION_STALE` | 标准已变，旧结果待复验 | 按新标准执行，回写实测结果 |
+| `ACCEPTANCE_UNLINKED` | 缺少明确验证目标 | 用 `verifies` 指定目标 |
+| `VERIFICATION_EVIDENCE_MISSING` | 本地验收证据文件缺失 | 检查项目根目录和文件位置，恢复证据或重新验证并记录 |
 | `RULE_NO_ACCEPTANCE` | 规则没有验收指向它 | 加一条验收并用 `verifies` 连上 |
 | `OPEN_DECISION` | 有未决的待定项 | 等用户定，不要替他选 |
 | `ACCEPTED_BUT_BLOCKED` | 已接受的对象被未决问题卡住 | 先让用户定那个问题，再实现 |
@@ -136,9 +141,9 @@ arkigo verify --under order
 arkigo verify --since HEAD~5
 ```
 
-逐条检查实现依据指向的文件：`ok` 没变，`changed` 内容变了，`missing` 文件不见了，`unrecorded` 没有记录过指纹。`sources` 里指向文件的依据只检查文件是否存在。`--since` 另外标出自那个提交以来被改动过的依据文件。
+逐条检查实现依据指向的文件：`ok` 没变，`changed` 内容变了，`missing` 文件不见了，`unrecorded` 没有记录过指纹。`sources` 和 `verification.evidence` 里的 `file` 只检查文件是否存在。验收文件行的 `of` 是 `verification`，验收节点行的 `of` 是 `acceptance`，其 `state` 是 `unknown`、`passed`、`failed` 或 `stale`。即使没有文件也能看到验收节点。`--since` 另外标出自那个提交以来被改动过的依据文件。
 
-有 `changed` 或 `missing` 时退出码是 1，结果写在标准错误（`code` 为 `EVIDENCE_STALE`）。这不是命令执行失败，而是它要告诉你的结果：这些对象需要对照代码复查。文件变了不等于设计过时了，程序判断不了这一点，要你读代码。
+有 `changed`、`missing` 或待复验 `stale` 时退出码是 1，结果写在标准错误（`code` 为 `EVIDENCE_STALE`）。这不是命令执行失败，而是它要告诉你的结果：这些对象需要对照代码复查。文件变了不等于设计过时了，程序判断不了这一点，要你读代码。
 
 ## `history` 与 `diff`
 

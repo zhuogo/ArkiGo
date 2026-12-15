@@ -8,8 +8,8 @@ import { bytes, page } from '../lib/output.mjs';
 export const flags = { id: 1, search: 1, type: 1, status: 1, implementation: 1, under: 1, field: 2 };
 export const paging = true;
 
-function filter(options, index, root) {
-  const ids = scope(index, options.under), cache = new Map();
+function filter(options, index, root, acceptance) {
+  const ids = scope(index, options.under, acceptance), cache = new Map();
   for (const [key, accepted] of [
     ['type', types],
     ['status', ['proposed', 'accepted', 'retired']],
@@ -37,7 +37,7 @@ function matches(item, needle) {
 }
 
 export default function query(options) {
-  const { design, index, locations, rev } = readModel(options);
+  const { design, index, acceptance, locations, rev } = readModel(options);
   const { id, field, search } = options;
   const meta = { ok: true, rev };
   const filterNames = ['type', 'status', 'implementation', 'under'];
@@ -63,7 +63,7 @@ export default function query(options) {
   if (id !== undefined) {
     const item = getObject(index, id);
     const rows = [{ role: 'object', id, value: item }];
-    for (const value of design.relations) {
+    for (const value of acceptance.relations) {
       if (ownerId(value.from) === id || ownerId(value.to) === id) rows.push({ role: 'relation', value });
     }
     for (const child of index.children.get(id) ?? []) rows.push({ role: 'child', ...summary(child) });
@@ -71,7 +71,7 @@ export default function query(options) {
   }
   if (search !== undefined || filtered) {
     if (search !== undefined && !search.trim()) fail('INVALID_ARGUMENT', '--search needs text.');
-    const select = filter(options, index, locations.root);
+    const select = filter(options, index, locations.root, acceptance);
     const rows = [];
     for (const item of design.objects.filter(select)) {
       if (search === undefined) rows.push(summary(item));

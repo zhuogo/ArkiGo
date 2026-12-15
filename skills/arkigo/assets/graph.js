@@ -15,11 +15,16 @@ function graphCard(ctx, card, data, marks) {
   if (data.phase) head.append(make('span', 'step-phase', data.phase));
   else if (implementation) head.append(codeCheckMark(data, ctx.evidence));
   const flags = make('span', 'card-flags');
-  for (const [type, relations] of Object.entries(marks ?? {})) {
+  const counts = new Map(Object.entries(marks ?? {}).map(([type, rows]) => [type, rows.length]));
+  if (data.type === 'module') {
+    const checks = ctx.acceptance.related(descendants(ctx.index, data.id));
+    if (checks.size) counts.set('verifies', checks.size);
+  }
+  for (const [type, count] of counts) {
     const label = annotationTypes[type];
     const mark = make('span', 'card-count');
-    mark.title = types[label] + ' ' + relations.length;
-    mark.append(icon(label), textNode(String(relations.length)));
+    mark.title = types[label] + ' ' + count;
+    mark.append(icon(label), textNode(String(count)));
     flags.append(mark);
   }
   if (data.failure) {
