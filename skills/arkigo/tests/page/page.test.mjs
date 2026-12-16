@@ -139,6 +139,18 @@ test('a blocked connection takes a short curved route around the card', () => {
   assert.match(roundedPath(points, cards), / Q/);
 });
 
+test('narrow manual gaps keep a route without cutting through any card', () => {
+  for (const gap of [1, 2, 3]) {
+    const cards = Array.from({ length: 9 }, (_, i) => ({
+      x: i % 3 * (264 + gap), y: Math.floor(i / 3) * (136 + gap), width: 264, height: 136
+    }));
+    const points = routeConnection(cards[4], cards[0], cards, false, false);
+    assert.ok(points?.length > 1, 'gap ' + gap);
+    assert.ok(points.slice(1).every((point, i) =>
+      cards.every(card => !segmentHitsBox(points[i], point, card))));
+  }
+});
+
 test('projection lifts endpoints, merges parallel relations and counts annotations', () => {
   const relations = [
     edge('appointment', 'visit-record'), edge('reserve-api', 'visit-api'), edge('appointment', 'reserve-api'),

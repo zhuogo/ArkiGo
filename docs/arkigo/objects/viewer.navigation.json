@@ -18,7 +18,8 @@
       "route": "#/<读法>/<对象ID>",
       "states": [
         "尊重减少动态效果偏好；使用键盘可阅读和导航。",
-        "窄屏初始比例的卡片字号目标至少 12px。"
+        "窄屏初始比例的卡片字号目标至少 12px。",
+        "独立页和嵌入页共用查找面板。标题、关闭键、圆角搜索栏和结果计数固定，图标与文字居中对齐。焦点在输入框时仅整栏显示轮廓，键盘操作各按钮和结果时可辨焦点。长列表在下方独立滚动，改词回到首项，空结果提示换词。"
       ]
     },
     "sources": [
@@ -68,37 +69,37 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "drawNavigation, navigate, select"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "601fc42506f03fabecd8afe4bc65b3cb622310a8135c380aaede04102a96bd95",
           "path": "skills/arkigo/assets/directory.js",
           "symbol": "createDirectory"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "eeb15e0cf22ac21d956fb422fa9ad1fc87f8d0dccd66dd788d96a87339ad33b9",
           "path": "skills/arkigo/assets/page.html",
           "symbol": "顶栏、画布、底栏"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "d9dc968d2cffa8e7fc72711f6957050c39ed66cd31e2498e8e45da4256d454c3",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "6bc8517e963e2ed996f25c2b0905d6c982dff675bfb8595f8d3578b8f4b0698c",
           "path": "skills/arkigo/assets/page.css",
           "symbol": "画布选取、焦点和导航样式"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "586ce7bff8e080d08f0b79aa131992ff62988fc5b411e3a0d41c6df218187a65",
           "path": "skills/arkigo/assets/camera.js",
           "symbol": "createCamera、resize"
         }
       ],
-      "note": "顶栏仅显示路径、查找和主题。查找的归属树和详情省略已接受标记，其他设计状态仍显示。版本保留在页面数据中。 窗口大小变化时，画布保留当前缩放与视图中心。",
+      "note": "顶栏仅显示路径、查找和主题。查找的归属树和详情省略已接受标记，其他设计状态仍显示。版本保留在页面数据中。 窗口大小变化时，画布保留当前缩放与视图中心。 独立页和隔离嵌入页共用查找面板。整栏展示焦点，标题、输入和计数固定，只有目录和结果滚动。支持上下键移动焦点，回车跳转，空结果提示换词。",
       "status": "implemented"
     }
   },

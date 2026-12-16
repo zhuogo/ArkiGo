@@ -13,6 +13,7 @@ for (const name of process.env.ARKIGO_BROWSERS?.split(',') ?? Object.keys(engine
     writeFileSync(join(area.assets, 'icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>');
     area.change([
       add('sales', 'module', '销售'),
+      ...Array.from({ length: 24 }, (_, i) => add('stock-' + i, 'entity', '库存条目 ' + i, {}, 'sales')),
       add('policy', 'spec', '预订规格', { description: '提交 **[[order|订单]]**', constraints: ['库存充足'] },
         'sales', { notes: [{ type: 'image', path: 'icon.svg' }] }),
       add('order', 'entity', '订单模型', { ownership: '销售' }, 'sales'),
@@ -38,7 +39,28 @@ for (const name of process.env.ARKIGO_BROWSERS?.split(',') ?? Object.keys(engine
     await page.setContent('<iframe width="1120" height="760" sandbox="allow-scripts"></iframe>');
     await page.locator('iframe').evaluate((frame, srcdoc) => { frame.srcdoc = srcdoc; }, html);
     const frame = page.frameLocator('iframe');
+    const sales = frame.locator('.graph-card[data-id="sales"]');
+    await sales.waitFor();
+    // The call stays within sales. Acceptance and decision annotations never create root lines.
+    assert.equal(await frame.locator('#world .graph-edge').count(), 0);
+    await sales.dblclick();
+    await frame.locator('.graph-edge[data-from="policy"][data-to="api"]').waitFor({ state: 'attached' });
     await frame.locator('#search-open').click();
+    const input = frame.getByRole('searchbox');
+    await input.fill('库存条目');
+    assert.equal(await frame.locator('.search-result').count(), 24);
+    const field = frame.locator('.search-field');
+    const box = await field.boundingBox();
+    assert.equal(await field.evaluate(el => getComputedStyle(el).outlineWidth), '2px');
+    assert.equal(await input.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+    assert.ok(await frame.locator('.search-scroll').evaluate(el => {
+      el.scrollTop = el.scrollHeight;
+      return el.scrollTop > 0;
+    }));
+    assert.deepEqual(await field.boundingBox(), box);
+    await input.fill('不存在的条目');
+    assert.ok(await frame.locator('.search-empty').isVisible());
+    await input.fill('');
     await frame.locator('[data-mode="inventory"]').click();
     await frame.getByLabel('对象类型').selectOption('spec');
     await frame.getByRole('button', { name: '预订规格' }).click();

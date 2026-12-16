@@ -53,25 +53,25 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "5e3c857db80a8beca1ab33ffe200d2055b501c383550aaa32fdb9df8370146e6",
           "path": "skills/arkigo/assets/readings/inventory.js",
           "symbol": "inventoryTable"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "601fc42506f03fabecd8afe4bc65b3cb622310a8135c380aaede04102a96bd95",
           "path": "skills/arkigo/assets/directory.js",
           "symbol": "createDirectory"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "0aadee68a0a2f758dee8f44ed327f69e50b937a22a30b88a0b7d44b86f2319d8",
           "path": "skills/arkigo/assets/readings.css",
           "symbol": ".inventory-results、.inventory-table"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "5f25e032e1f9281f9a587d378ca5f4bf018ea3a5e870b460af75fd62aec2dcae",
           "path": "skills/arkigo/assets/inventory.mjs",
           "symbol": "inventoryRows"

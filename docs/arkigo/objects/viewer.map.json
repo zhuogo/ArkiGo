@@ -20,7 +20,8 @@
       "route": "#/map/<对象ID>",
       "states": [
         "无卡片时显示空层，可以点击顶栏当前路径查看本层详情。",
-        "使用指针平移或拖动卡片时，画布边缘不显示焦点轮廓。"
+        "使用指针平移或拖动卡片时，画布边缘不显示焦点轮廓。",
+        "独立与嵌入地图按相同规则显示跨卡真实关系。卡片间隙狭窄时仍应沿可用通道走线，适应画布后可查看连接。"
       ]
     },
     "sources": [
@@ -102,61 +103,61 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "fc9f0f235cebf7f0911a868d846ed7f36a76bac1232402f5fe94317bc250656e",
           "path": "skills/arkigo/assets/graph.js",
           "symbol": "graphCard、renderGraph"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "586ce7bff8e080d08f0b79aa131992ff62988fc5b411e3a0d41c6df218187a65",
           "path": "skills/arkigo/assets/camera.js",
           "symbol": "createCamera、resize"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
           "path": "skills/arkigo/assets/readings/map.js",
           "symbol": "地图读法的 render"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "drawNavigation、navigate、select"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "41fc638adf6858ad783c4da8ad30def9737ac389f27438eacc2d78df68444c79",
           "path": "skills/arkigo/assets/dom.js",
           "symbol": "codeCheckMark"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "d9dc968d2cffa8e7fc72711f6957050c39ed66cd31e2498e8e45da4256d454c3",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "6bc8517e963e2ed996f25c2b0905d6c982dff675bfb8595f8d3578b8f4b0698c",
           "path": "skills/arkigo/assets/page.css",
           "symbol": "画布、分区与连线样式"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "494a4454aca41e7c02210ebc45bc1a26a90656837df9c096cc8ee61e740f1f17",
           "path": "skills/arkigo/assets/routing.mjs",
           "symbol": "routeConnection、roundedPath、placeConnectionLabel"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "ffeef17d3326ee0eecd74d00bea19c15be355d2cf79d8578825cf1e7ba126b07",
           "path": "skills/arkigo/assets/model.mjs",
           "symbol": "projectRelations"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
           "path": "skills/arkigo/assets/layout.mjs",
           "symbol": "layoutMap"
         }
       ],
-      "note": "分区边框仅作视觉分组，走线可穿过边框或经过分区外。箭头和半透明标签使用与连线对应的色调，悬停或键盘聚焦标签时，对应连线加粗并显示在其他线前面。 走线优先在卡片与首尾拐点之间留 28 个画布像素，转角圆滑后保留可见的直线段，狭窄通路可以缩短这段距离。 地图沿用布局引擎默认的 1280px 排版宽度。窄屏可在画布空白处滑动查看，缩放和已保存的卡片位置可继续使用。",
+      "note": "分区边框仅作视觉分组，走线可穿过边框或经过分区外。箭头和半透明标签使用与连线对应的色调，悬停或键盘聚焦标签时，对应连线加粗并显示在其他线前面。 走线优先在卡片与首尾拐点之间留 28 个画布像素，转角圆滑后保留可见的直线段，狭窄通路可以缩短这段距离。 地图沿用布局引擎默认的 1280px 排版宽度。窄屏可在画布空白处滑动查看，缩放和已保存的卡片位置可继续使用。 手动排布的卡片之间允许最后以半像素安全距离尝试避障。适应画布按实际范围缩小，连线最细为一个屏幕像素。",
       "status": "implemented"
     }
   },

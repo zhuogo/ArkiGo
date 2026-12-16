@@ -37,6 +37,7 @@ function createDirectory(ctx) {
     });
     clear.classList.add('search-clear');
     field.append(icon('search'), input, clear);
+    const scroll = make('div', 'search-scroll');
     const list = make('div', 'search-results');
     const count = make('output', 'muted');
     count.setAttribute('aria-live', 'polite');
@@ -53,6 +54,10 @@ function createDirectory(ctx) {
       count.textContent = typed ? entries.length + ' 个结果' : '';
       contentsTree.hidden = typed;
       list.replaceChildren();
+      scroll.scrollTop = 0;
+      if (typed && !entries.length) {
+        list.append(make('p', 'search-empty muted', '没有匹配的对象，换个关键词试试'));
+      }
       for (const { object, path } of entries) {
         const link = objectLink(ctx, object.id, undefined, 'search-result', true);
         const labels = make('span');
@@ -64,13 +69,22 @@ function createDirectory(ctx) {
     };
     input.addEventListener('input', render);
     input.addEventListener('keydown', (event) => {
+      if (event.isComposing) return;
       if (event.key === 'ArrowDown') {
         event.preventDefault();
-        (list.querySelector('a') ?? contentsTree.querySelector('a'))?.focus();
+        scroll.querySelector(contentsTree.hidden ? '.search-result' : '.tree-object')?.focus();
       }
       if (event.key === 'Enter') list.querySelector('a')?.click();
     });
-    contents.append(field, count, list, contentsTree);
+    list.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      const link = event.target.closest('.search-result');
+      if (event.key === 'ArrowUp') (link.previousElementSibling ?? input).focus();
+      else link.nextElementSibling?.focus();
+    });
+    scroll.append(list, contentsTree);
+    contents.append(field, count, scroll);
     open('search', '查找', contents, input);
   }
 

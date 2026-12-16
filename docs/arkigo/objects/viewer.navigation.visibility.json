@@ -1,0 +1,46 @@
+{
+  "object": {
+    "id": "viewer.navigation.visibility",
+    "type": "acceptance",
+    "title": "键盘查找与结果滚动",
+    "summary": "键盘查找与结果滚动",
+    "parent": "viewer.navigation",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "then": [
+        "输入框只有整栏圆角焦点，标题和搜索栏保持原位，长标题可换行。",
+        "无匹配时提示换词，清除可恢复目录，键盘能进入结果、跳转和退出。"
+      ],
+      "when": "在独立页和嵌入页用深浅主题、桌面和手机打开查找，输入匹配很多项的词，滚动到末尾，改词再清空。"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 查找弹窗和原生画布实测要求"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T06:14:56.472Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/page.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/embed.test.mjs"
+        }
+      ],
+      "note": "skills/arkigo 下 npm test 通过。Chromium 和 WebKit 验证深浅色、移动端、长标题、40 项结果、空结果、清除和键盘跳转。隔离 iframe 实测 24 项滚动，独立页与嵌入页实测滚动 260px 后搜索栏位移为 0。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.navigation.visibility",
+      "to": "viewer.navigation",
+      "type": "verifies"
+    }
+  ]
+}

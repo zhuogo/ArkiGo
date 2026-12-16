@@ -342,6 +342,82 @@ for (const name of selected) {
       [...document.querySelectorAll('#detail img')].every((image) => image.naturalWidth > 0));
   });
 
+  test(`${name}: find keeps one focus ring and a fixed field while navigating long results`, async (t) => {
+    const design = createBoundaries().crowded;
+    design.objects[1].title = 'X'.repeat(80);
+    const url = await writePage(t, pageInput(design));
+    for (const options of [{ colorScheme: 'dark' }, { viewport: mobile, isMobile: true, hasTouch: true }]) {
+      const { page, errors } = await open(t, '', options, url);
+      await page.locator('#search-open').click();
+      const input = page.getByRole('searchbox');
+      const field = page.locator('.search-field');
+      const scroll = page.locator('.search-scroll');
+      const results = page.locator('.search-result');
+      await input.fill('item-');
+      assert.equal(await results.count(), 40);
+      assert.equal(await input.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+      assert.equal(await field.evaluate(el => getComputedStyle(el).outlineWidth), '2px');
+      const box = await field.boundingBox();
+      assert.ok(await scroll.evaluate(el => el.scrollWidth <= el.clientWidth));
+      await scroll.evaluate(el => { el.scrollTop = el.scrollHeight; });
+      assert.ok(await scroll.evaluate(el => el.scrollTop > 0));
+      assert.deepEqual(await field.boundingBox(), box);
+      await input.fill('item-0');
+      assert.equal(await scroll.evaluate(el => el.scrollTop), 0);
+      await input.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      assert.ok(await results.nth(1).evaluate(el => el.matches(':focus-visible')));
+      assert.equal(await field.evaluate(el => getComputedStyle(el).outlineStyle), 'none');
+      await page.keyboard.press('ArrowUp');
+      await page.keyboard.press('ArrowUp');
+      assert.ok(await input.evaluate(el => el.matches(':focus')));
+      await input.fill('zz-no-match');
+      assert.equal(await results.count(), 0);
+      assert.ok(await page.locator('.search-empty').isVisible());
+      assert.ok(await scroll.evaluate(el => el.scrollHeight <= el.clientHeight));
+      assert.deepEqual(await field.boundingBox(), box);
+      await page.getByRole('button', { name: '清除搜索' }).click();
+      assert.ok(await page.locator('.search-directory').isVisible());
+      await page.keyboard.press('Escape');
+      await page.locator('#browse').waitFor({ state: 'hidden' });
+      await page.locator('#search-open').click();
+      await input.fill('item-001');
+      await input.press('Enter');
+      await page.locator('#browse').waitFor({ state: 'hidden' });
+      assert.equal((await state(page)).selected, 'item-001');
+      assert.deepEqual(errors, []);
+    }
+  });
+
+  test(`${name}: tight manual positions keep a path and fit includes distant endpoints`, async (t) => {
+    const design = createBoundaries().crowded;
+    design.objects = design.objects.slice(0, 10);
+    const positions = Object.fromEntries(design.objects.slice(1).map(({ id }, i) =>
+      [id, { x: i % 3 * 267, y: Math.floor(i / 3) * 139 }]));
+    positions['item-008'].x = 3400;
+    design.relations = [
+      { from: 'item-004', to: 'item-000', type: 'calls' },
+      { from: 'item-000', to: 'item-008', type: 'calls' }
+    ];
+    const url = await writePage(t, pageInput(design, { layout: { views: { crowded: positions } } }));
+    const { page, errors } = await open(t, '', { viewport: mobile }, url);
+    await page.locator('#fit').click();
+    const viewport = await page.locator('#viewport').boundingBox();
+    for (const id of ['item-004', 'item-000', 'item-008']) {
+      assert.ok(within(await card(page, id).boundingBox(), viewport), id);
+    }
+    const lines = page.locator('#world .graph-edge');
+    assert.equal(await lines.count(), 2);
+    for (const line of await lines.all()) {
+      assert.ok(within(await line.boundingBox(), viewport));
+      assert.ok(await line.evaluate(el => el.getTotalLength() > 0 && getComputedStyle(el).stroke !== 'none'));
+    }
+    const before = (await state(page)).camera.k;
+    await page.locator('#zoom-out').click();
+    assert.ok((await state(page)).camera.k <= before);
+    assert.deepEqual(errors, []);
+  });
+
   test(`${name}: panning and dragging never select canvas text or outline its edges`, async (t) => {
     const { page } = await open(t, '#/map/reserve');
     const viewport = page.locator('#viewport');

@@ -30,6 +30,7 @@ function createCamera(ctx) {
 
   function apply() {
     world.style.transform = transform(value);
+    world.style.setProperty('--screen-pixel', 1 / value.k + 'px');
     byId('scale').textContent = Math.round(value.k * 100) + '%';
     if (largeTargets.matches && edgeScale !== value.k) {
       edgeScale = value.k;
@@ -45,7 +46,8 @@ function createCamera(ctx) {
     if (!box?.width) return { x: 0, y: 0, k: 1 };
     const pad = 28;
     const ratio = Math.min((width - 2 * pad) / box.width, (height - 2 * pad) / box.height, 1);
-    const k = clamp(ratio, readable ? .75 : .14, 1);
+    // Explicit fit must include both ends of a connection even on very wide maps.
+    const k = ratio > 0 ? Math.max(readable ? .75 : 0, ratio) : 1;
     return {
       k,
       x: Math.max(pad, (width - box.width * k) / 2) - box.x * k,
@@ -147,7 +149,7 @@ function createCamera(ctx) {
     const { width, height } = dimensions();
     const before = save();
     const point = anchor ?? (selected && factor > 1 ? screen(center(selected.card)) : { x: width / 2, y: height / 2 });
-    const k = clamp(value.k * factor, .14, 12);
+    const k = clamp(value.k * factor, Math.min(.14, fit().k), 12);
     const ratio = k / value.k;
     value = { k, x: point.x - (point.x - value.x) * ratio, y: point.y - (point.y - value.y) * ratio };
     if (!anchor && selected && factor > 1) reveal(selected.card);
