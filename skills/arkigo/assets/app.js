@@ -312,7 +312,9 @@ function initialize() {
 
   document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, true);
   document.addEventListener('keydown', (event) => {
-    if (!['Alt', 'Control', 'Meta', 'Shift'].includes(event.key)) {
+    const pointerSpace = event.key === ' ' && event.target === byId('viewport') &&
+      document.documentElement.dataset.input === 'pointer';
+    if (!pointerSpace && !['Alt', 'Control', 'Meta', 'Shift'].includes(event.key)) {
       document.documentElement.dataset.input = 'keyboard';
     }
     const editing = event.target.closest('input, textarea, select, [contenteditable="true"]');
