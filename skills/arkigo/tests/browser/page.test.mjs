@@ -349,10 +349,14 @@ for (const name of selected) {
     const start = await state(page);
     await page.mouse.move(box.x + 8, box.y + 8);
     await page.mouse.down();
+    assert.equal(await viewport.evaluate((element) => getComputedStyle(element).outlineStyle), 'none');
     await page.mouse.move(box.x + box.width - 5, box.y + box.height - 5, { steps: 12 });
     assert.equal(await viewport.evaluate((element) => getComputedStyle(element).outlineStyle), 'none');
     assert.equal(await page.evaluate(() => getSelection().toString()), '');
+    await page.keyboard.press('Shift');
+    assert.equal(await viewport.evaluate((element) => getComputedStyle(element).outlineStyle), 'none');
     await page.mouse.up();
+    assert.equal(await viewport.evaluate((element) => getComputedStyle(element).outlineStyle), 'none');
     assert.notDeepEqual((await state(page)).camera, start.camera);
     await viewport.press('0');
     const label = page.locator('#world .edge-label').first();

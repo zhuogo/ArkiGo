@@ -312,7 +312,9 @@ function initialize() {
 
   document.addEventListener('pointerdown', () => { document.documentElement.dataset.input = 'pointer'; }, true);
   document.addEventListener('keydown', (event) => {
-    document.documentElement.dataset.input = 'keyboard';
+    if (!['Alt', 'Control', 'Meta', 'Shift'].includes(event.key)) {
+      document.documentElement.dataset.input = 'keyboard';
+    }
     const editing = event.target.closest('input, textarea, select, [contenteditable="true"]');
     const browse = ctx.directory.active();
     if (event.key === 'Escape' && !browse) {
