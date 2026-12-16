@@ -65,37 +65,37 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
           "path": "skills/arkigo/assets/details.js",
           "symbol": "renderDetails、appendModuleContent、evidenceRows"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "paintDetail、enter"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "d9dc968d2cffa8e7fc72711f6957050c39ed66cd31e2498e8e45da4256d454c3",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "6bc8517e963e2ed996f25c2b0905d6c982dff675bfb8595f8d3578b8f4b0698c",
           "path": "skills/arkigo/assets/page.css",
           "symbol": "模块标题、文件列表和详情面板"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "hash": "586ce7bff8e080d08f0b79aa131992ff62988fc5b411e3a0d41c6df218187a65",
           "path": "skills/arkigo/assets/camera.js",
           "symbol": "focusWithoutMoving"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
           "path": "skills/arkigo/assets/acceptance.mjs",
           "symbol": "acceptanceIndex、descendants"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-16T06:14:56.472Z",
           "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
           "path": "skills/arkigo/assets/references.mjs",
           "symbol": "references、referenceIndex"

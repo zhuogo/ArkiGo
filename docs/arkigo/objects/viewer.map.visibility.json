@@ -1,0 +1,50 @@
+{
+  "object": {
+    "id": "viewer.map.visibility",
+    "type": "acceptance",
+    "title": "跨卡关系可见性",
+    "summary": "跨卡关系可见性",
+    "parent": "viewer.map",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "then": [
+        "同卡关系和计数不产生伪连线，主线可见，选中端点可见其余关联线。",
+        "真实连线在有可用窄通道时仍可绘制，适应后连接可见。"
+      ],
+      "when": "在密集地图及手动紧排的卡片间查看跨卡关系，选中端点并适应画布。"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 查找弹窗和原生画布实测要求"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T06:14:56.472Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/page/page.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/page.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/embed.test.mjs"
+        }
+      ],
+      "note": "skills/arkigo 下 npm test 通过。验证 1、2、3 像素间隙走线且线段不穿卡，390px 视口适应超宽地图可见两端。双引擎验证主次线筛选、嵌入根层不画同模块调用，进入模块显示真实连接。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.map.visibility",
+      "to": "viewer.map",
+      "type": "verifies"
+    }
+  ]
+}

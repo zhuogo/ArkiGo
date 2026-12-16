@@ -145,8 +145,11 @@ function routeScore(points, sideCost) {
 }
 
 export function routeConnection(from, to, cards, vertical, back, lane = 0) {
+  // Manually placed cards can leave only one pixel between them. Keep the
+  // centerline in the gap while still checking every segment against cards.
   return findRoute(from, to, cards, vertical, back, lane, 12) ??
-    findRoute(from, to, cards, vertical, back, lane, 2);
+    findRoute(from, to, cards, vertical, back, lane, 2) ??
+    findRoute(from, to, cards, vertical, back, lane, .5);
 }
 
 export function roundedPath(points, cards) {

@@ -231,8 +231,9 @@ code { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
 .has-selection .graph-edge:not(.edge-selected, .edge-emphasized) { opacity: .78; }
 .has-selection .edge-label:not(.edge-selected) { opacity: .9; }
 .graph-edge.back-edge { stroke-dasharray: 5 4; }
-.graph-edge.edge-selected { stroke-width: 2.2px; }
-.graph-edge.edge-emphasized { stroke-width: 3px; }
+.graph-edge { stroke-width: max(1.5px, var(--screen-pixel, 1px)); }
+.graph-edge.edge-selected { stroke-width: max(2.2px, var(--screen-pixel, 1px)); }
+.graph-edge.edge-emphasized { stroke-width: max(3px, var(--screen-pixel, 1px)); }
 .edge-label {
   z-index: 1;
   display: block;
@@ -383,19 +384,68 @@ figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
 }
 .panel-header h2 { font-size: 17px; }
 #browse-body { padding: 12px 15px; overflow: auto; }
+#browse[data-panel="search"] {
+  --gutter: 20px;
+  border-radius: 12px;
+  height: min(620px, calc(100dvh - 32px));
+  overflow: hidden;
+}
+#browse[data-panel="search"] .panel-header {
+  padding: 12px var(--gutter);
+  border: 0;
+}
+#browse[data-panel="search"] h2 { font-size: 16px; font-weight: 550; line-height: 24px; }
+#browse-close { width: 32px; padding: 0; }
+#browse[data-panel="search"] #browse-body { padding: 0; overflow: hidden; }
+.search-contents {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  padding: 2px var(--gutter) 12px;
+}
 .search-field {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding-inline: 9px;
+  border-radius: 8px;
+  padding-inline: 12px 4px;
   color: var(--muted);
 }
-.search-field input { background: transparent; border: none; height: 40px; min-width: 0; flex: 1; }
-.search-clear { display: none; }
-.search-contents output { display: block; font-size: 12px; padding-top: 6px; }
-.search-result { display: grid; grid-template-columns: auto 1fr auto; gap: 9px; }
+.search-field:focus-within { outline: 2px solid var(--accent); outline-offset: -1px; color: var(--accent); }
+.search-field input {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  height: 42px;
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+}
+.search-field input:focus { outline: none; }
+.search-field input::placeholder { color: var(--muted); opacity: 1; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-clear { padding: 0; width: 32px; }
+.search-clear:focus-visible { outline-offset: -4px; }
+.search-field input:placeholder-shown + .search-clear { visibility: hidden; }
+.search-contents output { font-size: 12px; line-height: 18px; padding: 12px 0 4px; }
+.search-contents output:empty { padding: 6px 0; }
+.search-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  margin-inline: -5px -10px;
+  padding-right: 5px;
+}
+.search-scroll :focus-visible { outline-offset: -2px; }
+.search-empty { text-align: center; padding: 32px 8px; }
+.search-result { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; overflow-wrap: anywhere; }
+.search-result strong { font-weight: 550; }
 .search-result, .tree-object { padding: 7px 5px; align-items: center; color: var(--ink); text-decoration: none; }
 .search-result:hover, .tree-object:hover { background: var(--accent-bg); color: var(--accent); border-radius: 5px; }
 .search-result small { display: block; margin-top: 2px; overflow-wrap: anywhere; }
@@ -440,6 +490,8 @@ figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
     border-left: 0;
   }
   #browse-body { padding: 9px; }
+  #browse[data-panel="search"] { --gutter: 14px; }
+  #browse[data-panel="search"] .panel-header { padding-block: 6px; }
   .tree-list .tree-list { margin-left: 7px; padding-left: 5px; }
   .tree-row { gap: 3px; }
   .tree-row .design-status { font-size: 11px; }
@@ -452,9 +504,6 @@ figcaption { margin-top: 5px; color: var(--muted); font-size: 12px; }
   }
   .tools .tool { justify-content: center; }
   .search-field input { font-size: 16px; }
-  .search-field input::-webkit-search-cancel-button { display: none; }
-  .search-clear { display: inline-flex; }
-  .search-field input:placeholder-shown + .search-clear { visibility: hidden; }
   .tree-indent { width: 44px; }
   .tree-list .tree-list { margin-left: 4px; padding-left: 3px; }
   .object-link:not(.inline-reference), a.source-path { display: inline-flex; align-items: center; }
