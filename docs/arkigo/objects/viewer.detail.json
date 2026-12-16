@@ -65,37 +65,37 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
           "path": "skills/arkigo/assets/details.js",
           "symbol": "renderDetails、appendModuleContent、evidenceRows"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
-          "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "hash": "17689ffbfce8b00baec9678ae674079181357db212957e33be3372d1bb4e5fb2",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "paintDetail、enter"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "6bc8517e963e2ed996f25c2b0905d6c982dff675bfb8595f8d3578b8f4b0698c",
           "path": "skills/arkigo/assets/page.css",
           "symbol": "模块标题、文件列表和详情面板"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "586ce7bff8e080d08f0b79aa131992ff62988fc5b411e3a0d41c6df218187a65",
           "path": "skills/arkigo/assets/camera.js",
           "symbol": "focusWithoutMoving"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
           "path": "skills/arkigo/assets/acceptance.mjs",
           "symbol": "acceptanceIndex、descendants"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
           "path": "skills/arkigo/assets/references.mjs",
           "symbol": "references、referenceIndex"

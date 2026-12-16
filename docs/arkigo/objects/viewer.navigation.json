@@ -69,31 +69,31 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
-          "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "hash": "17689ffbfce8b00baec9678ae674079181357db212957e33be3372d1bb4e5fb2",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "drawNavigation, navigate, select"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "601fc42506f03fabecd8afe4bc65b3cb622310a8135c380aaede04102a96bd95",
           "path": "skills/arkigo/assets/directory.js",
           "symbol": "createDirectory"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "eeb15e0cf22ac21d956fb422fa9ad1fc87f8d0dccd66dd788d96a87339ad33b9",
           "path": "skills/arkigo/assets/page.html",
           "symbol": "顶栏、画布、底栏"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "6bc8517e963e2ed996f25c2b0905d6c982dff675bfb8595f8d3578b8f4b0698c",
           "path": "skills/arkigo/assets/page.css",
           "symbol": "画布选取、焦点和导航样式"
         },
         {
-          "checkedAt": "2026-12-16T06:14:56.472Z",
+          "checkedAt": "2026-12-16T11:36:42.629Z",
           "hash": "586ce7bff8e080d08f0b79aa131992ff62988fc5b411e3a0d41c6df218187a65",
           "path": "skills/arkigo/assets/camera.js",
           "symbol": "createCamera、resize"
