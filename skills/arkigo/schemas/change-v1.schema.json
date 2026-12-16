@@ -32,8 +32,19 @@
       "items": {
         "type": "object",
         "required": ["op"],
-        "properties": {"op":{"enum":["add","update","remove","link","unlink"]}},
+        "properties": {"op":{"enum":["add","update","remove","link","unlink","project"]}},
         "allOf": [
+          {
+            "if": {"properties":{"op":{"const":"project"}}},
+            "then": {
+              "type":"object", "additionalProperties":false, "required":["before"],
+              "properties":{
+                "op":{"const":"project"},
+                "before":{"type":"object","additionalProperties":false,"required":["id","title"],
+                  "properties":{"id":{"type":"string"},"title":{"type":"string"}}}
+              }
+            }
+          },
           {
             "if": {"properties":{"op":{"const":"add"}}},
             "then": {

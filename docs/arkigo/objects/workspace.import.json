@@ -1,0 +1,131 @@
+{
+  "object": {
+    "id": "workspace.import",
+    "type": "flow",
+    "title": "把决定文件带回设计",
+    "summary": "命令按 ID 写入决定，并把批注与无法应用的条目交给 AI。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "ends": [
+        "followup"
+      ],
+      "start": "preview",
+      "steps": [
+        {
+          "action": "AI 用 --from-decisions 与 --dry-run 读 base、stale、comments、skipped。",
+          "actor": "assistant",
+          "failure": "决定文件无效或同版本有无效操作时，不写入设计。",
+          "id": "preview",
+          "title": "先试跑"
+        },
+        {
+          "action": "AI 在版本不符时查看有关对象的历史；对象已变化时交用户重新确认。",
+          "actor": "assistant",
+          "failure": "程序只按 ID 核对操作的可应用性，不能代替人工核对含义。",
+          "id": "review",
+          "title": "核对用户所见内容"
+        },
+        {
+          "action": "程序写入接受、否决、选择。不同版本逐条跳过无法应用的操作并在输出中报告。",
+          "id": "apply",
+          "title": "写入有效决定"
+        },
+        {
+          "action": "AI 把文件中的否决理由补为对象说明块，按批注意图更新、提议或回复。",
+          "actor": "assistant",
+          "id": "followup",
+          "title": "处理理由与批注"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "preview",
+          "to": "review"
+        },
+        {
+          "from": "review",
+          "to": "apply"
+        },
+        {
+          "from": "apply",
+          "to": "followup"
+        }
+      ],
+      "trigger": "AI 收到需要应用的既有决定文件。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7、8.8、11.3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/change.mjs",
+        "symbol": "change"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "applyOperations、setPath、remove、applyDecisions"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/loop.md",
+        "symbol": "写代码之前、写完代码之后、用户确认之后"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/history.mjs",
+        "symbol": "recordPath、publish"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "path": "skills/arkigo/scripts/commands/change.mjs",
+          "symbol": "change"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "path": "skills/arkigo/scripts/lib/operations.mjs",
+          "symbol": "applyOperations、setPath、remove、applyDecisions"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
+          "path": "skills/arkigo/references/loop.md",
+          "symbol": "写代码之前、写完代码之后、用户确认之后"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
+          "path": "skills/arkigo/scripts/lib/history.mjs",
+          "symbol": "recordPath、publish"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.import",
+      "to": "workspace.change",
+      "type": "calls"
+    },
+    {
+      "from": "workspace.import",
+      "to": "workspace.decisions-data",
+      "type": "reads"
+    }
+  ]
+}

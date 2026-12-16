@@ -25,12 +25,13 @@ function ancestor(path, test) {
   }
 }
 
-export function project(options, init = false) {
+export function project(options, init = false, allowMissing = false) {
   const cwd = process.cwd();
   const found = options.dir === undefined && !init
-    ? ancestor(cwd, parent => existsSync(join(parent, 'docs', 'arkigo', 'design.json')))
+    ? ancestor(cwd, parent => ['project.json', 'design.json']
+      .some(name => existsSync(join(parent, 'docs', 'arkigo', name))))
     : undefined;
-  if (!options.dir && !init && !found) fail('DESIGN_NOT_FOUND', 'No docs/arkigo/design.json found.');
+  if (!options.dir && !init && !found && !allowMissing) fail('DESIGN_NOT_FOUND', 'No docs/arkigo/project.json found.');
   const dir = physicalPath(options.dir ?? join(found ?? cwd, 'docs', 'arkigo'));
   const defaultRoot = basename(dir) === 'arkigo' && basename(dirname(dir)) === 'docs'
     ? dirname(dirname(dir)) : dirname(dir);
@@ -38,7 +39,8 @@ export function project(options, init = false) {
     ? physicalPath(options.root)
     : ancestor(dir, path => existsSync(join(path, '.git'))) ?? defaultRoot;
   return {
-    dir, root, design: join(dir, 'design.json'), layout: join(dir, 'layout.json'),
+    dir, root, design: join(dir, 'project.json'), legacy: join(dir, 'design.json'),
+    objects: join(dir, 'objects'), layout: join(dir, 'layout.json'),
     history: join(dir, 'history'), assets: join(dir, 'assets'), page: join(dir, 'index.html'),
   };
 }

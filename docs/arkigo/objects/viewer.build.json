@@ -1,0 +1,64 @@
+{
+  "object": {
+    "id": "viewer.build",
+    "type": "interface",
+    "title": "buildPage 生成离线页",
+    "summary": "接收校验后的设计快照并返回 HTML 字符串，写入由调用方负责。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "kind": "function",
+      "signature": "buildPage({design, rev, layout, evidence, generatedAt, editor, projectRoot, media}) → HTML 字符串"
+    },
+    "notes": [
+      {
+        "text": "design 和 rev 属于同一次读取。layout 可为 null，evidence 按对象 ID 映射为 of、path、state，可用空对象。generatedAt 是生成时间，editor 可为 null、vscode、cursor，projectRoot 仅用于编辑器链接。",
+        "type": "text"
+      },
+      {
+        "text": "嵌入时 media 可选，按资产路径映射到内联图片。支持隔离 iframe 的 srcdoc 阅读。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8、9 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/page.mjs",
+        "symbol": "buildPage、inertJson"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/render-page.mjs",
+        "symbol": "renderPage"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "706141883cec7c1c8e091a99918f8372a27750c7f018f3915daf654d788be121",
+          "path": "skills/arkigo/scripts/page.mjs",
+          "symbol": "buildPage, inertJson"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
+          "path": "skills/arkigo/scripts/lib/render-page.mjs",
+          "symbol": "renderPage, regeneratePage"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

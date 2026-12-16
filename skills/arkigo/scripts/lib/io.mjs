@@ -109,12 +109,13 @@ export function writeBatch(entries) {
   const staged = [];
   const published = [];
   try {
-    for (const { path, bytes, create = false } of entries) {
+    for (const { path, bytes, create = false, remove = false } of entries) {
       const previous = !create && existsSync(path) ? readFileSync(path) : null;
-      staged.push({ path, temporary: stage(path, bytes), previous, create });
+      staged.push({ path, temporary: remove ? null : stage(path, bytes), previous, create, remove });
     }
     for (const entry of staged) {
-      if (entry.create) linkSync(entry.temporary, entry.path);
+      if (entry.remove) unlinkSync(entry.path);
+      else if (entry.create) linkSync(entry.temporary, entry.path);
       else renameSync(entry.temporary, entry.path);
       published.push(entry);
     }
@@ -129,6 +130,6 @@ export function writeBatch(entries) {
     if (failed) fail('ROLLBACK_FAILED', 'Publishing failed and could not restore an original file.');
     throw error;
   } finally {
-    for (const { temporary } of staged) rmSync(temporary, { force: true });
+    for (const { temporary } of staged) if (temporary) rmSync(temporary, { force: true });
   }
 }

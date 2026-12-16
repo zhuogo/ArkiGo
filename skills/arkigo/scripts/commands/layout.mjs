@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 import { existsSync, unlinkSync } from 'node:fs';
+import { requireCurrent } from '../lib/store.mjs';
 import { fail } from '../lib/errors.mjs';
 import { project, projectPath } from '../lib/paths.mjs';
 import { readFormat } from '../lib/validate.mjs';
@@ -16,7 +17,8 @@ export default async function layout(options, [action, file]) {
   const locations = project(options);
   const path = projectPath(locations.root, locations.layout);
   return withLock(locations.dir, async () => {
-    if (!existsSync(locations.design)) fail('DESIGN_NOT_FOUND', 'No design.json in the selected directory.');
+    requireCurrent(locations);
+    if (!existsSync(locations.design)) fail('DESIGN_NOT_FOUND', 'No project.json in the selected directory.');
     if (action === 'reset') {
       const changed = existsSync(locations.layout);
       if (changed) unlinkSync(locations.layout);

@@ -1,0 +1,51 @@
+{
+  "object": {
+    "id": "practice.code-boundary",
+    "type": "rule",
+    "title": "维护命令、模型与浏览器的边界",
+    "summary": "入口只解析和分发，共用文件与校验逻辑独立，浏览器只消费生成时快照。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "constraint": "命令处理器分文件，模型、路径、锁、修改项、查询及依据核对在共享代码。页面生成器接收已校验的数据；运行时、样式与排版在 assets，Schema 单独维护。源码一行最多 120 字符，不留注释掉的代码、不用的导出、调试输出和临时文件。",
+      "when": "维护仓库源码时"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、9 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/arkigo.mjs",
+        "symbol": "入口分发"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/page.mjs",
+        "symbol": "buildPage"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fcc150584c19b0721abfb62c76c5786d8af4379b13caae926fcf652f519b5343",
+          "path": "skills/arkigo/scripts/arkigo.mjs",
+          "symbol": "入口分发"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "706141883cec7c1c8e091a99918f8372a27750c7f018f3915daf654d788be121",
+          "path": "skills/arkigo/scripts/page.mjs",
+          "symbol": "buildPage"
+        }
+      ],
+      "note": "各模块边界已落地；现有源码有超过 120 字符的行，代码风格需要审阅。",
+      "status": "partial"
+    }
+  },
+  "relations": []
+}

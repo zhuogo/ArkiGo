@@ -1,0 +1,93 @@
+{
+  "object": {
+    "id": "workspace.files",
+    "type": "entity",
+    "title": "用户项目的设计目录",
+    "summary": "project.json 与 objects/ 共同组成唯一设计源。历史、布局、图片随项目维护，页面和个人缓存不参与交换。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "只存 format、id 和 title。",
+          "name": "project.json",
+          "type": "arkigo/2"
+        },
+        {
+          "description": "每次有实际内容改动的新记录。",
+          "name": "history/",
+          "type": "arkigo-change/1 文件"
+        },
+        {
+          "description": "可选，只保存用户调整的坐标。",
+          "name": "layout.json",
+          "type": "arkigo-layout/2"
+        },
+        {
+          "description": "相对引用的图片。",
+          "name": "assets/",
+          "type": "目录"
+        },
+        {
+          "description": "可重新生成，内嵌内容与运行时。",
+          "name": "index.html",
+          "type": "HTML"
+        },
+        {
+          "description": "object 与其发出的 relations，含步骤关系。",
+          "name": "objects/<id>.json",
+          "type": "对象记录"
+        }
+      ],
+      "ownership": "init 建目录，之后由 change、render、layout 写各自的产物。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/paths.mjs",
+        "symbol": "project、containedFile"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "init、rules、updateRules"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f380058a8d494ad0144d1c7bd7baaa98636d561fb103dacf41dae6c00b4f55b7",
+          "path": "skills/arkigo/scripts/lib/paths.mjs",
+          "symbol": "project、containedFile"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "path": "skills/arkigo/scripts/commands/init.mjs",
+          "symbol": "init、rules、updateRules"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "aab42ea68d81c2a89d99c7ead67d3ef96adf1531b08c1bff3e7667c7703bef27",
+          "path": "skills/arkigo/scripts/commands/migrate.mjs",
+          "symbol": "migrate"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

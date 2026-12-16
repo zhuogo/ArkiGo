@@ -1,0 +1,44 @@
+{
+  "object": {
+    "id": "practice.handoff",
+    "type": "interface",
+    "title": "项目规则",
+    "summary": "项目规则约定在代码前后同步设计。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "kind": "other",
+      "signature": "init 在项目中写规则片段"
+    },
+    "notes": [
+      {
+        "text": "init 在 AGENTS.md 和已存在的 CLAUDE.md 写入标记范围，保留外围字节。--no-rules 跳过。开工材料开头见 [[reading.context]]。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "rules, updateRules"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "path": "skills/arkigo/scripts/commands/init.mjs",
+          "symbol": "rules, updateRules"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

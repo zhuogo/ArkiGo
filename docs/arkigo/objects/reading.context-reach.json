@@ -1,0 +1,48 @@
+{
+  "object": {
+    "id": "reading.context-reach",
+    "type": "decision",
+    "title": "开工材料应取哪些后代关系",
+    "summary": "目前规则、验收遍历后代，数据接口和未决问题只按目标附近的关系采集。",
+    "parent": "reading",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "精确目标较短，模块级任务要继续打开下级对象。",
+          "title": "保留当前范围并解释"
+        },
+        {
+          "detail": "模块级材料更完整，需要设计超预算时的优先级和续读指引。",
+          "title": "扩大采集范围"
+        }
+      ],
+      "question": "模块级开工材料是否也要列出各层下级的数据接口和未决问题？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7.2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/context.mjs",
+        "symbol": "context"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/commands.md",
+        "symbol": "context"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "reading.context-reach",
+      "to": "reading.context",
+      "type": "blocks"
+    }
+  ]
+}

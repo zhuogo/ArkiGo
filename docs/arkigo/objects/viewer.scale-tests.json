@@ -1,0 +1,70 @@
+{
+  "object": {
+    "id": "viewer.scale-tests",
+    "type": "acceptance",
+    "title": "500 对象规模基准",
+    "summary": "页面可用不超过 1000ms，切换读法不超过 200ms，40 卡排版不超过 50ms。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "given": [
+        "合成设计有 500 个对象、800 条关系、5 层，首层可见 40 张卡片，使用无头 Chromium"
+      ],
+      "then": [
+        "页面可用不超过 1000ms，切换读法不超过 200ms，40 卡排版不超过 50ms。",
+        "记录实测，并保留超出目标的情形。"
+      ],
+      "when": "分别运行 tests/browser/benchmark.mjs 和 tests/browser/readings-benchmark.mjs"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.11 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/browser/benchmark.mjs",
+        "symbol": "40 卡布局、页面可用计时"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/browser/readings-benchmark.mjs",
+        "symbol": "读法切换计时"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-11-21T08:00:21.371Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/benchmark.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/readings-benchmark.mjs"
+        }
+      ],
+      "note": "Chromium 中单独运行两份 500 对象基准，各采样五次。页面可用最多 297.9ms，40 卡布局最多 8.2ms，进入流程最多 34.2ms。查找打开清单为 240.5–353.1ms，超过 200ms 目标。",
+      "status": "failed"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.scale-tests",
+      "to": "viewer",
+      "type": "verifies"
+    },
+    {
+      "from": "viewer.scale-tests",
+      "to": "viewer.inventory",
+      "type": "verifies"
+    },
+    {
+      "from": "viewer.scale-tests",
+      "to": "viewer.map",
+      "type": "verifies"
+    }
+  ]
+}

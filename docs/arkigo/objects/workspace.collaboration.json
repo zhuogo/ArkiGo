@@ -1,0 +1,50 @@
+{
+  "object": {
+    "id": "workspace.collaboration",
+    "type": "rule",
+    "title": "设计协作与交换 Spec",
+    "summary": "按稳定 ID 独立编辑同一份设计，保留原有规范 rev，跨工具只交换数据。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "constraint": "迁移保留 arkigo/2 规范字节、历史和资产，成功后移除单文件，重跑安全。只改动变化的对象和出边。给定共同基线，合并不同对象，同一对象分歧或删改冲突返回冲突 ID，拒绝错误版本、断链及不匹配 rev，失败不得部分写入。"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 宏阳授权开发独立通用的系统地图、Spec、按对象协作、交换、迁移和嵌入。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5b419ce870e2032cce1335f6b3fba61186e35ad2e9a162dfed605842c4096427",
+          "path": "skills/arkigo/scripts/lib/exchange.mjs",
+          "symbol": "readPacket、merge"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "path": "skills/arkigo/scripts/commands/change.mjs",
+          "symbol": "guard"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "3f611ef28eaac1cd2b8e0e4f36c14b2a070bbbcf436cdae63cbe49f52ad3520c",
+          "path": "skills/arkigo/scripts/lib/io.mjs",
+          "symbol": "writeBatch、withLock"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

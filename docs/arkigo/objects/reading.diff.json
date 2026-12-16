@@ -1,0 +1,62 @@
+{
+  "object": {
+    "id": "reading.diff",
+    "type": "interface",
+    "title": "diff 比较两份内容",
+    "summary": "按稳定 ID 比对两份设计，列对象字段和关系变化。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "diff <另一份设计或导出包 JSON>"
+    },
+    "notes": [
+      {
+        "text": "before 是当前设计，after 是给定文件；比较不写入。文件必须符合当前项目的设计和相对资源约定。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/diff.mjs",
+        "symbol": "diff"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/changes.mjs",
+        "symbol": "changesBetween、fieldsChanged"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "ce191df86d7f95a9ba6d671c2159ba902cc63dbb890c10d88bf049f6d8c794f3",
+          "path": "skills/arkigo/scripts/commands/diff.mjs",
+          "symbol": "diff"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6fb7b7f6d207ddaab9360437e2408d22493740396e33fc973a167a4a21025f95",
+          "path": "skills/arkigo/scripts/lib/changes.mjs",
+          "symbol": "changesBetween、fieldsChanged"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5b419ce870e2032cce1335f6b3fba61186e35ad2e9a162dfed605842c4096427",
+          "path": "skills/arkigo/scripts/lib/exchange.mjs",
+          "symbol": "readPacket、merge"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

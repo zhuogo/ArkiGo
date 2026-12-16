@@ -1,5 +1,5 @@
 // Shared by the CLI and the offline page. Derived links never change the saved design or its revision.
-export const implementable = new Set(['module', 'flow', 'rule', 'entity', 'interface', 'screen']);
+export const implementable = new Set(['module', 'spec', 'flow', 'rule', 'entity', 'interface', 'screen']);
 
 export function acceptanceIndex(design, objects) {
   const relations = [...design.relations], targets = new Map(), unlinked = new Set();

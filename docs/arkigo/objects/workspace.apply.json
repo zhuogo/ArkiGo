@@ -1,0 +1,164 @@
+{
+  "object": {
+    "id": "workspace.apply",
+    "type": "flow",
+    "title": "一次修改怎样生效",
+    "summary": "命令加锁、处理候选、保存设计与记录，再根据生效结果刷新页面。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "ends": [
+        "preview",
+        "page"
+      ],
+      "start": "lock",
+      "steps": [
+        {
+          "action": "在锁外准备校验器，加锁后读取项目、对象和出边，按需比对项目及对象版本。",
+          "failure": "锁超时返回用法或读写错误。版本冲突退出 3，AI 重读后再基于新版本准备修改。",
+          "id": "lock",
+          "title": "取得写锁"
+        },
+        {
+          "action": "程序顺序应用修改项，再校验整个候选。",
+          "failure": "操作或校验失败退出 1；设计、历史和页面保持原样。",
+          "id": "candidate",
+          "title": "应用并校验"
+        },
+        {
+          "action": "程序返回试跑结果或无变化结果，history 为 null。",
+          "id": "preview",
+          "title": "返回检查结果"
+        },
+        {
+          "action": "仅更新变化的对象记录，和一条字段级变更记录一起发布。",
+          "failure": "普通写入异常回滚已发布文件；回滚失败单独报告。",
+          "id": "write",
+          "title": "保存设计与历史"
+        },
+        {
+          "action": "程序把同一 rev 与依据快照交给阅读页并返回状态。",
+          "failure": "持久化成功后生成页失败仍返回退出 0，page.ok 为 false，另执行 render。",
+          "id": "page",
+          "title": "刷新页面"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "lock",
+          "to": "candidate"
+        },
+        {
+          "from": "candidate",
+          "to": "preview",
+          "when": "试跑或候选规范字节无变化"
+        },
+        {
+          "from": "candidate",
+          "to": "write",
+          "when": "正式执行且内容变化"
+        },
+        {
+          "from": "write",
+          "to": "page"
+        }
+      ],
+      "trigger": "AI 有明确的设计修改，调用 change。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7.1、7.3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/change.mjs",
+        "symbol": "change"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/io.mjs",
+        "symbol": "withLock、writeBatch、writeAtomic"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/render-page.mjs",
+        "symbol": "renderPage、regeneratePage、previousEditor"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/history.mjs",
+        "symbol": "recordPath、publish"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "path": "skills/arkigo/scripts/commands/change.mjs",
+          "symbol": "change"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "3f611ef28eaac1cd2b8e0e4f36c14b2a070bbbcf436cdae63cbe49f52ad3520c",
+          "path": "skills/arkigo/scripts/lib/io.mjs",
+          "symbol": "withLock、writeBatch、writeAtomic"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
+          "path": "skills/arkigo/scripts/lib/render-page.mjs",
+          "symbol": "renderPage、regeneratePage、previousEditor"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
+          "path": "skills/arkigo/scripts/lib/history.mjs",
+          "symbol": "recordPath、publish"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.apply",
+      "to": "model.validation",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace.apply",
+      "to": "workspace.atomic",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace.apply",
+      "to": "workspace.refresh",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace.apply",
+      "to": "model.design",
+      "type": "writes"
+    },
+    {
+      "from": "workspace.apply",
+      "to": "workspace.history-data",
+      "type": "writes"
+    },
+    {
+      "from": "workspace.apply#candidate",
+      "to": "model.validation",
+      "type": "governed_by"
+    }
+  ]
+}

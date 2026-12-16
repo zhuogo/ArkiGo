@@ -1,0 +1,85 @@
+{
+  "object": {
+    "id": "model.contract-tests",
+    "type": "acceptance",
+    "title": "模型约束与序列化回归",
+    "summary": "十一种对象、六种说明块和九种关系可读取，坏结构和坏引用分开报告。",
+    "parent": "model",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "given": [
+        "基于有效的小店设计和有意构造的无效变体"
+      ],
+      "then": [
+        "十一种对象、六种说明块和九种关系可读取，坏结构和坏引用分开报告。",
+        "流程、树、状态、路径和关系错误有诊断，序列化保留业务数组顺序。"
+      ],
+      "when": "运行 npm run test:core，检查格式和约束用例"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4、6 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/core/format.test.mjs",
+        "symbol": "格式、语义检查与规范化用例"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T03:57:56.817Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/format.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/exchange.test.mjs"
+        }
+      ],
+      "note": "npm test 通过，含十一种对象、格式约束和规范交换回归。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "model.contract-tests",
+      "to": "model",
+      "type": "verifies"
+    },
+    {
+      "from": "model.contract-tests",
+      "to": "model.canonical",
+      "type": "verifies"
+    },
+    {
+      "from": "model.contract-tests",
+      "to": "model.design",
+      "type": "verifies"
+    },
+    {
+      "from": "model.contract-tests",
+      "to": "model.objects",
+      "type": "verifies"
+    },
+    {
+      "from": "model.contract-tests",
+      "to": "model.records",
+      "type": "verifies"
+    },
+    {
+      "from": "model.contract-tests",
+      "to": "model.relations",
+      "type": "verifies"
+    },
+    {
+      "from": "model.contract-tests",
+      "to": "model.validation",
+      "type": "verifies"
+    }
+  ]
+}

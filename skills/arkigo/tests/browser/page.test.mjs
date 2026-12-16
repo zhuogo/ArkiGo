@@ -23,6 +23,10 @@ const within = (inner, outer) => inner.x >= outer.x - 1 && inner.y >= outer.y - 
 const position = ({ x, y }) => ({ x, y });
 
 async function assertTouchTargets(page, selector, label) {
+  // Wait for the sliding detail panel before sampling hit points in viewport coordinates.
+  if (selector.startsWith('#detail')) {
+    await page.waitForFunction(() => !document.querySelector('#detail').getAnimations().length);
+  }
   const targets = await page.locator(selector).evaluateAll((elements) => {
     return elements.flatMap((element) => {
       if (!element.getClientRects().length || getComputedStyle(element).visibility === 'hidden') return [];
@@ -181,7 +185,9 @@ for (const name of selected) {
     assert.deepEqual({ selected: (await state(page)).selected, detail: (await state(page)).detail },
       { selected: 'booking', detail: 'booking' });
     const detail = page.locator('#detail');
-    assert.deepEqual(await detail.locator('h3').allTextContents(), ['模块作用', '关联文件', '相关验收']);
+    for (const heading of ['模块作用', '关联文件', '相关验收']) {
+      assert.equal(await detail.getByRole('heading', { name: heading }).count(), 1);
+    }
     assert.match(await detail.locator('[data-field="purpose"]').innerText(), /管理医生排班.*锁定号源并写入预约单/s);
     assert.deepEqual(await detail.locator('.source-path').allTextContents(), ['src/booking/reserve.ts']);
     assert.equal(await detail.locator('.detail-meta').count(), 0);

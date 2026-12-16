@@ -1,0 +1,48 @@
+{
+  "object": {
+    "id": "workspace.clear-test",
+    "type": "decision",
+    "title": "能否清空验收结果",
+    "summary": "验收结果当前可覆盖成通过或未通过，不能重置为未验证。",
+    "parent": "workspace",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "保留最后一次结果，运行新的验收后替换。",
+          "title": "只允许重新验证后覆盖"
+        },
+        {
+          "detail": "新增明确的清除操作，从进度恢复到未验证，历史留有清除记录。",
+          "title": "允许清空"
+        }
+      ],
+      "question": "曾经的验收结果不再适用时，是否允许把它清成未验证？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.6、7.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "applyOperations、setPath、remove、applyDecisions"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/format.md",
+        "symbol": "实现情况与验收结果"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "workspace.clear-test",
+      "to": "model.records",
+      "type": "blocks"
+    }
+  ]
+}

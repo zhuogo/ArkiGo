@@ -1,0 +1,39 @@
+{
+  "object": {
+    "id": "workspace.layout",
+    "type": "interface",
+    "title": "layout 管理共享布局",
+    "summary": "导入浏览器导出的布局，或清除文件恢复自动排版。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "layout import <文件> | layout reset"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 5.1、7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/layout.mjs",
+        "symbol": "layout"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "65c3a906528f7f4226e8d076af4005b0aff88471ed9a8e1a2053f0b3ba3f685a",
+          "path": "skills/arkigo/scripts/commands/layout.mjs",
+          "symbol": "layout"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

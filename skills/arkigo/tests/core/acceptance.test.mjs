@@ -67,11 +67,11 @@ test('legacy parent links work without rewriting, explicit cross-module and step
   const design = shop();
   design.relations = design.relations.filter(row => row.from !== id);
   area.save(design);
-  const original = readFileSync(area.design);
+  const original = readFileSync(join(area.objects, id + '.json'));
   const relations = () => area.json(['query', '--id', id]).items.filter(row => row.role === 'relation');
   assert.deepEqual(relations().map(row => row.value), [{ from: id, to: 'checkout', type: 'verifies', inferred: true }]);
   assert.match(area.run(['context', 'checkout']).stdout, /## 相关验收.*不创建订单/s);
-  assert.deepEqual(readFileSync(area.design), original);
+  assert.deepEqual(readFileSync(join(area.objects, id + '.json')), original);
   area.change([verify('passed'), { op: 'link', relation: { from: id, to: 'checkout', type: 'verifies' } }]);
   assert.equal(result(area).status, 'passed');
   assert.equal(relations().length, 1);

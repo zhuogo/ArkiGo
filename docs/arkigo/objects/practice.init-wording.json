@@ -1,0 +1,43 @@
+{
+  "object": {
+    "id": "practice.init-wording",
+    "type": "decision",
+    "title": "项目规则末句的措辞",
+    "summary": "总纲写「需求文档或设计文档」，init 生成的片段写了「需求文档和设计文档」。",
+    "parent": "practice",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "生成器改回「或」，用总纲文字回归比对。",
+          "title": "恢复总纲原文"
+        },
+        {
+          "detail": "由固定文字的作者确认并统一依据，再校对此后生成的项目规则。",
+          "title": "确认生成器措辞"
+        }
+      ],
+      "question": "项目规则末句恢复总纲的「或」，还是由固定文字的作者确认「和」并同步定稿？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 11.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "rules"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "practice.init-wording",
+      "to": "practice.ai-text",
+      "type": "blocks"
+    }
+  ]
+}

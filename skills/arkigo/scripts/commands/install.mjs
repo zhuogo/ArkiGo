@@ -13,7 +13,8 @@ export default function install(options, [destination]) {
   if (options.user === (destination !== undefined) || (!options.user && !destination)) {
     fail('INVALID_ARGUMENT', 'Provide one new target directory or --user.');
   }
-  if (Number(process.versions.node.split('.')[0]) < 22) fail('NODE_UNSUPPORTED', 'Node.js 22 or later is required.');
+  const [major, minor] = process.versions.node.split('.').map(Number);
+  if (major < 20 || major === 20 && minor < 19) fail('NODE_UNSUPPORTED', 'Node.js 20.19 or later is required.');
   const profile = process.env.CODEX_HOME || join(homedir(), '.codex');
   const target = physicalPath(destination ?? join(profile, 'skills', 'arkigo'));
   const origin = physicalPath(fileURLToPath(new URL('../..', import.meta.url)));
@@ -34,5 +35,5 @@ export default function install(options, [destination]) {
     catch (error) { rmSync(target, { force: true, recursive: true }); throw error; }
   } finally { rmSync(staging, { force: true, recursive: true }); }
   return { ok: true, destination: target, dependencyStep: 'npm ci --omit=dev --ignore-scripts --no-audit --no-fund',
-    runtime: 'Node.js >=22' };
+    runtime: 'Node.js >=20.19' };
 }

@@ -1,0 +1,66 @@
+{
+  "object": {
+    "id": "reading.verify",
+    "type": "interface",
+    "title": "verify 核对依据",
+    "summary": "逐条检查文件存在性和内容指纹，必要时限制范围或附加 Git 改动。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "verify [--under <ID>] [--since <Git 引用>]"
+    },
+    "notes": [
+      {
+        "text": "实现证据核对指纹，sources 和 verification.evidence 的 file 核对项目内文件是否存在，文字和链接不查。--under 包括本节点、下级及验证它们的验收。列出验收状态，待复验时返回 1。",
+        "type": "text"
+      },
+      {
+        "text": "changed 或 missing 返回 1，EVIDENCE_STALE 与分页清单走 stderr。--since 标记指定提交以来的改动，兼顾工作区与未跟踪文件，并保留需要复查的条目。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.6、7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/verify.mjs",
+        "symbol": "verify"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+        "symbol": "designEvidence、gitChanges、implementationState"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-15T08:24:16.495Z",
+          "hash": "b51a6f8f994304dd1e50d7c4edf71bde9a9bd8df81b3cf3e1b15f69695b4384d",
+          "path": "skills/arkigo/scripts/commands/verify.mjs",
+          "symbol": "verify"
+        },
+        {
+          "checkedAt": "2026-12-15T08:24:16.495Z",
+          "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
+          "path": "skills/arkigo/scripts/lib/evidence.mjs",
+          "symbol": "designEvidence、gitChanges、implementationState"
+        },
+        {
+          "checkedAt": "2026-12-15T08:24:16.495Z",
+          "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+          "path": "skills/arkigo/scripts/lib/read-model.mjs",
+          "symbol": "readModel、scope"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

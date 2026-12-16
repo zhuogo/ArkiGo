@@ -1,0 +1,183 @@
+{
+  "object": {
+    "id": "model.objects",
+    "type": "entity",
+    "title": "十一类设计对象",
+    "summary": "每个对象用稳定 ID、归属、结构化正文和出处说明一项设计。",
+    "parent": "model",
+    "order": 20,
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "1–64 字符。小写字母或数字开头，可含点、下划线和连字符。重命名、移动保持 ID。",
+          "name": "id",
+          "required": true,
+          "type": "字符串"
+        },
+        {
+          "description": "标题非空且最长 80 字符，摘要最长 300，超过 90 有提醒。",
+          "name": "type, title, summary",
+          "required": true,
+          "type": "枚举和字符串"
+        },
+        {
+          "description": "形成单根树；分区和同层阅读顺序可选。",
+          "name": "parent, group, order",
+          "required": true,
+          "type": "ID 或空、字符串、数值"
+        },
+        {
+          "description": "proposed、accepted、retired；user、ai、code、doc。两组独立。",
+          "name": "status, origin",
+          "required": true,
+          "type": "枚举"
+        },
+        {
+          "description": "按类型的正文、补充内容块和出处。",
+          "name": "body, notes, sources",
+          "required": true,
+          "type": "对象与可选数组"
+        },
+        {
+          "description": "各自的适用类型、状态及证据见实现与验收记录。",
+          "name": "implementation, verification",
+          "type": "可选对象"
+        }
+      ],
+      "ownership": "AI 提供对象和依据，程序通过修改项校验后存入设计。",
+      "stateTransitions": [
+        {
+          "from": "proposed",
+          "to": "accepted",
+          "when": "接受提议或为待定项记录选项"
+        },
+        {
+          "from": "proposed",
+          "to": "retired",
+          "when": "用户否决"
+        },
+        {
+          "from": "accepted",
+          "to": "retired",
+          "when": "用户明确作废"
+        }
+      ],
+      "states": [
+        {
+          "description": "等用户确认",
+          "name": "proposed"
+        },
+        {
+          "description": "已接受或来自既成事实",
+          "name": "accepted"
+        },
+        {
+          "description": "已否决或作废，保留记录",
+          "name": "retired"
+        }
+      ]
+    },
+    "notes": [
+      {
+        "columns": [
+          "类型",
+          "正文表达"
+        ],
+        "rows": [
+          [
+            "system",
+            "用户、目标、范围内外、成功标准、假设。唯一树根。"
+          ],
+          [
+            "actor",
+            "角色说明和目标。"
+          ],
+          [
+            "module",
+            "职责、边界、输入、输出。"
+          ],
+          [
+            "flow",
+            "触发、前置条件、非空 steps、start、非空 ends、transitions。步骤有 id、标题、动作，可写角色、输入输出和失败处理；流转写 from、to、条件。"
+          ],
+          [
+            "rule",
+            "约束必填，可写适用时机、例外、理由。"
+          ],
+          [
+            "entity",
+            "字段、状态、状态流转、写入方和保留策略。字段有名称、类型、必填与说明。"
+          ],
+          [
+            "interface",
+            "调用签名必填；可写 http、event、function、cli、other 及请求、响应、错误、调用权限。"
+          ],
+          [
+            "screen",
+            "路由、用途、控件、界面状态、目录内媒体。"
+          ],
+          [
+            "acceptance",
+            "可选 given、when、非空 then。"
+          ],
+          [
+            "decision",
+            "问题必填，选项含标题和说明。chosen 是从零开始的下标；未定可空或省略，结论可记理由、人、时间。"
+          ],
+          [
+            "spec",
+            "需求规格，可写 description、goals、scopeIn、scopeOut、constraints。通过 verifies 和验收相连。"
+          ]
+        ],
+        "type": "table"
+      },
+      {
+        "text": "出处可为项目相对文件、外部文档名称与章节、带日期的用户原话或 URL。文件项的 symbol 用于定位函数、类、章节等。",
+        "title": "出处",
+        "type": "text"
+      },
+      {
+        "text": "同层排序有显式 order 时按数字比较；省略时，命令按 0 处理，浏览器把未指定项排到已指定项之后。混用时两者顺序可能不同。",
+        "title": "省略排序值",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.2–4.4 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/design-v2.schema.json",
+        "symbol": "顶层、definitions.object 和各类型 body"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/validate.mjs",
+        "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
+          "path": "skills/arkigo/schemas/design-v2.schema.json",
+          "symbol": "顶层、definitions.object 和各类型 body"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5f762c79a5dc4ff805f458a9022211a04662291e9c95179d0979b8a4fdc8a796",
+          "path": "skills/arkigo/scripts/lib/validate.mjs",
+          "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

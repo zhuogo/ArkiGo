@@ -1,0 +1,39 @@
+{
+  "object": {
+    "id": "model.canonical",
+    "type": "rule",
+    "title": "规范字节决定 rev",
+    "summary": "序列化同一内容得到同一字节；有序内容的换序会改变 rev。",
+    "parent": "model",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "用 UTF-8、LF、两空格缩进和一个末尾换行，固定顶层与对象键；对象按 ID，关系按 from/type/to；可选空字符串与空数组省略，其余数组保持原顺序。rev 取完整 SHA-256 前 12 位十六进制，文件内无 revision。",
+      "when": "程序写设计、计算修订或比较文件时"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.1、4.7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/design.mjs",
+        "symbol": "normalizeDesign、serializeDesign、revision"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "80150e0b245377944d8a7b6495f60ea1aa2249a3c8b3b0fdf5287954d09fcdcd",
+          "path": "skills/arkigo/scripts/lib/design.mjs",
+          "symbol": "normalizeDesign、serializeDesign、revision"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

@@ -1,0 +1,55 @@
+{
+  "object": {
+    "id": "assistant",
+    "type": "actor",
+    "title": "AI 编程助手",
+    "summary": "按技能读取材料、整理设计和证据，执行用户决定。",
+    "parent": "arkigo",
+    "group": "协作者",
+    "order": 2,
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "description": "根据用户话语、已有文档和实际代码写内容和关系，按项目规则开发并回写。",
+      "goals": [
+        "开工只取相关材料",
+        "保留不确定性与来源",
+        "代码和设计同步演进"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/SKILL.md",
+        "symbol": "分工、先看这次是哪种情况"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "assistant",
+      "to": "practice",
+      "type": "uses"
+    },
+    {
+      "from": "assistant",
+      "to": "reading",
+      "type": "uses"
+    },
+    {
+      "from": "assistant",
+      "to": "reading.cli",
+      "type": "uses"
+    },
+    {
+      "from": "assistant",
+      "to": "workspace",
+      "type": "uses"
+    }
+  ]
+}

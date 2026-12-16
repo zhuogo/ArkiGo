@@ -1,0 +1,154 @@
+{
+  "object": {
+    "id": "practice",
+    "type": "module",
+    "title": "使用闭环与分发",
+    "summary": "指导 AI 从想法或代码建档，在开发前后与用户来回核对，并提供可复制安装包。",
+    "parent": "arkigo",
+    "group": "产品模块",
+    "order": 50,
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "boundaries": [
+        "AI 负责内容和判断，程序不替用户决策",
+        "包供技能客户端安装，离线页面交给人阅读"
+      ],
+      "responsibilities": [
+        "提供按任务选读的指引、版本检查和独立安装",
+        "维护开工、回写、复查和对话协作约定"
+      ]
+    },
+    "notes": [
+      {
+        "text": "改使用闭环时读 [[practice.start]]、[[practice.develop]]。固定文本见 [[practice.ai-text]]。涉及分发时核对 [[practice.install]]、[[practice.version]] 和 [[practice.install-test]]。",
+        "title": "从哪里开工",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1、2、9、11 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/SKILL.md",
+        "symbol": "分工、先看这次是哪种情况"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/install.mjs",
+        "symbol": "install"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/version.mjs",
+        "symbol": "version"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "7b087ccaf336d0cfe1c2b41c69c495215c265f53bc7d5157efb2063661e93c14",
+          "path": "skills/arkigo/SKILL.md",
+          "symbol": "分工、先看这次是哪种情况"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "4d57a177f45ffe65f16550b1b049e3836b8eb4853f54d8c5d7193ab67a1edf8d",
+          "path": "skills/arkigo/scripts/commands/install.mjs",
+          "symbol": "install"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b1c492fddc84e8b94961020daae374047241180d4610dd42005fe59a6affe0e7",
+          "path": "skills/arkigo/scripts/commands/version.mjs",
+          "symbol": "version"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "practice",
+      "to": "practice.handoff",
+      "type": "calls"
+    },
+    {
+      "from": "practice",
+      "to": "practice.install",
+      "type": "calls"
+    },
+    {
+      "from": "practice",
+      "to": "practice.version",
+      "type": "calls"
+    },
+    {
+      "from": "practice",
+      "to": "reading.context",
+      "type": "calls"
+    },
+    {
+      "from": "practice",
+      "to": "workspace.change",
+      "type": "calls"
+    },
+    {
+      "from": "practice",
+      "to": "workspace.init",
+      "type": "calls"
+    },
+    {
+      "from": "practice",
+      "to": "reading",
+      "type": "depends_on",
+      "label": "开工及复查"
+    },
+    {
+      "from": "practice",
+      "to": "viewer",
+      "type": "depends_on",
+      "label": "提交用户的决定"
+    },
+    {
+      "from": "practice",
+      "to": "workspace",
+      "type": "depends_on",
+      "label": "写回设计"
+    },
+    {
+      "from": "practice",
+      "to": "practice.ai-text",
+      "type": "governed_by"
+    },
+    {
+      "from": "practice",
+      "to": "practice.code-boundary",
+      "type": "governed_by"
+    },
+    {
+      "from": "practice",
+      "to": "practice.provenance",
+      "type": "governed_by"
+    },
+    {
+      "from": "practice",
+      "to": "model.records",
+      "type": "reads"
+    },
+    {
+      "from": "practice",
+      "to": "workspace.decisions-data",
+      "type": "reads"
+    }
+  ]
+}

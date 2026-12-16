@@ -1,0 +1,68 @@
+{
+  "object": {
+    "id": "practice.literal-review",
+    "type": "acceptance",
+    "title": "逐字比对交给 AI 的固定文字",
+    "summary": "比对项目规则和开工材料的固定文字。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "given": [
+        "指定的项目规则和开工材料文字"
+      ],
+      "then": [
+        "实际生成的规则与开工开头符合各自模板。"
+      ],
+      "when": "替换模板占位符后逐字比对"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 11.1–11.3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "rules"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/context.mjs",
+        "symbol": "prelude"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-11-20T15:21:28.877Z",
+      "note": "逐字核对总纲及实际生成片段，init 末句「需求文档和设计文档」与原文「需求文档或设计文档」不符；context 开头一致。",
+      "status": "failed"
+    }
+  },
+  "relations": [
+    {
+      "from": "practice.literal-review",
+      "to": "practice.ai-text",
+      "type": "verifies"
+    },
+    {
+      "from": "practice.literal-review",
+      "to": "practice.handoff",
+      "type": "verifies"
+    },
+    {
+      "from": "practice.literal-review",
+      "to": "reading.context",
+      "type": "verifies"
+    },
+    {
+      "from": "practice.literal-review",
+      "to": "workspace.init",
+      "type": "verifies"
+    }
+  ]
+}

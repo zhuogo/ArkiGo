@@ -1,7 +1,7 @@
 import { implementable } from './acceptance.mjs';
 
 export const types = {
-  system: '系统', actor: '角色', module: '模块', flow: '流程', rule: '规则',
+  system: '系统', actor: '角色', module: '模块', spec: '需求规格', flow: '流程', rule: '规则',
   entity: '数据', interface: '接口', screen: '界面', acceptance: '验收', decision: '决策'
 };
 export const statuses = { proposed: '提议', accepted: '已接受', retired: '已作废' };

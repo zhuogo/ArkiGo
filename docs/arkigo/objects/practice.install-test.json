@@ -1,0 +1,56 @@
+{
+  "object": {
+    "id": "practice.install-test",
+    "type": "acceptance",
+    "title": "独立安装与发布许可回归",
+    "summary": "两份许可证相同，安装副本携带许可证，版本与发布清单一致。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "given": [
+        "系统临时目录内的新技能和新项目"
+      ],
+      "then": [
+        "两份许可证相同，安装副本携带许可证，version 的输出与发布清单一致。",
+        "独立运行可建档、改设计、生成 HTML。"
+      ],
+      "when": "运行 core 安装用例，实际 install、npm ci、version、init、change 和 render"
+    },
+    "sources": [
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/core/workflow.test.mjs",
+        "symbol": "12 arity, duplicate flags, all exit codes and installer behavior"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/install.mjs",
+        "symbol": "install"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T03:57:56.817Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/workflow.test.mjs"
+        }
+      ],
+      "note": "独立安装副本与源目录运行文件和许可证一致，Node 20.19 空项目 init、change、query、render 与迁移往返通过。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "practice.install-test",
+      "to": "practice.install",
+      "type": "verifies"
+    },
+    {
+      "from": "practice.install-test",
+      "to": "practice.version",
+      "type": "verifies"
+    }
+  ]
+}

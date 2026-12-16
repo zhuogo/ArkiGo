@@ -1,0 +1,126 @@
+{
+  "object": {
+    "id": "model.relations",
+    "type": "entity",
+    "title": "有向关系",
+    "summary": "对象或步骤作为端点，同一方向和类型的端点组合只保留一条。",
+    "parent": "model",
+    "order": 30,
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "对象 ID，或流程 ID 后跟 #步骤 ID。",
+          "name": "from, to",
+          "required": true,
+          "type": "端点"
+        },
+        {
+          "description": "决定方向、端点限制和页面呈现。",
+          "name": "type",
+          "required": true,
+          "type": "枚举"
+        },
+        {
+          "description": "关系短标签与生效条件，relates 必须给 label。",
+          "name": "label, when",
+          "type": "字符串"
+        }
+      ],
+      "ownership": "由 AI 按实际行为连接，归属另用 parent。"
+    },
+    "notes": [
+      {
+        "columns": [
+          "类型",
+          "方向和限制"
+        ],
+        "rows": [
+          [
+            "depends_on",
+            "依赖者 → 被依赖方"
+          ],
+          [
+            "calls",
+            "调用方 → 被调用方"
+          ],
+          [
+            "reads",
+            "读方 → 数据"
+          ],
+          [
+            "writes",
+            "写方 → 数据"
+          ],
+          [
+            "governed_by",
+            "受约束对象或步骤 → 规则"
+          ],
+          [
+            "verifies",
+            "验收 → 验证对象或步骤"
+          ],
+          [
+            "blocks",
+            "未决事项 → 阻塞对象或步骤"
+          ],
+          [
+            "uses",
+            "角色 → 使用的对象或步骤"
+          ],
+          [
+            "relates",
+            "其他联系，标签交代语义"
+          ]
+        ],
+        "type": "table"
+      },
+      {
+        "text": "验收优先使用明确的 verifies。缺少时按明确的父对象自动关联，读旧设计也生效，不改原始数据。归属不明时提醒补关系。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.5 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/design-v2.schema.json",
+        "symbol": "顶层、definitions.object 和各类型 body"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/validate.mjs",
+        "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
+          "path": "skills/arkigo/schemas/design-v2.schema.json",
+          "symbol": "顶层、definitions.object 和各类型 body"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5f762c79a5dc4ff805f458a9022211a04662291e9c95179d0979b8a4fdc8a796",
+          "path": "skills/arkigo/scripts/lib/validate.mjs",
+          "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
+          "path": "skills/arkigo/assets/acceptance.mjs",
+          "symbol": "acceptanceIndex、descendants"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

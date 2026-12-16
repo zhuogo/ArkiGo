@@ -1,0 +1,85 @@
+{
+  "object": {
+    "id": "viewer.inventory",
+    "type": "screen",
+    "title": "清单",
+    "summary": "按类型、设计状态和模块查找规格、规则、验收、决策、数据、接口和界面。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "elements": [
+        "按设计状态与所属模块筛选，选中一行打开对应详情。",
+        "从查找面板的「按类型列出全部」打开，可由顶栏路径回到地图。",
+        "窄屏保持表头和列布局，通过横向滚动浏览完整表格。",
+        "按对象类型筛选，规格显示目标和关联验收数量。"
+      ],
+      "purpose": "按结构化类别和状态查找设计。",
+      "route": "#/inventory/<对象ID>",
+      "states": [
+        "某类型为空或筛选无匹配时显示空结果。"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.4 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/readings/inventory.js",
+        "symbol": "registerRead 的 render"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/inventory.mjs",
+        "symbol": "inventoryRows"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/directory.js",
+        "symbol": "createDirectory"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5e3c857db80a8beca1ab33ffe200d2055b501c383550aaa32fdb9df8370146e6",
+          "path": "skills/arkigo/assets/readings/inventory.js",
+          "symbol": "inventoryTable"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b6c0e6697ea0a4f62b6e852a4d7a8e9573210492bee905d766647257ea90084e",
+          "path": "skills/arkigo/assets/directory.js",
+          "symbol": "createDirectory"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "0aadee68a0a2f758dee8f44ed327f69e50b937a22a30b88a0b7d44b86f2319d8",
+          "path": "skills/arkigo/assets/readings.css",
+          "symbol": ".inventory-results、.inventory-table"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5f25e032e1f9281f9a587d378ca5f4bf018ea3a5e870b460af75fd62aec2dcae",
+          "path": "skills/arkigo/assets/inventory.mjs",
+          "symbol": "inventoryRows"
+        }
+      ],
+      "note": "清单保留表头与表格列。窄屏可横向滚动清单结果，键盘可聚焦结果区后使用方向键。",
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

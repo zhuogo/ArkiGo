@@ -46,7 +46,7 @@ test('04 all operations write a single record of actual changes', t => {
   assert.equal(result.base, revision(before));
   const design = loadDesign(area);
   assert.equal(result.rev, revision(design));
-  assert.deepEqual(readFileSync(area.design, 'utf8'), serializeDesign(design));
+  assert.equal(serializeDesign(area.json(['export', 'json']).design), serializeDesign(design));
   assert.equal(item(design, 'service').parent, 'checkout');
   assert.equal(item(design, 'place-order').body.steps[0].failure, '检查失败');
   assert.equal(item(design, 'order').body.fields[1].required, false);
@@ -71,13 +71,13 @@ test('04 all operations write a single record of actual changes', t => {
   assert.match(result.history, /history\/\d{8}-\d{6}-\d{3}-[a-f0-9]{12}\.json/);
   assert.equal(area.json(['history', '--show', result.rev]).record.at, record.at);
   area.change([{ op: 'implement', id: 'checkout', status: null }]);
-  assert.equal(item(read(area.design), 'checkout').implementation, undefined);
+  assert.equal(item(loadDesign(area), 'checkout').implementation, undefined);
 });
 
 test('04 stage validation, invalid paths, dry runs, no-ops and base conflicts preserve bytes', t => {
   const area = workspace(t);
   area.save();
-  const before = readFileSync(area.design);
+  const before = serializeDesign(loadDesign(area));
   const edit = update('cart', { summary: '新摘要' });
   assert.equal(area.change([edit, update('cart', { title: null })], { code: 1 }).code, 'VALIDATION_FAILED');
   for (const path of ['id', 'parent', 'implementation', 'verification', 'body.constructor', 'body.fields[missing]']) {
@@ -92,8 +92,8 @@ test('04 stage validation, invalid paths, dry runs, no-ops and base conflicts pr
   assert.equal(noop.rev, noop.base);
   assert.equal(noop.history, null);
   assert.deepEqual(noop.changed, []);
-  assert.deepEqual(readFileSync(area.design), before);
-  assert.deepEqual(readdirSync(area.dir).sort(), ['assets', 'design.json']);
+  assert.equal(serializeDesign(loadDesign(area)), before);
+  assert.deepEqual(readdirSync(area.dir).sort(), ['assets', 'objects', 'project.json']);
 });
 
 for (const initial of ['proposed', 'accepted', 'retired']) {
@@ -126,8 +126,7 @@ test('04 cascade reports every removal and leaves references to be fixed in the 
   assert.equal(result.errors.filter(row => row.code === 'REFERENCE_NOT_FOUND' && row.id === 'checkout').length, 2);
   assert.ok(result.errors.some(row => row.code === 'STEP_ACTOR_INVALID' && row.id === 'hand-over'
     && row.path.endsWith('/actor')));
-  const before = readFileSync(area.design);
-  assert.deepEqual(before, Buffer.from(JSON.stringify(design)));
+  assert.equal(serializeDesign(loadDesign(area)), serializeDesign(design));
   const fixed = area.change([
     { op: 'remove', id: 'staff', cascade: true },
     update('checkout', { notes: [] }),
@@ -174,7 +173,7 @@ test('05 publish failure restores original bytes and cleans temporary files', t 
   ]), { code: 'EEXIST' });
   assert.deepEqual(readFileSync(area.design), prior);
   assert.equal(readFileSync(existing, 'utf8'), 'do not overwrite');
-  assert.deepEqual(readdirSync(area.dir).sort(), ['already-there', 'assets', 'design.json']);
+  assert.deepEqual(readdirSync(area.dir).sort(), ['already-there', 'assets', 'objects', 'project.json']);
   writeFileSync(area.history, 'history is not a directory');
   assert.equal(area.change([update('cart', { title: '新' })], { code: 2 }).code, 'IO_ERROR');
   assert.deepEqual(readFileSync(area.design), prior);
@@ -264,7 +263,7 @@ test('09 init inserts literal rule text, preserves surrounding bytes and refuses
   assert.ok(after.subarray(0, prefix.length).equals(prefix));
   assert.ok(after.subarray(-suffix.length).equals(suffix));
   assert.equal(after.toString().match(/<!-- arkigo:start -->/g).length, 1);
-  assert.match(after.toString(), /docs\/arkigo\/design\.json/);
+  assert.match(after.toString(), /docs\/arkigo\/project\.json/);
   assert.match(readFileSync(claude, 'utf8'), /^existing\n\n<!-- arkigo:start -->/);
   const original = readFileSync(area.design);
   assert.equal(area.json(['init'], { code: 2 }).code, 'DESIGN_EXISTS');
@@ -272,7 +271,7 @@ test('09 init inserts literal rule text, preserves surrounding bytes and refuses
   const custom = join(area.root, 'custom');
   area.json(['init', '--dir', custom, '--root', area.root]);
   assert.equal(readFileSync(agents, 'utf8').match(/<!-- arkigo:start -->/g).length, 1);
-  assert.match(readFileSync(agents, 'utf8'), /custom\/design\.json/);
+  assert.match(readFileSync(agents, 'utf8'), /custom\/project\.json/);
 });
 
 test('09 no-rules skips both rule files', t => {
@@ -302,7 +301,7 @@ test('10 decision import applies valid stale choices and returns comments verbat
   assert.equal(report.decisions.stale, true);
   assert.deepEqual(report.decisions.skipped.map(row => [row.index, row.code]),
     [[4, 'OBJECT_NOT_FOUND'], [5, 'OP_INVALID']]);
-  const design = read(area.design);
+  const design = loadDesign(area);
   assert.equal(item(design, 'cart').status, 'accepted');
   assert.equal(item(design, 'console').status, 'retired');
   assert.equal(item(design, 'stock-window').body.chosen, 1);
@@ -365,7 +364,7 @@ test('12 render reports all design errors and preserves the published page', t =
   area.init('--no-rules');
   const html = join(area.dir, 'index.html');
   const previous = readFileSync(html);
-  const broken = read(area.design);
+  const broken = loadDesign(area);
   broken.objects.push({ id: 'broken', type: 'module', title: 'Broken', summary: '', parent: 'absent',
     status: 'proposed', origin: 'ai', body: {}, notes: [{ type: 'text', text: '[[missing]]' }] });
   area.save(broken);

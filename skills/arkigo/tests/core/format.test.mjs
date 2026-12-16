@@ -21,6 +21,9 @@ test('01 passes every object type, content block and relation', t => {
   const area = workspace(t);
   const design = shop();
   area.save(design);
+  for (const id of ['order.spec', 'pickup.spec']) {
+    design.objects.push({ ...item(design, 'cart'), id, type: 'spec', body: { constraints: ['库存充足'] } });
+  }
   writeFileSync(join(area.assets, 'cart.png'), 'fixture');
   item(design, 'cart').body.media = [{ path: 'cart.png' }];
   item(design, 'checkout').notes.push({ type: 'image', path: 'cart.png', caption: '购物车' });

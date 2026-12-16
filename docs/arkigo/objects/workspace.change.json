@@ -1,0 +1,132 @@
+{
+  "object": {
+    "id": "workspace.change",
+    "type": "interface",
+    "title": "change 应用修改",
+    "summary": "从 JSON 修改项或决定文件读入内容，可试跑或检查所读版本。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "errors": [
+        {
+          "code": "BASE_CONFLICT / 3",
+          "when": "--base 与当前 rev 不同，重新读取后再决定如何处理。"
+        },
+        {
+          "code": "VALIDATION_FAILED / 1",
+          "when": "候选内容有结构或语义错误。"
+        },
+        {
+          "code": "OP_INVALID / 1",
+          "when": "修改项形状、字段、类型或目标不允许。"
+        }
+      ],
+      "kind": "cli",
+      "signature": "change --reason <说明> (--ops <文件|-> | --from-decisions <文件>) [--by <名字>] [--base <rev>] [--object-base <对象版本表文件>] [--dry-run]"
+    },
+    "notes": [
+      {
+        "columns": [
+          "修改项",
+          "作用"
+        ],
+        "rows": [
+          [
+            "add、move",
+            "新增完整对象；调整归属。"
+          ],
+          [
+            "update",
+            "按点分路径 set；用 [id 或 name] 匹配数组元素，[+] 追加，null 删除。保护对象身份、归属字段和结果记录。"
+          ],
+          [
+            "remove",
+            "缺省拒绝带子项或引用的目标。cascade 删除下级和相关关系；遗留正文引用或步骤角色须同组修正。"
+          ],
+          [
+            "link、unlink",
+            "增删关系。移除按 from、type、to 定位。"
+          ],
+          [
+            "accept、retire",
+            "更新设计决定状态。"
+          ],
+          [
+            "decide",
+            "记录从零开始的选项、理由、谁定的和时间；提议同时变为已接受。"
+          ],
+          [
+            "implement、confirm-evidence",
+            "登记实现与 SHA-256，或重新核对刷新指纹；status: null 清除实现记录。planned 需要传 evidence 数组。"
+          ],
+          [
+            "verify",
+            "只为验收写 passed 或 failed；保存时间和可选说明、证据。"
+          ]
+        ],
+        "type": "table"
+      },
+      {
+        "text": "成功 JSON 包含 ok、rev、base、applied、changed、history、warnings；写入后增加 page，删除时可增加 removed，试跑时 dryRun，决定导入时 decisions。warnings 只列新出现的提醒并限量。",
+        "type": "text"
+      },
+      {
+        "text": "--object-base 校验受影响记录的版本，可用导出包 objectRevs。新建使用空基线，已有对象记录缺基线或发生变化退出 3，不阻止不相关对象的独立修改。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7、7.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/change.mjs",
+        "symbol": "change"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "applyOperations、setPath、remove、applyDecisions"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/history.mjs",
+        "symbol": "recordPath、publish"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "path": "skills/arkigo/scripts/commands/change.mjs",
+          "symbol": "change"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "path": "skills/arkigo/scripts/lib/operations.mjs",
+          "symbol": "applyOperations、setPath、remove、applyDecisions"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "packet、objectRevs"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
+          "path": "skills/arkigo/scripts/lib/history.mjs",
+          "symbol": "recordPath、publish"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

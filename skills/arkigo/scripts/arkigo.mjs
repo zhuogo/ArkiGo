@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { CliError, fail } from './lib/errors.mjs';
-import { jsonLine } from './lib/io.mjs';
+import { project } from './lib/paths.mjs';
+import { jsonLine, withLock } from './lib/io.mjs';
 import { commands } from './lib/commands.mjs';
 
 const pagination = { offset: 1, limit: 1, 'max-bytes': 1 };
@@ -50,7 +51,11 @@ try {
   const [name, ...tokens] = process.argv.slice(2);
   if (!commands.includes(name)) fail('UNKNOWN_COMMAND', 'Available commands: ' + commands.join(', '));
   const command = await import('./commands/' + name + '.mjs');
-  const result = await command.default(...parse(tokens, command));
+  const [options, args] = parse(tokens, command);
+  const run = () => command.default(options, args);
+  // Readers must not observe a partially published multi-file change.
+  const reads = ['query', 'history', 'diff', 'check', 'verify', 'context', 'export'];
+  const result = await (reads.includes(name) ? withLock(project(options).dir, run) : run());
   process.stdout.write(typeof result === 'string' ? result : jsonLine(result));
 } catch (error) {
   const expected = error instanceof CliError;

@@ -1,4 +1,5 @@
 import { dirname, resolve, join } from 'node:path';
+import { packet } from '../lib/store.mjs';
 import { fail } from '../lib/errors.mjs';
 import { readModel, scope } from '../lib/read-model.mjs';
 import { assetFolder, objectMarkdown, prose } from '../lib/markdown.mjs';
@@ -9,7 +10,7 @@ export const flags = { under: 1, out: 1 };
 export const positionals = [1, 1];
 
 const sections = [
-  ['flow', '流程'], ['rule', '规则'], ['entity', '数据'], ['interface', '接口'], ['screen', '界面'],
+  ['spec', '需求规格'], ['flow', '流程'], ['rule', '规则'], ['entity', '数据'], ['interface', '接口'], ['screen', '界面'],
   ['acceptance', '验收'], ['decision', '待定与决策'],
 ];
 
@@ -64,7 +65,10 @@ function document(design, index, selected, folder) {
 }
 
 export default function exportCommand(options, [mode]) {
-  if (mode !== 'md') fail('INVALID_ARGUMENT', 'Expected export md.');
+  if (mode === 'json' && !Object.hasOwn(options, 'under') && !Object.hasOwn(options, 'out')) {
+    return packet(readModel(options).design);
+  }
+  if (mode !== 'md') fail('INVALID_ARGUMENT', 'Expected export md or export json (without --under or --out).');
   const { locations, design, index, acceptance } = readModel(options);
   const selected = scope(index, options.under, acceptance);
   const out = options.out === undefined ? null : resolve(options.out);

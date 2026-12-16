@@ -1,9 +1,10 @@
 import { lstatSync, readFileSync } from 'node:fs';
+import { extname } from 'node:path';
 import { revision } from './design.mjs';
 import { CliError } from './errors.mjs';
 import { designEvidence } from './evidence.mjs';
 import { writeAtomic } from './io.mjs';
-import { projectPath } from './paths.mjs';
+import { containedFile, projectPath } from './paths.mjs';
 import { loadDesign, readFormat } from './validate.mjs';
 
 export const editors = ['vscode', 'cursor'];
@@ -27,7 +28,25 @@ function readLayout(path) {
   catch (error) { if (error.code !== 'ENOENT') throw error; return null; }
 }
 
-export async function renderPage(locations, { design = loadDesign(locations), rev = revision(design), editor = null }) {
+function embeddedMedia(design, assets) {
+  const mime = { '.png': 'png', '.webp': 'webp', '.jpeg': 'jpeg', '.jpg': 'jpeg', '.svg': 'svg+xml',
+    '.gif': 'gif', '.avif': 'avif', '.bmp': 'bmp', '.ico': 'x-icon' };
+  const media = Object.create(null);
+  for (const item of design.objects) {
+    const images = (item.notes ?? []).filter(note => note.type === 'image');
+    for (const { path } of [...images, ...(item.body.media ?? [])]) {
+      const subtype = mime[extname(path).toLowerCase()];
+      if (!subtype || media[path]) continue;
+      const bytes = readFileSync(containedFile(assets, path));
+      media[path] = 'data:image/' + subtype + ';base64,' + bytes.toString('base64');
+    }
+  }
+  return media;
+}
+
+export async function renderPage(locations, {
+  design = loadDesign(locations), rev = revision(design), editor = null, embed = false,
+}) {
   const { buildPage } = await import('../page.mjs');
   const layout = readLayout(locations.layout);
   const evidence = Object.create(null);
@@ -38,8 +57,10 @@ export async function renderPage(locations, { design = loadDesign(locations), re
   }
   const html = buildPage({
     design, rev, layout, evidence, generatedAt: new Date().toISOString(), editor,
+    ...(embed && { media: embeddedMedia(design, locations.assets) }),
     ...(editor && { projectRoot: locations.root }),
   });
+  if (embed) return html;
   writeAtomic(locations.page, html);
   const path = projectPath(locations.root, locations.page);
   return { ok: true, rev, path, bytes: Buffer.byteLength(html), evidence: counts };

@@ -1,0 +1,57 @@
+{
+  "object": {
+    "id": "viewer.trace-test",
+    "type": "acceptance",
+    "title": "嵌入阅读与规格追溯",
+    "summary": "嵌入地图可沿引用来回浏览并定位验收。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "then": [
+        "浏览器可沿正文引用与反向链接定位对象，读取验收",
+        "嵌入输出不暴露本机编辑器目录"
+      ],
+      "when": "嵌入渲染包含 Spec、验收、模型、接口与决策的设计"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 宏阳授权开发独立通用的系统地图、Spec、按对象协作、交换、迁移和嵌入。"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T03:57:56.817Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/embed.test.mjs"
+        }
+      ],
+      "note": "Chromium 和 WebKit 通过隔离 iframe 测试，检查规格、验收、双向链接、模型、接口、决策和内联图片。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.trace-test",
+      "to": "model.objects",
+      "type": "verifies"
+    },
+    {
+      "from": "viewer.trace-test",
+      "to": "viewer.trace",
+      "type": "verifies"
+    },
+    {
+      "from": "viewer.trace-test",
+      "to": "workspace.render",
+      "type": "verifies"
+    },
+    {
+      "from": "viewer.trace-test",
+      "to": "workspace.spec",
+      "type": "verifies"
+    }
+  ]
+}

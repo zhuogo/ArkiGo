@@ -1,3 +1,6 @@
+import { storeEntries } from '../../scripts/lib/store.mjs';
+import { writeBatch } from '../../scripts/lib/io.mjs';
+import { project } from '../../scripts/lib/paths.mjs';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,8 +18,7 @@ export function workspace(t) {
   const root = mkdtempSync(join(tmpdir(), 'arkigo-core-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const dir = join(root, 'docs', 'arkigo');
-  const design = join(dir, 'design.json');
-  const history = join(dir, 'history');
+  const locations = project({ dir, root });
   const assets = join(dir, 'assets');
   const put = (name, value) => writeFileSync(join(root, name), JSON.stringify(value));
   const run = (args, { input, code = 0, cwd = root, env, inferRoot = false } = {}) => {
@@ -34,7 +36,9 @@ export function workspace(t) {
     { input: JSON.stringify(ops), ...options });
   const save = (doc = shop()) => {
     mkdirSync(assets, { recursive: true });
-    writeFileSync(design, JSON.stringify(doc));
+    rmSync(locations.objects, { recursive: true, force: true });
+    rmSync(locations.design, { force: true });
+    writeBatch(storeEntries(locations, doc));
   };
-  return { root, dir, design, history, assets, put, run, json, init, change, save };
+  return { ...locations, put, run, json, init, change, save };
 }

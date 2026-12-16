@@ -1,0 +1,85 @@
+{
+  "object": {
+    "id": "model.validation",
+    "type": "rule",
+    "title": "结构错误阻止写入",
+    "summary": "检查结构、归属、流转、关系、来源路径、图片和结果记录。",
+    "parent": "model",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "先用 Ajv 检查结构，结构通过后检查语义。错误携带 code、对象 id 和字段路径；失败退出 1 并保留原内容。",
+      "when": "加载或写入设计时"
+    },
+    "notes": [
+      {
+        "columns": [
+          "类别",
+          "检查内容"
+        ],
+        "rows": [
+          [
+            "结构、树与 ID",
+            "格式、字段、类型、重复 ID、父节点存在、单系统根、父链无环。"
+          ],
+          [
+            "关系",
+            "端点存在、端点类型、三元组唯一、relates 的 label。"
+          ],
+          [
+            "流程",
+            "步骤 ID 唯一，入口、出口和流转属于本流程，全部步骤从起点可达，非终点有出口，多出口全有条件，角色类型正确。"
+          ],
+          [
+            "引用",
+            "对象和步骤引用存在；删除后要处理仍存在的引用。"
+          ],
+          [
+            "实现、验收与选择",
+            "记录的字段、适用类型、必填依据、部分实现说明，选项下标不越界。"
+          ],
+          [
+            "证据路径和媒体",
+            "路径是项目或 assets 内的相对文件，不允许出界（包括符号链接）；图片必须存在，implement 登记时依据文件也必须存在。"
+          ]
+        ],
+        "type": "table"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 6 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/validate.mjs",
+        "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/design-v2.schema.json",
+        "symbol": "顶层、definitions.object 和各类型 body"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5f762c79a5dc4ff805f458a9022211a04662291e9c95179d0979b8a4fdc8a796",
+          "path": "skills/arkigo/scripts/lib/validate.mjs",
+          "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
+          "path": "skills/arkigo/schemas/design-v2.schema.json",
+          "symbol": "顶层、definitions.object 和各类型 body"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

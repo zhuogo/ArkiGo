@@ -1,0 +1,61 @@
+{
+  "object": {
+    "id": "workspace.exchange-test",
+    "type": "acceptance",
+    "title": "迁移、交换与并行编辑",
+    "summary": "往返 rev 一致，冲突与断链可定位。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "given": [
+        "旧单文件和两份独立编辑的设计"
+      ],
+      "then": [
+        "无损、无双轨、重复操作无额外记录",
+        "不同对象成功合并，同对象冲突返回 ID",
+        "非法设计没有部分写入"
+      ],
+      "when": "迁移两次、导出导入、合并不同和相同 ID，再构造断链和不兼容包"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 宏阳授权开发独立通用的系统地图、Spec、按对象协作、交换、迁移和嵌入。"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T03:57:56.817Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/exchange.test.mjs"
+        }
+      ],
+      "note": "npm test 通过。另用 Node 20.19 独立安装并迁移旧版园艺项目两次，rev 4c4295d877c6 和历史文件校验和保持不变。两个 Git 分支各改一个模块，合并后查询及渲染正常。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.exchange-test",
+      "to": "workspace.collaboration",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.exchange-test",
+      "to": "workspace.exchange",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.exchange-test",
+      "to": "workspace.files",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.exchange-test",
+      "to": "workspace.spec",
+      "type": "verifies"
+    }
+  ]
+}

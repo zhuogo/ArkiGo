@@ -1,0 +1,88 @@
+{
+  "object": {
+    "id": "model.design",
+    "type": "entity",
+    "title": "设计文件",
+    "summary": "顶层有项目身份、对象与关系，内容指纹 rev 从规范化字节计算。",
+    "parent": "model",
+    "order": 10,
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "arkigo/2，唯一可用协议。",
+          "name": "format",
+          "required": true,
+          "type": "常量"
+        },
+        {
+          "description": "项目 ID，1–64 字符，小写字母或数字开头，其余可用连字符。",
+          "name": "id",
+          "required": true,
+          "type": "字符串"
+        },
+        {
+          "description": "项目名，界面标题。",
+          "name": "title",
+          "required": true,
+          "type": "字符串"
+        },
+        {
+          "description": "内容与归属树。",
+          "name": "objects",
+          "required": true,
+          "type": "对象数组"
+        },
+        {
+          "description": "跨对象与步骤的有向语义。",
+          "name": "relations",
+          "required": true,
+          "type": "关系数组"
+        }
+      ],
+      "ownership": "change 全量校验后写入；命令与页面读取同一份内容。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.1、4.2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/design-v2.schema.json",
+        "symbol": "顶层、definitions.object 和各类型 body"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/design.mjs",
+        "symbol": "normalizeDesign、serializeDesign、revision"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
+          "path": "skills/arkigo/schemas/design-v2.schema.json",
+          "symbol": "顶层、definitions.object 和各类型 body"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "80150e0b245377944d8a7b6495f60ea1aa2249a3c8b3b0fdf5287954d09fcdcd",
+          "path": "skills/arkigo/scripts/lib/design.mjs",
+          "symbol": "normalizeDesign、serializeDesign、revision"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

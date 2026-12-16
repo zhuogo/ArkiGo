@@ -2,6 +2,8 @@ import { ownerId, summary, types, openDecision } from '../lib/design.mjs';
 import { implementationState } from '../lib/evidence.mjs';
 import { fail, readPointer } from '../lib/errors.mjs';
 import { getObject, readModel, scope } from '../lib/read-model.mjs';
+import { objectRevs } from '../lib/store.mjs';
+import { referenceIndex } from '../../assets/references.mjs';
 import { strings } from '../lib/inline.mjs';
 import { bytes, page } from '../lib/output.mjs';
 
@@ -66,8 +68,11 @@ export default function query(options) {
     for (const value of acceptance.relations) {
       if (ownerId(value.from) === id || ownerId(value.to) === id) rows.push({ role: 'relation', value });
     }
+    for (const value of referenceIndex(design).links) {
+      if (ownerId(value.from) === id || ownerId(value.to) === id) rows.push({ role: 'reference', value });
+    }
     for (const child of index.children.get(id) ?? []) rows.push({ role: 'child', ...summary(child) });
-    return page({ ...meta, mode: 'id' }, 'items', rows, options);
+    return page({ ...meta, mode: 'id', objectRev: objectRevs(design)[id] }, 'items', rows, options);
   }
   if (search !== undefined || filtered) {
     if (search !== undefined && !search.trim()) fail('INVALID_ARGUMENT', '--search needs text.');

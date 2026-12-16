@@ -1,0 +1,62 @@
+{
+  "object": {
+    "id": "practice.install",
+    "type": "interface",
+    "title": "install 复制独立技能",
+    "summary": "复制运行包和许可证到新目录，输出安装运行依赖的命令。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "install <新目标目录> | install --user"
+    },
+    "notes": [
+      {
+        "text": "需要 Node.js 20.19 或以上。复制 SKILL.md、LICENSE、包清单和锁文件、scripts、references、assets、schemas。目标已存在或在技能内时拒绝。--user 使用 CODEX_HOME 或用户目录下的 .codex/skills/arkigo。",
+        "type": "text"
+      },
+      {
+        "lang": "sh",
+        "text": "npm ci --omit=dev --ignore-scripts --no-audit --no-fund",
+        "title": "在安装目录执行",
+        "type": "code"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、9 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/install.mjs",
+        "symbol": "install、files"
+      },
+      {
+        "kind": "file",
+        "ref": "LICENSE",
+        "symbol": "MIT License"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "4d57a177f45ffe65f16550b1b049e3836b8eb4853f54d8c5d7193ab67a1edf8d",
+          "path": "skills/arkigo/scripts/commands/install.mjs",
+          "symbol": "install、files"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "4c9d61f60965105e10070c6e260c3315d26385950927c88f68afb3951bc6b11a",
+          "path": "LICENSE",
+          "symbol": "MIT License"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

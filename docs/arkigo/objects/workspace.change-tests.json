@@ -1,0 +1,125 @@
+{
+  "object": {
+    "id": "workspace.change-tests",
+    "type": "acceptance",
+    "title": "更改和并发写入回归",
+    "summary": "错误操作、试跑和基线冲突不发布；变更后可读历史。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "given": [
+        "已有设计、临时目录及不同基线和失败输入"
+      ],
+      "then": [
+        "错误操作、试跑和基线冲突不发布；变更后可读历史。",
+        "同一写锁协调并行请求；失败的页面生成有独立结果。",
+        "旧版本决定中的评论保留、不能应用的动作有报告。"
+      ],
+      "when": "运行 npm run test:core 和 npm run test:e2e"
+    },
+    "sources": [
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/core/workflow.test.mjs",
+        "symbol": "change、锁、布局、版本与安装用例"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/e2e/workflow.test.mjs",
+        "symbol": "自动生成、失败恢复、编辑器路径和锁用例"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-16T03:57:56.817Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/workflow.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/exchange.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+        }
+      ],
+      "note": "npm test 通过，覆盖 8 个并发进程、独立对象基线、发布回滚、重跑和断链冲突。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.apply",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.atomic",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.change",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.decisions-data",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.files",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.history-data",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.import",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.init",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.layout",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.layout-data",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.paths",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.refresh",
+      "type": "verifies"
+    },
+    {
+      "from": "workspace.change-tests",
+      "to": "workspace.render",
+      "type": "verifies"
+    }
+  ]
+}

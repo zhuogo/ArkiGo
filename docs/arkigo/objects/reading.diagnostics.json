@@ -1,0 +1,121 @@
+{
+  "object": {
+    "id": "reading.diagnostics",
+    "type": "rule",
+    "title": "检查提示只指出可见缺口",
+    "summary": "程序给提示和定位，不给设计评分或替作者判断是否完整。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "提示包含代码、对象 ID 和一句说明。普通 check 和 change 不因提醒失败；check --strict 有提醒时以 1 返回。",
+      "when": "check 或 change 报告提醒时"
+    },
+    "notes": [
+      {
+        "columns": [
+          "代码",
+          "含义"
+        ],
+        "rows": [
+          [
+            "SYSTEM_INCOMPLETE",
+            "系统缺用户、目标或范围。"
+          ],
+          [
+            "THIN_MODULE",
+            "模块没有职责也没有下级。"
+          ],
+          [
+            "FLOW_NO_FAILURE",
+            "流程没有一步写失败处理。"
+          ],
+          [
+            "RULE_NO_ACCEPTANCE",
+            "规则没有验收指向它。"
+          ],
+          [
+            "ACCEPTED_BUT_BLOCKED",
+            "已接受对象连到一个未决阻塞。"
+          ],
+          [
+            "OPEN_DECISION",
+            "待定项没有选项结论。"
+          ],
+          [
+            "SUMMARY_LONG",
+            "摘要超过 90 字符。"
+          ],
+          [
+            "NO_SOURCE",
+            "代码或文档来源缺出处。"
+          ],
+          [
+            "UNUSED_ENTITY / UNUSED_INTERFACE",
+            "没有关系指向该数据或接口。"
+          ],
+          [
+            "NOT_CHECKED",
+            "可实现对象没有实现记录。"
+          ],
+          [
+            "STALE_EVIDENCE",
+            "内容出处已缺失，或实现依据缺失、指纹变化。"
+          ],
+          [
+            "VERIFICATION_STALE",
+            "验收标准有变，原结果待复验。"
+          ],
+          [
+            "ACCEPTANCE_UNLINKED",
+            "验收归属不明或冲突，请明确指定 verifies。"
+          ],
+          [
+            "VERIFICATION_EVIDENCE_MISSING",
+            "验收引用的本地文件缺失，列出路径。"
+          ],
+          [
+            "SPEC_NO_ACCEPTANCE",
+            "规格没有验收指向它。"
+          ]
+        ],
+        "type": "table"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 6 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/warnings.mjs",
+        "symbol": "warningsFor"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/check.mjs",
+        "symbol": "check"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "12d183f696c9fede12eb82f5422379d20d2574162a71e5d0febd12a48649b5cf",
+          "path": "skills/arkigo/scripts/lib/warnings.mjs",
+          "symbol": "warningsFor"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "4660a3bbc4a53b9664b8c28b53b99e03cf6a96deb6f0b07dc0b76c0489cf0f4b",
+          "path": "skills/arkigo/scripts/commands/check.mjs",
+          "symbol": "check"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

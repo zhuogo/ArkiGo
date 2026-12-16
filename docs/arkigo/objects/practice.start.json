@@ -1,0 +1,113 @@
+{
+  "object": {
+    "id": "practice.start",
+    "type": "flow",
+    "title": "从想法或现有项目建档",
+    "summary": "两种入口共用同一设计格式，分别依据需求草案或现有代码与文档建档。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "ends": [
+        "write"
+      ],
+      "start": "scope",
+      "steps": [
+        {
+          "action": "AI 找出用户、目标和边界，区分需求、猜测和已有材料。",
+          "actor": "assistant",
+          "failure": "缺少会影响方案的信息时问用户或写待定项。",
+          "id": "scope",
+          "title": "确认范围"
+        },
+        {
+          "action": "AI 从角色、模块和主流程起步，再补规则、数据、验收及待定项。",
+          "actor": "assistant",
+          "id": "idea",
+          "title": "整理想法"
+        },
+        {
+          "action": "AI 沿真实入口读到结果，核对成文要求、行为、证据和覆盖。",
+          "actor": "assistant",
+          "id": "existing",
+          "title": "整理代码和文档"
+        },
+        {
+          "action": "AI 用 init 建档，change 分批写入，再交付离线页。",
+          "actor": "assistant",
+          "failure": "校验失败按对象和字段修正输入。",
+          "id": "write",
+          "title": "分模块写入"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "scope",
+          "to": "idea",
+          "when": "只有想法或需求"
+        },
+        {
+          "from": "scope",
+          "to": "existing",
+          "when": "已有代码或文档"
+        },
+        {
+          "from": "idea",
+          "to": "write"
+        },
+        {
+          "from": "existing",
+          "to": "write"
+        }
+      ],
+      "trigger": "项目还没有设计，用户希望整理一个想法或理解现有项目。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/new-design.md",
+        "symbol": "先分清哪些是用户说的、步骤"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/existing-system.md",
+        "symbol": "三种信息分开记、步骤"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "222a003061b6969a02e921b2d241a88fc227ea59f420a76222c418aa88d2e191",
+          "path": "skills/arkigo/references/new-design.md",
+          "symbol": "先分清哪些是用户说的、步骤"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "34c2137b35841cc8cb43b7ec50a3a226aefdb3b519f9b1cd92422ca3bfc93acc",
+          "path": "skills/arkigo/references/existing-system.md",
+          "symbol": "三种信息分开记、步骤"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "path": "skills/arkigo/scripts/commands/init.mjs",
+          "symbol": "rules、updateRules"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "practice.start",
+      "to": "practice.provenance",
+      "type": "governed_by"
+    }
+  ]
+}

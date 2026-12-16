@@ -1,0 +1,168 @@
+{
+  "object": {
+    "id": "workspace",
+    "type": "module",
+    "title": "建档与变更",
+    "summary": "创建项目设计；校验并登记每次内容修改，随后重生页面。",
+    "parent": "arkigo",
+    "group": "产品模块",
+    "order": 20,
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "boundaries": [
+        "业务内容和决定由 AI 与人提供",
+        "页面生成失败时保留已成功写入的内容"
+      ],
+      "responsibilities": [
+        "定位项目和设计目录",
+        "读取并成组执行修改项",
+        "持久化设计、历史和布局，管理写锁",
+        "导入用户的决定文件"
+      ]
+    },
+    "notes": [
+      {
+        "text": "改写入时先追 [[workspace.apply]] 的锁、候选、发布、页面四段。请求和错误见 [[workspace.change]]，路径和失败边界见 [[workspace.paths]]、[[workspace.atomic]]、[[workspace.refresh]]。涉及导入决定再读 [[workspace.import]]。",
+        "title": "从哪里开工",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 3、5、7.1、7.3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "init"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/change.mjs",
+        "symbol": "change"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/io.mjs",
+        "symbol": "withLock、writeBatch"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "path": "skills/arkigo/scripts/commands/init.mjs",
+          "symbol": "init"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "path": "skills/arkigo/scripts/commands/change.mjs",
+          "symbol": "change"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "3f611ef28eaac1cd2b8e0e4f36c14b2a070bbbcf436cdae63cbe49f52ad3520c",
+          "path": "skills/arkigo/scripts/lib/io.mjs",
+          "symbol": "withLock、writeBatch"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "aab42ea68d81c2a89d99c7ead67d3ef96adf1531b08c1bff3e7667c7703bef27",
+          "path": "skills/arkigo/scripts/commands/migrate.mjs",
+          "symbol": "migrate"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f4b4cb9a400c3e4a418c3a44b10c61c63e5177797e6cea5d93392cf9cfbf3868",
+          "path": "skills/arkigo/scripts/commands/import.mjs",
+          "symbol": "importCommand"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace",
+      "to": "workspace.change",
+      "type": "calls"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.init",
+      "type": "calls"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.layout",
+      "type": "calls"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.render",
+      "type": "calls"
+    },
+    {
+      "from": "workspace",
+      "to": "model",
+      "type": "depends_on",
+      "label": "使用设计协议"
+    },
+    {
+      "from": "workspace",
+      "to": "model.validation",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.atomic",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.paths",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.refresh",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.decisions-data",
+      "type": "reads"
+    },
+    {
+      "from": "workspace",
+      "to": "model.design",
+      "type": "writes"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.files",
+      "type": "writes"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.history-data",
+      "type": "writes"
+    },
+    {
+      "from": "workspace",
+      "to": "workspace.layout-data",
+      "type": "writes"
+    }
+  ]
+}

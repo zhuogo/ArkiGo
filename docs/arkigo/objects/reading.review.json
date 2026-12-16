@@ -1,0 +1,131 @@
+{
+  "object": {
+    "id": "reading.review",
+    "type": "flow",
+    "title": "代码变动后的复查",
+    "summary": "先定位依据变化，再由 AI 判断更新内容、刷新指纹或交用户决定。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "ends": [
+        "confirm",
+        "change",
+        "ask"
+      ],
+      "start": "verify",
+      "steps": [
+        {
+          "action": "AI 运行 verify，必要时用 --since 和 --offset/--limit。",
+          "actor": "assistant",
+          "failure": "有变化或缺失时退出 1，读 stderr 的清单。",
+          "id": "verify",
+          "title": "核对已知依据"
+        },
+        {
+          "action": "AI 用 query 核对对象，并阅读对应代码和符号。",
+          "actor": "assistant",
+          "id": "read",
+          "title": "重读依据与设计"
+        },
+        {
+          "action": "AI 用 confirm-evidence 重新登记核对时间与文件指纹。",
+          "actor": "assistant",
+          "id": "confirm",
+          "title": "刷新仍有效的依据"
+        },
+        {
+          "action": "AI 更新对象和依据；被删的实现可登记为待实现。",
+          "actor": "assistant",
+          "id": "change",
+          "title": "回写用户已批准的变化"
+        },
+        {
+          "action": "未经要求的行为偏差通过待定项交用户选择改代码或设计。",
+          "actor": "assistant",
+          "id": "ask",
+          "title": "交给用户决定差异"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "verify",
+          "to": "read"
+        },
+        {
+          "from": "read",
+          "to": "confirm",
+          "when": "行为仍符合设计"
+        },
+        {
+          "from": "read",
+          "to": "change",
+          "when": "用户已批准变化"
+        },
+        {
+          "from": "read",
+          "to": "ask",
+          "when": "行为与设计不符且未获得决定"
+        }
+      ],
+      "trigger": "有人改动代码，或用户问设计和代码是否还对得上。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1、4.6、7.2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+        "symbol": "designEvidence、gitChanges、implementationState"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/context.mjs",
+        "symbol": "context"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/loop.md",
+        "symbol": "代码变了之后"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
+          "path": "skills/arkigo/scripts/lib/evidence.mjs",
+          "symbol": "designEvidence、gitChanges、implementationState"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "877888937de57287d85b876648e4d1470916ab7c97259ae439f933ff85bfb803",
+          "path": "skills/arkigo/scripts/commands/context.mjs",
+          "symbol": "context"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
+          "path": "skills/arkigo/references/loop.md",
+          "symbol": "代码变了之后"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "reading.review",
+      "to": "reading.verify",
+      "type": "calls"
+    },
+    {
+      "from": "reading.review",
+      "to": "model.records",
+      "type": "writes"
+    }
+  ]
+}

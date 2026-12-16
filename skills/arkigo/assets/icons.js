@@ -1,5 +1,6 @@
 const iconPaths = {
   system: 'M4 4h16v16H4z M4 9h16 M9 9v11 M12 13h5 M12 16h3',
+  spec: 'M5 3h10l4 4v14H5z M14 3v5h5 M8 12h8 M8 16h5',
   module: 'm12 3 9 5-9 5-9-5 9-5z M3 12l9 5 9-5 M3 16l9 5 9-5',
   actor: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2 M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   flow: 'M3 4h6v5H3z M15 15h6v5h-6z M6 9v5a3 3 0 0 0 3 3h6 M12 6h7 M16 3l3 3-3 3',

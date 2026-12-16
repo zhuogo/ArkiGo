@@ -1,0 +1,66 @@
+{
+  "object": {
+    "id": "reading.export",
+    "type": "interface",
+    "title": "export md 导出文档",
+    "summary": "按文档顺序导出 Markdown，流程和状态图用 Mermaid。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "export md [--under <ID>] [--out <项目内文件>]"
+    },
+    "notes": [
+      {
+        "text": "默认写 stdout；--out 只允许项目内路径，避免覆盖设计、历史和其他受保护文件，成功返回 JSON 回执。",
+        "type": "text"
+      },
+      {
+        "text": "完整规范包的 export json 见 [[workspace.exchange]]。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7、8.5 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/export.mjs",
+        "symbol": "exportCommand、document"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/markdown.mjs",
+        "symbol": "objectMarkdown、prose"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "0375a89137c411363d83f5a99cd5a16e3b4518bc821055a86d9bd4c5e3dc9e28",
+          "path": "skills/arkigo/scripts/commands/export.mjs",
+          "symbol": "exportCommand、document"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5b77768b43b473c8dbe00ea5f94ec568ae3ed49a3c6f75625fb21c4b9c344eac",
+          "path": "skills/arkigo/scripts/lib/markdown.mjs",
+          "symbol": "objectMarkdown、prose"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+          "path": "skills/arkigo/scripts/lib/read-model.mjs",
+          "symbol": "readModel、scope"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

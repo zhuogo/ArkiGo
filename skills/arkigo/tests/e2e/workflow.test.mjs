@@ -70,7 +70,7 @@ test('03 dry runs, no-ops and validation failures preserve published files', asy
   const area = await project(t);
   await area.init();
   const committed = await area.change([update('shop', { summary: '当前设计' })]);
-  const design = join(area.dir, 'design.json');
+  const design = join(area.dir, 'objects', 'shop.json');
   const history = join(area.dir, 'history');
   const record = join(area.root, committed.history);
   const paths = [design, record, area.html];
@@ -267,7 +267,8 @@ test('09 a failed page write leaves committed design and history available for r
   assert.equal((await area.run(['query'])).rev, changed.rev);
   assert.equal((await read(join(area.root, changed.history))).result, changed.rev);
   assert.equal((await area.run(['render'], { code: 2 })).code, 'IO_ERROR');
-  assert.deepEqual((await readdir(area.dir)).sort(), ['assets', 'design.json', 'history', 'index.html']);
+  assert.deepEqual((await readdir(area.dir)).sort(),
+    ['.gitignore', 'assets', 'history', 'index.html', 'objects', 'project.json']);
   await rm(area.html, { recursive: true });
   assert.equal((await area.run(['render'])).rev, changed.rev);
   const { page } = await openPage(t, browser, area.html, '#/map/orders');
@@ -293,7 +294,8 @@ test('10 concurrent changes and render leave one current revision, complete hist
   const successful = results.slice(0, ids.length);
   assert.equal(Object.hasOwn(input, 'history'), false);
   assert.ok(successful.every(row => row.page.ok));
-  assert.deepEqual((await readdir(area.dir)).sort(), ['assets', 'design.json', 'history', 'index.html']);
+  assert.deepEqual((await readdir(area.dir)).sort(),
+    ['.gitignore', 'assets', 'history', 'index.html', 'objects', 'project.json']);
   assert.deepEqual((await readdir(join(area.dir, 'history'))).sort(),
     successful.map(row => row.history.split('/').at(-1)).sort());
 });

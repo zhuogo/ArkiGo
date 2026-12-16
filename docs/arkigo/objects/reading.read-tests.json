@@ -1,0 +1,114 @@
+{
+  "object": {
+    "id": "reading.read-tests",
+    "type": "acceptance",
+    "title": "有界读取、诊断、依据与导出回归",
+    "summary": "列表输出可分页，字节量有界；开工材料报告省略并能进一步读字段。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "given": [
+        "设计含长 Unicode 文本、关系和不同状态的文件依据"
+      ],
+      "then": [
+        "列表输出可分页，字节量有界；开工材料报告省略并能进一步读字段。",
+        "依据变化和缺失可定位，Git 范围、Markdown 导出与字段比较有独立场景。"
+      ],
+      "when": "运行 npm run test:core 和 npm run test:e2e，检查查询、上下文及证据用例"
+    },
+    "sources": [
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/core/read.test.mjs",
+        "symbol": "有界输出、查询、diff、context 和 Markdown"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/core/workflow.test.mjs",
+        "symbol": "Git 依据、历史、退出码"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/e2e/workflow.test.mjs",
+        "symbol": "回写与复查"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-12-15T08:24:16.495Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/read.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/workflow.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+        }
+      ],
+      "note": "npm test 全套通过，包含核心、页面、Chromium 与 WebKit 浏览器及端到端测试。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "reading.read-tests",
+      "to": "reading",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.check",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.cli",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.context",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.diagnostics",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.diff",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.export",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.history",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.query",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.review",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.read-tests",
+      "to": "reading.verify",
+      "type": "verifies"
+    }
+  ]
+}

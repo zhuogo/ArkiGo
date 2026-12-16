@@ -16,7 +16,7 @@ function graphCard(ctx, card, data, marks) {
   else if (implementation) head.append(codeCheckMark(data, ctx.evidence));
   const flags = make('span', 'card-flags');
   const counts = new Map(Object.entries(marks ?? {}).map(([type, rows]) => [type, rows.length]));
-  if (data.type === 'module') {
+  if (['module', 'spec'].includes(data.type)) {
     const checks = ctx.acceptance.related(descendants(ctx.index, data.id));
     if (checks.size) counts.set('verifies', checks.size);
   }

@@ -4,11 +4,11 @@
 
 ## 共同约定
 
-- **目录**：程序从当前目录向上找 `docs/arkigo/design.json`。设计放在别处时用 `--dir <设计目录>` 指定，指向的是放 `design.json` 的那个目录。项目根是设计目录向上最近的 Git 仓库根；命令里和设计里的路径都相对项目根。
-- **输出**：单行 JSON，写到标准输出；`context` 和 `export md` 输出 Markdown。
+- **目录**：程序从当前目录向上找 `docs/arkigo/project.json`。设计放在别处时用 `--dir <设计目录>` 指定，指向的是放 `project.json` 的那个目录。项目根是设计目录向上最近的 Git 仓库根；命令里和设计里的路径都相对项目根。
+- **输出**：单行 JSON，写到标准输出；`context` 和 `export md` 输出 Markdown，`render --embed` 输出 HTML。
 - **出错**：错误是单行 JSON，写到标准错误，形如 `{ "ok": false, "code": "…", "message": "…" }`。
 - **退出码**：0 成功；1 内容问题（校验失败、`verify` 发现需要复查、`check --strict` 有提醒）；2 用法或读写错误；3 版本冲突。
-- **输出上限**：读取类命令默认最多返回 20 项、12,000 字节。输出里的 `total` 是总数，`omitted` 为真表示还有没返回的，用 `--offset <nextOffset>` 继续读；`--limit`（1 到 100）和 `--max-bytes`（1024 到 65536）可以调整。没读完时不要当作「设计里没有」。
+- **输出上限**：分页命令默认最多返回 20 项、12,000 字节。输出里的 `total` 是总数，`omitted` 为真表示还有没返回的，用 `--offset <nextOffset>` 继续读；`--limit`（1 到 100）和 `--max-bytes`（1024 到 65536）可以调整。没读完时不要当作「设计里没有」。
 - **版本**：`rev` 是设计内容的指纹，内容一变就变。
 - 未知参数和重复参数会直接报错。
 
@@ -18,7 +18,7 @@
 arkigo version
 ```
 
-输出版本号、Node 版本、技能目录和 `dependencies.ajv`。`ajv` 为 `false` 时在技能目录执行一次：
+输出版本号、可读设计格式 `formats`、Node 版本、技能目录和 `dependencies.ajv`。`ajv` 为 `false` 时在技能目录执行一次：
 
 ```bash
 npm ci --omit=dev --ignore-scripts --no-audit --no-fund
@@ -30,13 +30,31 @@ npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 arkigo init --id shop --title "小店"
 ```
 
-在当前目录建立 `docs/arkigo/`（`design.json`、`history/`、`assets/`、`index.html`），设计里只有一个 `system` 对象，`id` 就是 `--id`。同时把一段项目规则写进项目根的 `AGENTS.md`（没有就创建；有 `CLAUDE.md` 时也写入），告诉以后在这个项目里工作的 AI：改代码前先读设计，改完后回写。这段规则用 `<!-- arkigo:start -->` 和 `<!-- arkigo:end -->` 包住，重复执行只更新这一段。不想改这两个文件时加 `--no-rules`。
+在当前目录建立 `docs/arkigo/`（`project.json`、`objects/`、`history/`、`assets/`、`index.html`），设计里只有一个 `system` 对象，`id` 就是 `--id`。同时把一段项目规则写进项目根的 `AGENTS.md`（没有就创建；有 `CLAUDE.md` 时也写入），告诉以后在这个项目里工作的 AI：改代码前先读设计，改完后回写。这段规则用 `<!-- arkigo:start -->` 和 `<!-- arkigo:end -->` 包住，重复执行只更新这一段。不想改这两个文件时加 `--no-rules`。
+
+## 迁移与交换
+
+```sh
+arkigo migrate --dry-run
+arkigo migrate
+arkigo export json > /tmp/base.json
+# 在另一个副本编辑后，从那个副本导出 /tmp/other.json
+arkigo diff /tmp/other.json
+arkigo import --input /tmp/other.json --ancestor /tmp/base.json --dry-run
+arkigo import --input /tmp/other.json --ancestor /tmp/base.json --by reviewer --reason "合并验收与接口更新"
+```
+
+- `migrate` 校验旧的 `arkigo/2` 单文件，将身份写入 `project.json`，按对象 ID 将 `{object, relations}` 写入 `objects/<id>.json`。关系跟随发出方，包含其步骤。成功后删除 `design.json`，保留历史、资产和共享布局。已有新设计可重复运行。新旧存储同时存在时停止，避免覆盖。已有规则只更新标记内文字，`--no-rules` 跳过更新。
+- `export json` 通过标准输出返回完整的 `{ok, rev, design, objectRevs}`。原始设计为 `{format:"arkigo/2", id, title, objects, relations}`。项目与各对象记录分别使用规范 JSON 的 SHA-256 前 12 位小写十六进制值。交换不包含推导边、页面、历史、布局、个人设置或缓存。图片另行复制到目标的 `assets/` 后再导入。
+- `import --input <文件或 ->` 和 `diff <文件>` 接受原始设计或带 rev 的包，校验版本、指纹和完整引用。空目录可直接导入，`--no-rules` 跳过项目规则。已有设计使用 `--base <当前本地rev>` 显式整份替换，包括项目身份。需要保留本地修改时使用 `--ancestor <共同基线文件>`。两者同时给出时还会校验本地 rev。
+- 三方合并以稳定 ID 和出边为单元。分歧修改、删除与修改冲突或合并后出现断链时，退出码 3，检查 `conflicts` 与 `errors`，确认后重新生成输入。无变化时不写历史。文件损坏、格式不兼容、错误指纹或无效设计会被拒绝。所有交换快照都应在项目设计目录之外临时保存。
+- 同一目录并行修改，先用 `query --id` 读取 `objectRev`，把要改的对象版本保存为 `{"order":"0123456789ab"}`，也可使用导出包中的完整 `objectRevs` 值。给 `change` 加 `--object-base <该文件>`。新增对象的版本省略或用 null。所有受影响的已有记录都需带版本，包括级联删除和验收转为待复验的记录。其他对象变化不影响写入。
 
 ## `query`
 
 ```bash
 arkigo query                                   # 目录：项目、各类型数量、未决数量、两层对象
-arkigo query --id order.refund                 # 完整对象、和它相连的关系、直接下级的摘要
+arkigo query --id order.refund                 # 对象版本、完整对象、关系、双向引用和下级摘要
 arkigo query --search "退款"                    # 全文搜索，结果带命中的字段路径
 arkigo query --type rule --under order         # 筛选，条件可以组合
 arkigo query --status proposed
@@ -124,6 +142,7 @@ arkigo check --strict        # 有提醒时退出码 1
 | `VERIFICATION_STALE` | 标准已变，旧结果待复验 | 按新标准执行，回写实测结果 |
 | `ACCEPTANCE_UNLINKED` | 缺少明确验证目标 | 用 `verifies` 指定目标 |
 | `VERIFICATION_EVIDENCE_MISSING` | 本地验收证据文件缺失 | 检查项目根目录和文件位置，恢复证据或重新验证并记录 |
+| `SPEC_NO_ACCEPTANCE` | 规格缺少验收 | 写可执行的验收并连接到规格 |
 | `RULE_NO_ACCEPTANCE` | 规则没有验收指向它 | 加一条验收并用 `verifies` 连上 |
 | `OPEN_DECISION` | 有未决的待定项 | 等用户定，不要替他选 |
 | `ACCEPTED_BUT_BLOCKED` | 已接受的对象被未决问题卡住 | 先让用户定那个问题，再实现 |
@@ -150,7 +169,7 @@ arkigo verify --since HEAD~5
 ```bash
 arkigo history                       # 变更记录，新的在前：时间、谁、原因、改了几处
 arkigo history --show d10b724f7ec4   # 一条记录的字段级改动，参数是文件名或 rev
-arkigo diff 另一份/design.json       # 当前设计与另一份文件的字段级差异
+arkigo diff /tmp/other.json       # 当前设计与另一份文件的字段级差异
 ```
 
 `diff` 的每条差异里，`before` 是当前设计，`after` 是另一份文件。用它比较两个分支、或备份与现状。
@@ -164,7 +183,9 @@ arkigo render --editor vscode        # 或 cursor
 
 校验并重新生成 `docs/arkigo/index.html`。`change` 已经会自动生成，需要单独执行的情况是：代码变了，想让页面上的依据核对结果跟上；或者想让页面里的文件路径能点开编辑器（`--editor`）。输出里的 `evidence` 是四种核对结果各有多少条。
 
-带 `--editor` 生成的页面里有本机的项目绝对路径，只适合本机使用，之后 `change` 自动生成时会沿用这个设置。要发给别人或提交到仓库时，执行一次不带 `--editor` 的 `render`。
+带 `--editor` 生成的页面里有本机的项目绝对路径，只适合本机使用，之后 `change` 自动生成时会沿用这个设置。本地页面不进版本库。
+
+`render --embed` 输出独立 HTML 到标准输出，不改本地文件，也不携带编辑器根路径。常用图片内联，宿主可设置 `iframe.srcdoc`，使用 `sandbox="allow-scripts"`。同源可访问的页面可调用 `window.arkigoCanvas.open("order")` 跳转，未知 ID 返回 false。普通文件的深链接使用 `#/map/<对象ID>` 或 `#/flow/<流程ID>#<步骤ID>`。
 
 ## `export md`
 

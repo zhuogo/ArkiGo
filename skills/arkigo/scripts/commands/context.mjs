@@ -1,3 +1,4 @@
+import { referenceIndex } from '../../assets/references.mjs';
 import { ownerId, summary, descendants, ancestry, openDecision } from '../lib/design.mjs';
 import { evidenceFor } from '../lib/evidence.mjs';
 import { getObject, readModel } from '../lib/read-model.mjs';
@@ -63,6 +64,14 @@ export default function context(options, [id]) {
     if (type === 'depends_on' && a === id && b !== id) add(6, to);
     if (type === 'depends_on' && b === id && a !== id) add(6, from);
     if (type === 'blocks' && b === id && openDecision(index.objects.get(a))) add(7, from);
+  }
+  const references = referenceIndex(design);
+  for (const direction of [references.incoming, references.outgoing]) {
+    for (const ref of direction.get(id) ?? []) {
+      if (ownerId(ref) === id) continue;
+      const type = index.objects.get(ownerId(ref)).type;
+      add(['entity', 'interface'].includes(type) ? 5 : 6, ref);
+    }
   }
   for (const check of acceptance.related(target)) if (check !== id) add(4, check);
   for (const child of index.children.get(id) ?? []) if (child.type === 'interface') add(5, child.id);

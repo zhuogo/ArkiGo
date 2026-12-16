@@ -1,0 +1,70 @@
+{
+  "object": {
+    "id": "workspace.spec",
+    "type": "spec",
+    "title": "独立协作与阅读设计",
+    "summary": "按对象维护一份设计，在本地和嵌入页面从规格追溯实现与验收。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "constraints": [
+        "同一对象独立修改出现分歧，报告 ID 并保持本地不变。",
+        "覆盖设计必须有当前 rev 或共同基线。"
+      ],
+      "description": "项目成员可在独立副本改动规格。通过 [[workspace.exchange]] 合并后，从 [[viewer.trace]] 追踪模型、接口和验收。",
+      "goals": [
+        "保留 [[model.design]] 的规范 rev，按对象检测分歧和断链。"
+      ],
+      "scopeIn": [
+        "单文件迁移、按 ID 存储和三方合并",
+        "导出规范包、兼容识别与嵌入阅读"
+      ],
+      "scopeOut": [
+        "同步派生 HTML 和个人缓存",
+        "依赖特定产品或服务"
+      ]
+    },
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5b419ce870e2032cce1335f6b3fba61186e35ad2e9a162dfed605842c4096427",
+          "path": "skills/arkigo/scripts/lib/exchange.mjs",
+          "symbol": "readPacket、merge"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
+          "path": "skills/arkigo/schemas/design-v2.schema.json",
+          "symbol": "spec"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "path": "skills/arkigo/assets/details.js",
+          "symbol": "renderDetails"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.spec",
+      "to": "workspace.exchange",
+      "type": "depends_on"
+    },
+    {
+      "from": "workspace.spec",
+      "to": "workspace.collaboration",
+      "type": "governed_by"
+    }
+  ]
+}

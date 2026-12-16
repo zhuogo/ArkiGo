@@ -1,0 +1,88 @@
+{
+  "object": {
+    "id": "reading.acceptance-tests",
+    "type": "acceptance",
+    "title": "验收变更、归属与文件回归",
+    "summary": "标准变更后不可沿用通过，模块和验收自身能找到结果及缺失文件。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "given": [
+        "门槛 100、实测 149 已通过的验收，以及缺少 verifies 的模块验收。"
+      ],
+      "then": [
+        "旧结果标待复验并保留历史，实测 149 未达 150，复验失败。",
+        "明确归属自动关联，孤立或歧义提示，相关验收和验收自身可查。",
+        "验收文件缺失可定位，严格检查失败，文字和网址不当文件检查。"
+      ],
+      "when": "提高门槛至 150，检查 CLI、导出和离线页面，再按新标准回写实测结果。"
+    },
+    "verification": {
+      "checkedAt": "2026-12-15T08:24:16.495Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/core/acceptance.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/e2e/workflow.test.mjs"
+        },
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/page.test.mjs"
+        }
+      ],
+      "note": "npm test 全部通过。门槛 100 改 150 后原结果待复验，实测 149 回写失败。DraftGo 临时副本未补 verifies，模块与验收均可查。移走验收文件后严格检查失败，恢复后通过，Chromium 和 WebKit 均核对两种状态。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "reading.acceptance-tests",
+      "to": "model.records",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "model.relations",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.check",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.context",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.diagnostics",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.export",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "reading.verify",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "viewer.detail",
+      "type": "verifies"
+    },
+    {
+      "from": "reading.acceptance-tests",
+      "to": "workspace.change",
+      "type": "verifies"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "object": {
+    "id": "workspace.render",
+    "type": "interface",
+    "title": "render 重新生成页面",
+    "summary": "生成本地离线阅读页，或向标准输出写入独立嵌入 HTML。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "render [--editor <vscode|cursor> | --embed]"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7、7.3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/render.mjs",
+        "symbol": "render"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/render-page.mjs",
+        "symbol": "renderPage、regeneratePage、previousEditor"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "910b3b96d140f9cff568803c85b7d338b505f7b6fe9b175864b6dea424b4f510",
+          "path": "skills/arkigo/scripts/commands/render.mjs",
+          "symbol": "render"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
+          "path": "skills/arkigo/scripts/lib/render-page.mjs",
+          "symbol": "renderPage、regeneratePage、previousEditor"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.render",
+      "to": "viewer",
+      "type": "calls",
+      "label": "生成页面"
+    }
+  ]
+}

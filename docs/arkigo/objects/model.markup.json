@@ -1,0 +1,111 @@
+{
+  "object": {
+    "id": "model.markup",
+    "type": "rule",
+    "title": "内容使用有限标记",
+    "summary": "正文和说明只识别粗体、行内代码与对象引用，图片从设计资产目录加载。",
+    "parent": "model",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "正文与说明支持粗体、行内代码与对象和流程步骤引用，其他字符串不按 HTML 或脚本执行。地图卡片会对标题和摘要做纯文本投影，详情标题也如此；查找和清单里的标题保留原文。",
+      "when": "呈现正文或说明时"
+    },
+    "notes": [
+      {
+        "columns": [
+          "说明块",
+          "字段"
+        ],
+        "rows": [
+          [
+            "text",
+            "text"
+          ],
+          [
+            "list",
+            "items、ordered"
+          ],
+          [
+            "table",
+            "columns、rows"
+          ],
+          [
+            "code",
+            "text、lang"
+          ],
+          [
+            "image",
+            "path、caption"
+          ],
+          [
+            "callout",
+            "tone（info 或 warn）、text"
+          ]
+        ],
+        "type": "table"
+      },
+      {
+        "text": "块可带 title。图片和 screen.media 的路径相对设计下的 assets。引用使用双方括号包住 ID，可在竖线后指定显示文字；流程步骤在对象 ID 后用井号接步骤 ID。仅在行内代码和代码块中展示字面用法时，要留意校验器对文本的引用扫描。",
+        "type": "text"
+      },
+      {
+        "text": "标题和摘要的处理在不同读法中有差异，统一口径见 [[model.title-markup]]。",
+        "tone": "warn",
+        "type": "callout"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、4.4 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/references.mjs",
+        "symbol": "references、strings"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/details.js",
+        "symbol": "内容块和正文呈现"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/markdown.mjs",
+        "symbol": "prose、objectMarkdown"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
+          "path": "skills/arkigo/assets/references.mjs",
+          "symbol": "references、strings"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fc9f0f235cebf7f0911a868d846ed7f36a76bac1232402f5fe94317bc250656e",
+          "path": "skills/arkigo/assets/graph.js",
+          "symbol": "graphCard"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "path": "skills/arkigo/assets/details.js",
+          "symbol": "renderDetails、inlinePlain"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "17f74b59716192d0e39c67ccd51d45482f22d013f2e40e9e9f92ceae81878dd8",
+          "path": "skills/arkigo/assets/inline.mjs",
+          "symbol": "parseInline"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

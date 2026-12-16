@@ -1,0 +1,56 @@
+{
+  "object": {
+    "id": "reading.check",
+    "type": "interface",
+    "title": "check 列设计提醒",
+    "summary": "检查目标自身、下级和相关验收，提示待复验、归属不明和文件缺失等问题。严格模式有提醒即返回 1。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "check [--under <ID>] [--strict]"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 6、7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/check.mjs",
+        "symbol": "check"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/warnings.mjs",
+        "symbol": "warningsFor"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "4660a3bbc4a53b9664b8c28b53b99e03cf6a96deb6f0b07dc0b76c0489cf0f4b",
+          "path": "skills/arkigo/scripts/commands/check.mjs",
+          "symbol": "check"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "12d183f696c9fede12eb82f5422379d20d2574162a71e5d0febd12a48649b5cf",
+          "path": "skills/arkigo/scripts/lib/warnings.mjs",
+          "symbol": "warningsFor"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+          "path": "skills/arkigo/scripts/lib/read-model.mjs",
+          "symbol": "readModel、scope"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

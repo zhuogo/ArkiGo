@@ -1,0 +1,108 @@
+{
+  "object": {
+    "id": "viewer.detail",
+    "type": "screen",
+    "title": "对象详情",
+    "summary": "模块详情展示作用、关联文件和相关验收，验收详情区分本次状态与上次执行记录。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "elements": [
+        "模块详情显示模块作用与关联文件。作用取摘要和补充职责，文件合并实现依据与文件来源并按路径去重，保留符号与复制路径。有下级时，标题旁的箭头进入模块。",
+        "请求、响应、字段和错误用表格，数据展示状态图，验收按给定、当、那么排列，决策列选项与结论。支持媒体和六种说明块。",
+        "其他对象的下级按类型分组并标数量，可逐个打开。查看流程的动作在流程详情中。",
+        "其他对象详情按类型列关系；关系目标和行内引用可跳转。依据核对情况以图标显示，可复制文件路径。",
+        "生成时启用编辑器才提供编辑器链接。",
+        "详情标题区省略「已接受」标记。",
+        "模块详情列相关验收、结果和跳转。验收详情标明待复验和历史记录，显示本地验收文件的缺失状态。",
+        "提供有向关系、正文双向引用和稳定 ID。规格列相关验收，模块补充边界、输入、输出和说明。"
+      ],
+      "purpose": "了解模块的作用和关联文件，并查看其他对象的结构化详情。",
+      "route": "当前读法中的对象详情",
+      "states": [
+        "桌面详情从右侧滑入并覆盖画布，画布的位置和视口尺寸保持稳定。窄屏详情覆盖阅读区。隐藏滚动条，内容仍可滚动；键盘可关闭并恢复焦点，减少动态效果模式直接显示详情。"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/details.js",
+        "symbol": "renderDetails、appendEvidence、bodyContent"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/app.js",
+        "symbol": "render、navigate、initialize"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/page.css",
+        "symbol": "主题、窄屏与减少动态效果"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 接手时读到的用户留言：文档没必要，文档应该是某个板块点击之后的详情"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户反馈右侧详情弹出时画布生硬左移，要求改进过渡和滚动条显示。"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求模块详情只聚焦模块作用和关联文件，方便 AI 定位。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "path": "skills/arkigo/assets/details.js",
+          "symbol": "renderDetails、appendModuleContent、evidenceRows"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
+          "path": "skills/arkigo/assets/app.js",
+          "symbol": "paintDetail、enter"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d9dc968d2cffa8e7fc72711f6957050c39ed66cd31e2498e8e45da4256d454c3",
+          "path": "skills/arkigo/assets/page.css",
+          "symbol": "模块标题、文件列表和详情面板"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+          "path": "skills/arkigo/assets/camera.js",
+          "symbol": "focusWithoutMoving"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
+          "path": "skills/arkigo/assets/acceptance.mjs",
+          "symbol": "acceptanceIndex、descendants"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
+          "path": "skills/arkigo/assets/references.mjs",
+          "symbol": "references、referenceIndex"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

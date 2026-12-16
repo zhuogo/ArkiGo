@@ -19,7 +19,7 @@
 npx skills add zhuogo/ArkiGo --skill arkigo -g
 ```
 
-使用 Node.js 22.20 或更高版本。安装时选择你的 AI 编程助手，例如 Codex 或 Claude Code。全局安装后，各项目都可以调用 ArkiGo。[手动安装](skills/arkigo/README.md#手动安装)
+使用 Node.js 20.19 或更高版本。安装时选择你的 AI 编程助手，例如 Codex 或 Claude Code。全局安装后，各项目都可以调用 ArkiGo。[手动安装](skills/arkigo/README.md#手动安装)
 
 <a href="https://github.com/zhuogo/ArkiGo/releases/latest/download/index.html">
   <picture>
@@ -42,7 +42,9 @@ npx skills add zhuogo/ArkiGo --skill arkigo -g
 
 ## 设计怎么跟着代码更新
 
-项目的需求、规则、数据、接口和验收集中在 `docs/arkigo/design.json`。把整个 `docs/arkigo/` 与代码一起提交，下一次开发就能接着用。
+项目在 `docs/arkigo/` 维护一份设计。`project.json` 保存项目身份，`objects/<id>.json` 保存一个稳定对象及其发出的关系。多人可以分别修改不同的规格、模块和接口。打开规格能看到目标、边界和验收结果，也能沿正文引用查到哪些对象引用了它。
+
+把设计源、`history/`、`assets/` 和可选的共享布局与代码一起提交。新检出项目后运行一次 `render`，此后写入会自动更新本地 `index.html`。不要提交页面、锁、个人缓存或交换用的临时快照。
 
 | 时机 | ArkiGo 提供什么 |
 | --- | --- |
@@ -54,6 +56,15 @@ npx skills add zhuogo/ArkiGo --skill arkigo -g
 路线图用带勾和虚线圆圈表示依据在生成时的核对状态。点开详情可查看具体文件。
 
 ## 升级与维护
+
+已有 `arkigo/2` 单文件设计时，在项目根目录执行一次迁移。先试跑，再核对两次返回的 `rev` 一致。
+
+```sh
+node <技能目录>/scripts/arkigo.mjs migrate --dry-run
+node <技能目录>/scripts/arkigo.mjs migrate
+```
+
+迁移保留历史、布局、媒体和规范内容指纹，完成后移除旧 `design.json`。重复运行安全。若页面已被 Git 跟踪，用 `git rm --cached docs/arkigo/index.html` 停止跟踪并保留本地页面。[对象冲突、三方合并和嵌入方式](skills/arkigo/references/commands.md#迁移与交换)
 
 从 1.x 升级时，可以让 AI 用旧 `canvas.json` 整理出 `arkigo/2` 格式的设计，再核对原先的规则和流程。
 

@@ -1,4 +1,4 @@
-import { pointer } from './errors.mjs';
+export { strings, references } from '../../assets/references.mjs';
 
 const token = /(?<!\\)(\x60[^\x60\n]+\x60|\*\*[^*\n]+\*\*|\[\[([^\]|\n]+)(?:\|([^\]\n]+))?\]\])/gu;
 
@@ -14,24 +14,4 @@ export function* inline(value) {
     offset = at + text.length;
   }
   if (offset < value.length) yield { kind: 'text', text: value.slice(offset) };
-}
-
-export function* strings(value, path = '') {
-  if (typeof value === 'string') yield { value, path };
-  else if (value && typeof value === 'object') {
-    for (const [key, child] of Object.entries(value)) yield* strings(child, path + '/' + pointer(key));
-  }
-}
-
-export function* references(item) {
-  for (const [value, base] of [[item.body, '/body'], [item.notes, '/notes']]) {
-    for (const field of strings(value, base)) {
-      for (const part of inline(field.value)) if (part.kind === 'ref') yield { ref: part.ref, path: field.path };
-    }
-  }
-  if (item.type === 'flow') {
-    for (const [i, step] of (item.body?.steps ?? []).entries()) {
-      if (step.actor) yield { ref: step.actor, path: '/body/steps/' + i + '/actor' };
-    }
-  }
 }

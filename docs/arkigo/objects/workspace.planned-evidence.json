@@ -1,0 +1,48 @@
+{
+  "object": {
+    "id": "workspace.planned-evidence",
+    "type": "decision",
+    "title": "待实现能否省略空数组",
+    "summary": "implement 当前要求待实现也传 evidence: []。",
+    "parent": "workspace",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "调用方继续声明空依据，输入契约一致。",
+          "title": "保留显式空数组"
+        },
+        {
+          "detail": "待实现可以省去空数组，其他状态的依据要求保持。",
+          "title": "允许待实现省略"
+        }
+      ],
+      "question": "将对象记为待实现且尚无依据时，能否省略 evidence？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "applyOperations、setPath、remove、applyDecisions"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/format.md",
+        "symbol": "实现情况与验收结果"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "workspace.planned-evidence",
+      "to": "workspace.change",
+      "type": "blocks"
+    }
+  ]
+}

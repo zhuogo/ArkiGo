@@ -1,0 +1,43 @@
+{
+  "object": {
+    "id": "person",
+    "type": "actor",
+    "title": "项目负责人",
+    "summary": "提供目标与约束，查看路线图，并在对话中确定做法。",
+    "parent": "arkigo",
+    "group": "协作者",
+    "order": 1,
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "description": "在路线图中阅读项目，通过对话提供要求和决定。",
+      "goals": [
+        "读懂当前行为",
+        "确认真正需要自己决定的事项"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/SKILL.md",
+        "symbol": "分工、先看这次是哪种情况"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "person",
+      "to": "viewer",
+      "type": "uses"
+    }
+  ]
+}

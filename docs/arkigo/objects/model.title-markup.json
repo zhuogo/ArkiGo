@@ -1,0 +1,58 @@
+{
+  "object": {
+    "id": "model.title-markup",
+    "type": "decision",
+    "title": "标题和摘要的行内标记",
+    "summary": "指引要求原样显示；地图卡片和详情标题会处理标记，查找和清单的标题保留原文。",
+    "parent": "model",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "使用同一纯文本展示，保留正文和说明块的标记能力。",
+          "title": "统一原样显示"
+        },
+        {
+          "detail": "统一各读法的纯文本投影和引用处理，补充一致性校验与说明。",
+          "title": "统一识别标记"
+        }
+      ],
+      "question": "标题和摘要应统一原样显示，还是把已存在的行内标记行为定义为所有读法的共同约定？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.4 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/format.md",
+        "symbol": "行内标记"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/graph.js",
+        "symbol": "graphCard"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/details.js",
+        "symbol": "renderDetails、inlinePlain"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/directory.js",
+        "symbol": "createDirectory"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "model.title-markup",
+      "to": "model.markup",
+      "type": "blocks"
+    }
+  ]
+}

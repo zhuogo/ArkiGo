@@ -1,0 +1,93 @@
+{
+  "object": {
+    "id": "reading.cli",
+    "type": "interface",
+    "title": "命令入口与通用回执",
+    "summary": "一个 Node 入口分发 15 条命令，机器可区分成功、内容问题、用法和版本冲突。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "errors": [
+        {
+          "code": "0",
+          "when": "成功；非严格 check 有提醒也成功。"
+        },
+        {
+          "code": "1",
+          "when": "内容问题，包括校验失败、依据需复查及严格检查出现提醒。"
+        },
+        {
+          "code": "2",
+          "when": "用法、依赖或读写错误。"
+        },
+        {
+          "code": "3",
+          "when": "项目版本、对象版本或合并冲突。"
+        }
+      ],
+      "kind": "cli",
+      "signature": "node <skill-dir>/scripts/arkigo.mjs <命令> [参数]"
+    },
+    "notes": [
+      {
+        "text": "有效命令为 init、migrate、import、query、change、history、diff、check、verify、context、render、export、layout、version、install。未知或重复参数、位置参数数量不符会报错。",
+        "type": "text"
+      },
+      {
+        "text": "标准输出使用单行紧凑 JSON；context 和不带 --out 的 export md 输出 Markdown。render --embed 输出 HTML。错误用 stderr 的单行 JSON（ok、code、message 和诊断）。版本与安装的技能路径或目标位置是本机绝对路径；项目内回执通常用相对路径。",
+        "type": "text"
+      },
+      {
+        "text": "query、history、diff、check、verify 支持 --offset、--limit（1–100）和 --max-bytes（1024–65536）。默认 20 项和 12,000 UTF-8 字节，含换行。nextOffset 标记续读；omitted 也可能指已跳过前页或当前行只提供身份。context 只有 --max-bytes，默认 24,000。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、7、9 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/arkigo.mjs",
+        "symbol": "parse 与命令分发"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/output.mjs",
+        "symbol": "page、preview"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/commands.mjs",
+        "symbol": "commands"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fcc150584c19b0721abfb62c76c5786d8af4379b13caae926fcf652f519b5343",
+          "path": "skills/arkigo/scripts/arkigo.mjs",
+          "symbol": "parse 与命令分发"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "c50da4acceb297d47644e907f659802aad76faa9ad46bcfb0f0e1e294406c6da",
+          "path": "skills/arkigo/scripts/lib/output.mjs",
+          "symbol": "page、preview"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b4d06237e4e1cbd89b9b21e78b5650ed4f6c5bdd774f142a96e1e8128e2e66b6",
+          "path": "skills/arkigo/scripts/lib/commands.mjs",
+          "symbol": "commands"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

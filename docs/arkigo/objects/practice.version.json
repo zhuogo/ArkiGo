@@ -1,0 +1,50 @@
+{
+  "object": {
+    "id": "practice.version",
+    "type": "interface",
+    "title": "version 检查运行准备",
+    "summary": "报告技能与 Node 版本、兼容的设计 formats、Ajv 状态和命令清单。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "version"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/version.mjs",
+        "symbol": "version"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/package.json",
+        "symbol": "version、engines、dependencies"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b1c492fddc84e8b94961020daae374047241180d4610dd42005fe59a6affe0e7",
+          "path": "skills/arkigo/scripts/commands/version.mjs",
+          "symbol": "version"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fcec1f489a5a1e37ef56e77870c49582d084447b85d3bc4edafcae82e7ba9bda",
+          "path": "skills/arkigo/package.json",
+          "symbol": "version、engines、dependencies"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

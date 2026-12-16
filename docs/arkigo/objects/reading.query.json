@@ -1,0 +1,78 @@
+{
+  "object": {
+    "id": "reading.query",
+    "type": "interface",
+    "title": "query 查询设计",
+    "summary": "浏览两层索引、按条件筛选、全文搜索，或读一个对象及其一跳信息。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "query [--id <ID> | --field <ID> <JSON 指针> | [--search <词>] [--type <类型>] [--status <状态>] [--implementation <状态>] [--under <ID>]]"
+    },
+    "notes": [
+      {
+        "text": "目录含 rev、各类型数量、未决数量和两层对象。--id 返回 objectRev、object、relation、reference、child。按归属推导的 verifies 标出 inferred。搜索按命中字段列路径，支持筛选实现状态。",
+        "type": "text"
+      },
+      {
+        "text": "JSON Pointer 用数组下标，大字段按 JSON 字符串分段，响应带 encoding: json，逐页顺序拼接后解析。--id 或 --field 与其他查询模式互斥。--under 包含子树和对应验收。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/query.mjs",
+        "symbol": "query、filter、matches"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/output.mjs",
+        "symbol": "page、preview"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "ac0791c5bd5ac6c9fa5aac88f00980ba5358e0784b8560635d1e2fc6958cb83f",
+          "path": "skills/arkigo/scripts/commands/query.mjs",
+          "symbol": "query、filter、matches"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "c50da4acceb297d47644e907f659802aad76faa9ad46bcfb0f0e1e294406c6da",
+          "path": "skills/arkigo/scripts/lib/output.mjs",
+          "symbol": "page、preview"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9bb3cb8a2f39fee90dc58105467f97e59b2f3d02f9472cb59da087e37d7f05fc",
+          "path": "skills/arkigo/scripts/lib/read-model.mjs",
+          "symbol": "readModel、scope"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
+          "path": "skills/arkigo/assets/references.mjs",
+          "symbol": "references、referenceIndex"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "packet、objectRevs"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

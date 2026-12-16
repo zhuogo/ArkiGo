@@ -1,0 +1,74 @@
+{
+  "object": {
+    "id": "workspace.layout-data",
+    "type": "entity",
+    "title": "人工布局文件",
+    "summary": "以容器 ID 和卡片 ID 索引手动位置，其他卡片仍自动排版。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "arkigo-layout/2",
+          "name": "format",
+          "required": true,
+          "type": "常量"
+        },
+        {
+          "description": "位置由有限数值 x、y 表示。",
+          "name": "views",
+          "required": true,
+          "type": "按容器和卡片 ID 索引的坐标映射"
+        }
+      ],
+      "ownership": "页面导出，layout import 校验并写入，layout reset 清除。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 5.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/layout-v2.schema.json",
+        "symbol": "views"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/layout.mjs",
+        "symbol": "layout"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/layout.mjs",
+        "symbol": "preservePositions"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "bad12b36cf04dabb995a27ad51a23300e0ba50d3bdd90e2987c9e69dc3380f60",
+          "path": "skills/arkigo/schemas/layout-v2.schema.json",
+          "symbol": "views"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "65c3a906528f7f4226e8d076af4005b0aff88471ed9a8e1a2053f0b3ba3f685a",
+          "path": "skills/arkigo/scripts/commands/layout.mjs",
+          "symbol": "layout"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
+          "path": "skills/arkigo/assets/layout.mjs",
+          "symbol": "preservePositions"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

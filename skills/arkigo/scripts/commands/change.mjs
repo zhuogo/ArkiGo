@@ -1,17 +1,19 @@
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { objectRevs } from '../lib/store.mjs';
+import { publish } from '../lib/history.mjs';
 import { fail } from '../lib/errors.mjs';
-import { project, projectPath } from '../lib/paths.mjs';
-import { readJson, withLock, writeBatch } from '../lib/io.mjs';
-import { loadDesign, assertDesign, readFormat } from '../lib/validate.mjs';
-import { normalizeDesign, indexDesign, serializeDesign, sha256 } from '../lib/design.mjs';
+import { project } from '../lib/paths.mjs';
+import { readJson, withLock } from '../lib/io.mjs';
+import { loadDesign, assertDesign, prepareDesignValidator, readFormat } from '../lib/validate.mjs';
+import { normalizeDesign, indexDesign, serializeDesign, sha256, ownerId } from '../lib/design.mjs';
 import { changesBetween, changedIds } from '../lib/changes.mjs';
 import { applyDecisions, applyOperations } from '../lib/operations.mjs';
 import { warningsFor } from '../lib/warnings.mjs';
 import { page } from '../lib/output.mjs';
 import { regeneratePage } from '../lib/render-page.mjs';
 
-export const flags = { reason: 1, ops: 1, by: 1, base: 1, 'dry-run': 0, 'from-decisions': 1 };
+export const flags = { reason: 1, ops: 1, by: 1, base: 1, 'object-base': 1, 'dry-run': 0, 'from-decisions': 1 };
 
 function input(options) {
   if (!options.reason?.trim() || (options.ops === undefined) === (options['from-decisions'] === undefined)) {
@@ -28,21 +30,17 @@ function input(options) {
   catch { fail('INVALID_JSON', 'Standard input is not valid JSON.'); }
 }
 
-function recordPath(history, result, now) {
-  let time = Date.parse(now);
-  while (true) {
-    const at = new Date(time).toISOString();
-    const stamp = at.replace(/[:\-]/g, '').replace(/[T.]/g, '-').slice(0, -1);
-    const path = join(history, stamp + '-' + result + '.json');
-    if (!existsSync(path)) return { path, at };
-    time++;
-  }
-}
-
 export default async function change(options) {
   const operations = input(options);
+  const expected = options['object-base'] === undefined ? undefined : readJson(options['object-base']);
+  if (expected !== undefined && (!expected || Array.isArray(expected) || typeof expected !== 'object' ||
+      Object.values(expected).some(value => value !== null &&
+        (typeof value !== 'string' || !/^[a-f0-9]{12}$/.test(value))))) {
+    fail('INVALID_ARGUMENT', 'Expected a JSON map of object ids to revisions or null.');
+  }
   const locations = project(options);
   const by = options.by ?? 'ai';
+  prepareDesignValidator();
   return withLock(locations.dir, async () => {
     const before = normalizeDesign(loadDesign(locations));
     const prior = serializeDesign(before);
@@ -51,6 +49,17 @@ export default async function change(options) {
       fail('BASE_CONFLICT', 'Design revision differs from --base.', 3, { base: options.base, rev: base });
     }
 
+    // Check directly addressed rows before applying operations, including concurrent deletions.
+    const current = expected && objectRevs(before);
+    const guard = ids => {
+      if (!current) return;
+      const get = (revs, id) => Object.hasOwn(revs, id) ? revs[id] ?? null : null;
+      const conflicts = [...new Set(ids)].filter(id => id && get(current, id) !== get(expected, id));
+      if (conflicts.length) fail('OBJECT_CONFLICT', 'Object revisions differ from --object-base.', 3,
+        { conflicts: conflicts.sort(), rev: base });
+    };
+    if (expected && Array.isArray(operations)) guard(operations.map(op =>
+      op?.id ?? op?.object?.id ?? (typeof op?.relation?.from === 'string' && ownerId(op.relation.from))));
     const now = new Date().toISOString();
     const operationOptions = { root: locations.root, now, by };
     let candidate, applied, decisions;
@@ -70,6 +79,8 @@ export default async function change(options) {
     const bytes = serializeDesign(after);
     const rev = sha256(bytes).slice(0, 12);
     const changes = bytes === prior ? [] : changesBetween(before, after);
+    // Cascades and verification invalidation may change rows absent from the operation list.
+    guard(changes.map(row => row.id ?? ownerId(row.relation.from)));
     const changed = changedIds(changes);
     let history = null;
     const warnings = [];
@@ -79,14 +90,7 @@ export default async function change(options) {
         if (!existing.has(JSON.stringify(warning))) warnings.push(warning);
       }
       if (!options['dry-run']) {
-        mkdirSync(locations.history, { recursive: true });
-        const { path, at } = recordPath(locations.history, rev, now);
-        const record = { format: 'arkigo-change/1', at, by, reason: options.reason, base, result: rev, changes };
-        writeBatch([
-          { path: locations.design, bytes },
-          { path, bytes: JSON.stringify(record, null, 2) + '\n', create: true },
-        ]);
-        history = projectPath(locations.root, path);
+        history = publish(locations, before, after, { rev, base, changes, by, now, reason: options.reason });
       }
     }
     const warningPage = page({}, 'warnings', warnings);

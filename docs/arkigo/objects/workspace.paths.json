@@ -1,0 +1,39 @@
+{
+  "object": {
+    "id": "workspace.paths",
+    "type": "rule",
+    "title": "设计与项目根定位",
+    "summary": "从当前目录向上选最近的默认设计；文件依据必须在所属目录内。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "向上定位最近 docs/arkigo/project.json，旧 design.json 仅供 migrate。init 默认在当前目录建档。--dir 指定设计目录。项目根优先 --root，其次最近 .git，再按 X/docs/arkigo 取 X 或自定义目录取父级。依据和媒体在各自根内使用相对路径。",
+      "when": "每次定位设计或引用资产与代码时"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 3 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/paths.mjs",
+        "symbol": "project、containedFile"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f380058a8d494ad0144d1c7bd7baaa98636d561fb103dacf41dae6c00b4f55b7",
+          "path": "skills/arkigo/scripts/lib/paths.mjs",
+          "symbol": "project、containedFile"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

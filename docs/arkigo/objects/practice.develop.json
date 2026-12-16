@@ -1,0 +1,106 @@
+{
+  "object": {
+    "id": "practice.develop",
+    "type": "flow",
+    "title": "从开工材料到实现回写",
+    "summary": "开发前取范围，写完登记代码位置和实际验收，代码变化后复查依据。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "ends": [
+        "record"
+      ],
+      "start": "read",
+      "steps": [
+        {
+          "action": "AI 用 query 找 ID，以 context 读规则、接口、验收和决定。",
+          "actor": "assistant",
+          "failure": "材料不足则续读；被未决项挡住时交给用户，继续不受影响的工作。",
+          "id": "read",
+          "title": "读取材料"
+        },
+        {
+          "action": "按明确要求改设计再开工；AI 提议等待拍板。",
+          "actor": "assistant",
+          "id": "align",
+          "title": "对齐方案"
+        },
+        {
+          "action": "AI 按规则写代码并执行验收。",
+          "actor": "assistant",
+          "failure": "未运行保持未验证，失败记录实际结果。",
+          "id": "code",
+          "title": "实现和验证"
+        },
+        {
+          "action": "AI 用 change 的 implement 和 verify 修改项回写，代码再变时复查。",
+          "actor": "assistant",
+          "id": "record",
+          "title": "回写记录"
+        }
+      ],
+      "transitions": [
+        {
+          "from": "read",
+          "to": "align"
+        },
+        {
+          "from": "align",
+          "to": "code"
+        },
+        {
+          "from": "code",
+          "to": "record"
+        }
+      ],
+      "trigger": "用户要求改功能或继续开发。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1、4.6、11.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/SKILL.md",
+        "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/loop.md",
+        "symbol": "写代码之前、写完代码之后、用户确认之后"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
+          "path": "skills/arkigo/references/loop.md",
+          "symbol": "写代码之前、写完代码之后、用户确认之后"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "7b087ccaf336d0cfe1c2b41c69c495215c265f53bc7d5157efb2063661e93c14",
+          "path": "skills/arkigo/SKILL.md",
+          "symbol": "分工、先看这次是哪种情况"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "practice.develop#read",
+      "to": "reading.context",
+      "type": "calls"
+    },
+    {
+      "from": "practice.develop#record",
+      "to": "model.records",
+      "type": "writes"
+    }
+  ]
+}

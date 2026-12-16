@@ -1,0 +1,123 @@
+{
+  "object": {
+    "id": "model.records",
+    "type": "entity",
+    "title": "实现依据与验收结果",
+    "summary": "设计是否被接受、代码是否做到和测试是否通过分别记录。",
+    "parent": "model",
+    "order": 40,
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "planned、partial、implemented。字段缺省为未核对。只适用于规格、模块、流程、规则、数据、接口、界面。",
+          "name": "implementation.status",
+          "type": "枚举"
+        },
+        {
+          "description": "每项有项目相对 path、可选 symbol，由程序登记 SHA-256 和 checkedAt。",
+          "name": "implementation.evidence",
+          "type": "文件数组"
+        },
+        {
+          "description": "部分实现时必须说明缺口。已有或部分实现必须有文件依据。",
+          "name": "implementation.note",
+          "type": "字符串"
+        },
+        {
+          "description": "仅验收对象。执行后登记 passed 或 failed、时间、说明和证据。验收正文或验证的门槛等实质变化后自动转为 stale（待复验），保留原记录和历史，重新执行后才可替换。",
+          "name": "verification",
+          "type": "验收记录"
+        }
+      ],
+      "ownership": "AI 读过实现后用 implement 登记，重读确认后用 confirm-evidence；执行验收后用 verify 修改项回写。",
+      "stateTransitions": [
+        {
+          "from": "未核对",
+          "to": "已实现",
+          "when": "人工核对后用 implement 回写"
+        },
+        {
+          "from": "已实现",
+          "to": "需复查",
+          "when": "实现依据缺失或文件指纹变动"
+        },
+        {
+          "from": "需复查",
+          "to": "已实现",
+          "when": "重新核对并刷新依据且仍成立"
+        }
+      ],
+      "states": [
+        {
+          "name": "未核对"
+        },
+        {
+          "name": "待实现"
+        },
+        {
+          "name": "部分实现"
+        },
+        {
+          "name": "已实现"
+        },
+        {
+          "description": "文件变化或缺失时派生显示",
+          "name": "需复查"
+        }
+      ]
+    },
+    "notes": [
+      {
+        "text": "需复查是查询时计算的结果。代码文件缺失或内容变动，不会自动改写已登记的实现情况。模块不汇总下级状态；已实现表示已读过并核对范围内的行为，验收需另外执行和记录。",
+        "type": "text"
+      },
+      {
+        "text": "验收 given、when、then，验证目标和关系条件，直接验证的规格正文、规则条件、约束、例外与系统成功标准参与比较。忽略首尾空白与展示信息，按修改项顺序认定复验依据。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 4.6 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/evidence.mjs",
+        "symbol": "evidenceFor、stampEvidence、implementationState"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "modifyImplementation、apply"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
+          "path": "skills/arkigo/scripts/lib/evidence.mjs",
+          "symbol": "evidenceFor、stampEvidence、implementationState"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "path": "skills/arkigo/scripts/lib/operations.mjs",
+          "symbol": "modifyImplementation、apply、standards、applyOperations"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
+          "path": "skills/arkigo/assets/acceptance.mjs",
+          "symbol": "acceptanceIndex、descendants"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

@@ -42,7 +42,7 @@ export function changedIds(changes) {
   const ids = new Set();
   for (const { id, relation } of changes) {
     if (id) ids.add(id);
-    else for (const end of ['from', 'to']) ids.add(ownerId(relation[end]));
+    else if (relation) for (const end of ['from', 'to']) ids.add(ownerId(relation[end]));
   }
   return [...ids].sort(compare);
 }

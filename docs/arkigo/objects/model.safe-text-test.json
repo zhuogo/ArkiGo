@@ -1,0 +1,50 @@
+{
+  "object": {
+    "id": "model.safe-text-test",
+    "type": "acceptance",
+    "title": "页面里的内容保持惰性",
+    "summary": "内容可读，运行时没有执行设计中文字。",
+    "parent": "model",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "given": [
+        "设计数据含长文本和类似脚本的内容"
+      ],
+      "then": [
+        "内容可读，运行时没有执行设计中文字。"
+      ],
+      "when": "运行 npm run test:browser，检查各对象正文及危险文本用例"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、4.4 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/browser/page.test.mjs",
+        "symbol": "all object bodies and notes；empty, forty cards with a cycle, and long or dangerous text"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-11-20T15:14:25.556Z",
+      "evidence": [
+        {
+          "kind": "file",
+          "ref": "skills/arkigo/tests/browser/page.test.mjs"
+        }
+      ],
+      "note": "npm run test:browser，45 项通过。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "model.safe-text-test",
+      "to": "model.markup",
+      "type": "verifies"
+    }
+  ]
+}

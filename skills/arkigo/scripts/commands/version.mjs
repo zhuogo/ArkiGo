@@ -10,5 +10,6 @@ export default function version() {
   const { version } = readJson(new URL('../../package.json', import.meta.url));
   let ajv = false;
   try { require('ajv'); ajv = true; } catch {}
-  return { ok: true, version, node: process.versions.node, dependencies: { ajv }, skillDir, commands };
+  return { ok: true, version, formats: ['arkigo/2'], node: process.versions.node,
+    dependencies: { ajv }, skillDir, commands };
 }

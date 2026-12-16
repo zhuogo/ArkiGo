@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { readModel } from '../lib/read-model.mjs';
-import { loadDesign } from '../lib/validate.mjs';
+import { readPacket } from '../lib/exchange.mjs';
 import { normalizeDesign, revision } from '../lib/design.mjs';
 import { changesBetween, fieldsChanged } from '../lib/changes.mjs';
 import { page } from '../lib/output.mjs';
@@ -12,7 +12,7 @@ export const paging = true;
 export default function diff(options, [file]) {
   const { locations, design, rev } = readModel(options);
   const path = resolve(file);
-  const next = loadDesign(locations, path);
+  const next = readPacket(path, locations);
   const candidate = normalizeDesign(next);
   const objects = new Map(candidate.objects.map(item => [item.id, item]));
   const changes = changesBetween(normalizeDesign(design), candidate).map(row =>

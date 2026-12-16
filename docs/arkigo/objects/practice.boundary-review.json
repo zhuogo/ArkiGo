@@ -1,0 +1,45 @@
+{
+  "object": {
+    "id": "practice.boundary-review",
+    "type": "acceptance",
+    "title": "代码边界与维护规范审阅",
+    "summary": "入口只做解析和分发，页面生成器通过明确的快照输入工作。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "given": [
+        "命令入口、页面生成器、共享逻辑及测试目录"
+      ],
+      "then": [
+        "入口只做解析和分发，页面生成器通过明确的快照输入工作。",
+        "检查超过 120 字符的行和残留的临时代码。"
+      ],
+      "when": "审阅源码职责及总纲的代码书写约定"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、9 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/arkigo.mjs",
+        "symbol": "parse 与命令分发"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/page.mjs",
+        "symbol": "buildPage"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "practice.boundary-review",
+      "to": "practice.code-boundary",
+      "type": "verifies"
+    }
+  ]
+}

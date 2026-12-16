@@ -1,0 +1,106 @@
+{
+  "object": {
+    "id": "viewer.flow",
+    "type": "screen",
+    "title": "流程",
+    "summary": "显示步骤图、条件、角色、失败提示及步骤级规则和验收。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "elements": [
+        "从地图上的流程卡片或详情里的「查看流程」进入，自动分层排列，起终点和角色用标记表达；地址不指向流程时列出可选流程。",
+        "分支线显示条件；步骤的失败处理、规则与验收数量可从步骤打开。",
+        "连线与箭头用可区分的颜色，关系和条件标签使用对应线色的半透明底。",
+        "连线离开和接入卡片时优先留出一段直线再转弯，空间紧时可提前转弯。",
+        "步骤图在各窗口宽度下保持相同的横向排版，可平移画布查看屏幕外的步骤。"
+      ],
+      "purpose": "读一件事从触发到结果怎样走。",
+      "route": "#/flow/<流程ID>",
+      "states": [
+        "没有流程时显示「暂无流程」；未进入时显示「选择流程」。"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/readings/flow.js",
+        "symbol": "registerRead 的 render"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/layout.mjs",
+        "symbol": "layoutMap、layoutFlow"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/graph.js",
+        "symbol": "graphCard、renderGraph"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f7a4b7878d9313aa73e9331fb5e602026bcd2b36830c4faea7577cfbdeb49ba8",
+          "path": "skills/arkigo/assets/readings/flow.js",
+          "symbol": "registerRead 的 render"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
+          "path": "skills/arkigo/assets/layout.mjs",
+          "symbol": "layoutFlow"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fc9f0f235cebf7f0911a868d846ed7f36a76bac1232402f5fe94317bc250656e",
+          "path": "skills/arkigo/assets/graph.js",
+          "symbol": "graphCard、renderGraph"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "path": "skills/arkigo/assets/details.js",
+          "symbol": "renderDetails"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d9dc968d2cffa8e7fc72711f6957050c39ed66cd31e2498e8e45da4256d454c3",
+          "path": "skills/arkigo/assets/page.css",
+          "symbol": "连线和条件标签"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
+          "path": "skills/arkigo/assets/routing.mjs",
+          "symbol": "routeConnection、roundedPath"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+          "path": "skills/arkigo/assets/camera.js",
+          "symbol": "createCamera、resize"
+        }
+      ],
+      "note": "步骤图复用共享走线渲染。条件标签使用对应线色的半透明底。 首尾转弯优先与卡片保持距离。 步骤图在各窗口宽度下共用横向排版，可平移画布浏览。",
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.flow",
+      "to": "model.relations",
+      "type": "depends_on"
+    }
+  ]
+}

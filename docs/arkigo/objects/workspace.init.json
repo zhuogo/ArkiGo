@@ -1,0 +1,45 @@
+{
+  "object": {
+    "id": "workspace.init",
+    "type": "interface",
+    "title": "init 建立设计",
+    "summary": "在当前项目创建空设计、阅读页和项目规则。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "init [--id <ID>] [--title <名称>] [--no-rules]"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 3、7、11.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "init、rules、updateRules"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "path": "skills/arkigo/scripts/commands/init.mjs",
+          "symbol": "init、rules、updateRules"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "records、readStore、storeEntries"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

@@ -1,0 +1,49 @@
+{
+  "object": {
+    "id": "practice.design-review",
+    "type": "acceptance",
+    "title": "现状设计有可追溯出处",
+    "summary": "各模块可定位职责、出处、验收，未知问题带选项。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "doc",
+    "body": {
+      "given": [
+        "已有代码、文档和用户决定"
+      ],
+      "then": [
+        "各模块可定位职责、出处、验收，未知问题带选项。"
+      ],
+      "when": "按已有项目路线建档，再用 query、context、export md、check 和 verify 回读"
+    },
+    "sources": [
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/existing-system.md",
+        "symbol": "三种信息分开记、步骤"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/content.md",
+        "symbol": "核对原有资料没有漏掉、交付前自己读一遍"
+      }
+    ],
+    "verification": {
+      "checkedAt": "2026-11-20T15:19:26.953Z",
+      "note": "从用户、旧文档和已阅读的代码建档；用 query、context、export md、check、verify 回读，五个模块在 65,536 字节预算下无省略。设计提醒对应未决项。",
+      "status": "passed"
+    }
+  },
+  "relations": [
+    {
+      "from": "practice.design-review",
+      "to": "practice.provenance",
+      "type": "verifies"
+    },
+    {
+      "from": "practice.design-review",
+      "to": "practice.start",
+      "type": "verifies"
+    }
+  ]
+}

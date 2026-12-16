@@ -1,0 +1,48 @@
+{
+  "object": {
+    "id": "workspace.keep-denial",
+    "type": "decision",
+    "title": "文件导入是否保存否决理由",
+    "summary": "当前文件导入只作废对象；AI 要另外从文件取出理由写入对象。",
+    "parent": "workspace",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "现有交换格式和历史不变，导入后由 AI 添加说明块。",
+          "title": "沿用 AI 补记"
+        },
+        {
+          "detail": "用户理由随同作废动作一次生效，需要确定说明的存放位置与重复导入行为。",
+          "title": "导入时自动写入"
+        }
+      ],
+      "question": "用户在决定文件中填写的否决理由，是否由程序写入被作废的对象？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.8 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/loop.md",
+        "symbol": "用户给了一个导出的文件"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "applyOperations、setPath、remove、applyDecisions"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "workspace.keep-denial",
+      "to": "workspace.import",
+      "type": "blocks"
+    }
+  ]
+}

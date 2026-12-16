@@ -1,0 +1,103 @@
+{
+  "object": {
+    "id": "workspace.history-data",
+    "type": "entity",
+    "title": "字段级变更记录",
+    "summary": "每个成功的内容变化保留时间、原因和修改前状态，供回看与追溯。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "fields": [
+        {
+          "description": "arkigo-change/1",
+          "name": "format",
+          "required": true,
+          "type": "常量"
+        },
+        {
+          "description": "UTC 时间、记录人、修改原因。",
+          "name": "at, by, reason",
+          "required": true,
+          "type": "字符串"
+        },
+        {
+          "description": "修改前后版本。",
+          "name": "base, result",
+          "required": true,
+          "type": "rev"
+        },
+        {
+          "description": "新增、修改、删除对象，增删关系或替换项目身份。修改与删除保留 before，项目身份变更保留旧 id 和 title。",
+          "name": "changes",
+          "required": true,
+          "type": "数组"
+        }
+      ],
+      "ownership": "change 和覆盖、合并导入写入，history 读取。迁移、首次建档和布局不生成变更记录。"
+    },
+    "notes": [
+      {
+        "text": "文件名为 UTC 的 YYYYMMDD-HHMMSS-mmm 加连字符和结果 rev。该文件名重复时按毫秒顺延，同步调整 at；读取按文件名从新到旧。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 5.2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/change.mjs",
+        "symbol": "change"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/changes.mjs",
+        "symbol": "changesBetween、fieldsChanged"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/change-v1.schema.json",
+        "symbol": "顶层与 changes"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/history.mjs",
+        "symbol": "recordPath、publish"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "path": "skills/arkigo/scripts/commands/change.mjs",
+          "symbol": "change"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6fb7b7f6d207ddaab9360437e2408d22493740396e33fc973a167a4a21025f95",
+          "path": "skills/arkigo/scripts/lib/changes.mjs",
+          "symbol": "changesBetween、fieldsChanged"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fb74e74eb716b6b9d0a843b5c5e5a34cb75029dfad001ec2f7ab3b3813c0c868",
+          "path": "skills/arkigo/schemas/change-v1.schema.json",
+          "symbol": "顶层与 changes"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
+          "path": "skills/arkigo/scripts/lib/history.mjs",
+          "symbol": "recordPath、publish"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

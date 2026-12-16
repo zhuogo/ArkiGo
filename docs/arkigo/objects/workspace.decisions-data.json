@@ -1,0 +1,73 @@
+{
+  "object": {
+    "id": "workspace.decisions-data",
+    "type": "entity",
+    "title": "旧版决定交换文件",
+    "summary": "决定和批注保留操作顺序与所见版本，供 AI 导入或人工核对。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "fields": [
+        {
+          "description": "arkigo-decisions/1",
+          "name": "format",
+          "required": true,
+          "type": "常量"
+        },
+        {
+          "description": "用户看到的设计版本。",
+          "name": "base",
+          "required": true,
+          "type": "rev"
+        },
+        {
+          "description": "accept、retire、decide、comment；每项有 id，选择项用从零开始的 chosen 和可选理由，批注用 text。",
+          "name": "items",
+          "required": true,
+          "type": "数组"
+        }
+      ],
+      "ownership": "由旧版离线页导出。change 读取并验证，批注随 CLI 输出返回。"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.8 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/schemas/decisions-v1.schema.json",
+        "symbol": "items"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/operations.mjs",
+        "symbol": "applyOperations、setPath、remove、applyDecisions"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1efc4c59844ae3df9b0b6cc7b2ca91976661506bb5711e1647b488d15d268110",
+          "path": "skills/arkigo/schemas/decisions-v1.schema.json",
+          "symbol": "旧版决定文件格式"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "path": "skills/arkigo/scripts/lib/operations.mjs",
+          "symbol": "applyDecisions"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

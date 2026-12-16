@@ -14,7 +14,7 @@
 
 ## 测试
 
-在 `skills/arkigo/` 下运行。需要 Node.js 22 或以上。
+在 `skills/arkigo/` 下运行。需要 Node.js 20.19 或以上。
 
 ```sh
 npm ci

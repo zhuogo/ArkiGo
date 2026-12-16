@@ -28,7 +28,7 @@ export function parseInline(text) {
           node = { kind: 'strong', children: inner.nodes };
           next = inner.next;
         }
-      } else if (depth < 24 && links && text.startsWith('[[', i)) {
+      } else if (depth < 24 && links && text[i - 1] !== '\\' && text.startsWith('[[', i)) {
         const stop = text.indexOf(']]', i + 2);
         const separator = text.indexOf('|', i + 2);
         const hasLabel = separator >= 0 && separator < stop;

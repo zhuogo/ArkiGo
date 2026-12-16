@@ -235,6 +235,7 @@
             "system",
             "actor",
             "module",
+            "spec",
             "flow",
             "rule",
             "entity",
@@ -288,6 +289,24 @@
                 "properties": {
                   "description": {"type":"string"},
                   "goals": {"type":"array","items":{"type":"string"}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties":{"type":{"const":"spec"}}},
+          "then": {
+            "properties": {
+              "body": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "description": {"type":"string"},
+                  "goals": {"type":"array","items":{"type":"string"}},
+                  "scopeIn": {"type":"array","items":{"type":"string"}},
+                  "scopeOut": {"type":"array","items":{"type":"string"}},
+                  "constraints": {"type":"array","items":{"type":"string"}}
                 }
               }
             }

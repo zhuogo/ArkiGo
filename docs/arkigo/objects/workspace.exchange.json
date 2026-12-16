@@ -1,0 +1,95 @@
+{
+  "object": {
+    "id": "workspace.exchange",
+    "type": "interface",
+    "title": "迁移与交换设计包",
+    "summary": "兼容性按 version 的 formats 识别，支持原始设计和含 rev、objectRevs、design 的规范包。",
+    "parent": "workspace",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "errors": [
+        {
+          "code": "1",
+          "when": "格式、指纹、语义或引用不合法"
+        },
+        {
+          "code": "3",
+          "when": "缺少覆盖基线、版本过时或对象合并冲突"
+        }
+      ],
+      "kind": "cli",
+      "signature": "migrate [--dry-run] [--no-rules] | export json | import --input <文件或 -> [--base <rev>] [--ancestor <文件>] [--dry-run] [--no-rules] [--by <名字>] [--reason <说明>]"
+    },
+    "notes": [
+      {
+        "text": "首次导入默认写项目规则。--base 校验本地当前版本后明确替换设计及身份。--ancestor 以同一项目共同基线做三方合并，两者并用时先核对本地版本。图片另随 assets/ 交付。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 宏阳授权开发独立通用的系统地图、Spec、按对象协作、交换、迁移和嵌入。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
+          "path": "skills/arkigo/scripts/lib/store.mjs",
+          "symbol": "packet、objectRevs"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5b419ce870e2032cce1335f6b3fba61186e35ad2e9a162dfed605842c4096427",
+          "path": "skills/arkigo/scripts/lib/exchange.mjs",
+          "symbol": "readPacket、merge"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "aab42ea68d81c2a89d99c7ead67d3ef96adf1531b08c1bff3e7667c7703bef27",
+          "path": "skills/arkigo/scripts/commands/migrate.mjs",
+          "symbol": "migrate"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f4b4cb9a400c3e4a418c3a44b10c61c63e5177797e6cea5d93392cf9cfbf3868",
+          "path": "skills/arkigo/scripts/commands/import.mjs",
+          "symbol": "importCommand"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "0375a89137c411363d83f5a99cd5a16e3b4518bc821055a86d9bd4c5e3dc9e28",
+          "path": "skills/arkigo/scripts/commands/export.mjs",
+          "symbol": "exportCommand"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b1c492fddc84e8b94961020daae374047241180d4610dd42005fe59a6affe0e7",
+          "path": "skills/arkigo/scripts/commands/version.mjs",
+          "symbol": "version"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "workspace.exchange",
+      "to": "model.validation",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace.exchange",
+      "to": "workspace.collaboration",
+      "type": "governed_by"
+    },
+    {
+      "from": "workspace.exchange",
+      "to": "workspace.files",
+      "type": "writes"
+    }
+  ]
+}

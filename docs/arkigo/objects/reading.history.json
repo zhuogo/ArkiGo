@@ -1,0 +1,50 @@
+{
+  "object": {
+    "id": "reading.history",
+    "type": "interface",
+    "title": "history 看修改记录",
+    "summary": "从新到旧列历史，可打开指定版本的详细记录。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "history [--show <文件名或结果rev>]"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 5.2、7 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/history.mjs",
+        "symbol": "history"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/history.mjs",
+        "symbol": "historyFiles、readHistory"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "1430940b29d8688319ba2e46a91891e10d612818b85cdc2728903189892f79e8",
+          "path": "skills/arkigo/scripts/commands/history.mjs",
+          "symbol": "history"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
+          "path": "skills/arkigo/scripts/lib/history.mjs",
+          "symbol": "historyFiles、readHistory"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

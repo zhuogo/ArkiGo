@@ -23,6 +23,7 @@ export function warningsFor(design, index, root, selected, acceptance = acceptan
     if (type === 'flow' && !body.steps.some(step => step.failure?.trim())) warn('FLOW_NO_FAILURE', '补充失败处理。');
     if (acceptance.unlinked.has(id)) warn('ACCEPTANCE_UNLINKED', '验收归属不明，请用 verifies 指定验证对象。');
     if (item.verification?.status === 'stale') warn('VERIFICATION_STALE', '验收标准已变，待复验。');
+    if (type === 'spec' && !verified.has(id)) warn('SPEC_NO_ACCEPTANCE', '没有指向该规格的验收。');
     if (type === 'rule' && !verified.has(id)) warn('RULE_NO_ACCEPTANCE', '没有指向该规则的验收。');
     if (status === 'accepted' && blocked.has(id)) warn('ACCEPTED_BUT_BLOCKED', '已接受，但仍受未决问题阻塞。');
     if (openDecision(item)) warn('OPEN_DECISION', '需要用户定结论。');

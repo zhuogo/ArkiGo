@@ -1,0 +1,59 @@
+{
+  "object": {
+    "id": "practice.ai-text",
+    "type": "rule",
+    "title": "交给 AI 的说明逐字保持",
+    "summary": "项目规则与开工材料的开头使用固定文本。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "constraint": "保留固定原文，只替换目录、版本、对象、选项和理由等占位符。技能指引与这些文字的措辞由用户指定的作者定稿。",
+      "when": "生成项目规则或开工 Markdown 时"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 11.1、11.2、11.3 节"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-20 「像提示词，这种关键的信息，你可以亲自写」。交给另一个 AI 执行的文字与技能指引定稿后逐字使用。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/init.mjs",
+        "symbol": "rules、updateRules"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/context.mjs",
+        "symbol": "prelude"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "path": "skills/arkigo/scripts/commands/init.mjs",
+          "symbol": "rules, updateRules"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "877888937de57287d85b876648e4d1470916ab7c97259ae439f933ff85bfb803",
+          "path": "skills/arkigo/scripts/commands/context.mjs",
+          "symbol": "prelude"
+        }
+      ],
+      "note": "现有项目规则末句的「和」与总纲原文「或」有差异，见 practice.init-wording。",
+      "status": "partial"
+    }
+  },
+  "relations": []
+}

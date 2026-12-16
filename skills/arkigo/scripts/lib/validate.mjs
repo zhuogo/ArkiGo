@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pointer, fail, CliError } from './errors.mjs';
+import { readStore } from './store.mjs';
 import { readJson } from './io.mjs';
 import { containedFile } from './paths.mjs';
 import { implementable, ownerId, relationKey, indexDesign } from './design.mjs';
@@ -27,6 +28,11 @@ function schema(name) {
 }
 
 const shape = name => JSON.parse(readFileSync(new URL(name + '.schema.json', directory), 'utf8'));
+
+// Compile once per process without holding the project lock.
+export function prepareDesignValidator() {
+  schema('design-v2');
+}
 
 function schemaIssues(name, data) {
   const validate = schema(name);
@@ -196,8 +202,8 @@ export function assertDesign(design, locations) {
   return design;
 }
 
-export function loadDesign(locations, file = locations.design) {
-  return assertDesign(readJson(file), locations);
+export function loadDesign(locations) {
+  return assertDesign(readStore(locations), locations);
 }
 
 export function readFormat(file, name) {

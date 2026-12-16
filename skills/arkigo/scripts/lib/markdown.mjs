@@ -5,7 +5,7 @@ const labels = {
   audience: '用户', goals: '目标', scopeIn: '范围内', scopeOut: '范围外', success: '成功标准', assumptions: '假设',
   description: '说明', responsibilities: '职责', boundaries: '边界', inputs: '输入', outputs: '输出', trigger: '触发',
   preconditions: '前置条件', steps: '步骤', transitions: '流转', start: '起点', ends: '终点', when: '当',
-  constraint: '约束', exceptions: '例外', rationale: '理由', fields: '字段', states: '状态',
+  constraints: '约束', constraint: '约束', exceptions: '例外', rationale: '理由', fields: '字段', states: '状态',
   stateTransitions: '状态流转', ownership: '归属', retention: '保留', kind: '类型', signature: '签名',
   request: '请求', response: '响应', errors: '错误', auth: '权限', route: '路由', purpose: '用途',
   elements: '元素', media: '图片', given: '给定', then: '那么', question: '问题', options: '选项', chosen: '结论',

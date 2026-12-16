@@ -13,7 +13,7 @@ const bodySchemas = new Map(definitions.object.allOf.map(rule =>
   [rule.if.properties.type.const, rule.then.properties.body]));
 const blockSchemas = new Map(definitions.block.allOf.map(rule => [rule.if.properties.type.const, rule.then]));
 export { descendants, implementable } from '../../assets/acceptance.mjs';
-export const types = ['system', 'actor', 'module', 'flow', 'rule', 'entity', 'interface', 'screen',
+export const types = ['system', 'actor', 'module', 'spec', 'flow', 'rule', 'entity', 'interface', 'screen',
   'acceptance', 'decision'];
 const optionalEmpty = value => value === '' || (Array.isArray(value) && value.length === 0);
 export const compare = (a, b) => Number(a > b) - Number(a < b);

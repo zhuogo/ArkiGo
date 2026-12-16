@@ -1,0 +1,140 @@
+{
+  "object": {
+    "id": "reading.context",
+    "type": "interface",
+    "title": "context 取开工材料",
+    "summary": "限定 Markdown 字节数，给 AI 目标、规则、验收、相关数据和代码位置。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "kind": "cli",
+      "signature": "context <ID> [--max-bytes <字节数>]"
+    },
+    "notes": [
+      {
+        "columns": [
+          "段落顺序",
+          "采集范围"
+        ],
+        "rows": [
+          [
+            "1. 目标对象",
+            "目标的完整内容。"
+          ],
+          [
+            "2. 树中位置、项目目标与范围",
+            "祖先路径，以及系统目标和范围。"
+          ],
+          [
+            "3. 直接下级",
+            "每个直接下级的标题、ID 和摘要。"
+          ],
+          [
+            "4. 相关规则",
+            "目标及各层下级的 governed_by 目标，步骤端点归到所属流程。"
+          ],
+          [
+            "5. 相关验收",
+            "目标下的验收和验证目标或各层下级的验收，去重并带结果。验收本身作为目标时直接展示。"
+          ],
+          [
+            "6. 数据与接口",
+            "从目标发出的 reads、writes、calls 中符合类型的对象，以及直接下级接口和被调用的目标接口。"
+          ],
+          [
+            "7. 双向依赖",
+            "与目标直接相连的 depends_on 另一端摘要。"
+          ],
+          [
+            "8. 未决问题",
+            "blocks 直接指向目标的未决项。"
+          ],
+          [
+            "9. 实现情况与依据",
+            "目标及已收进材料的对象，列状态、说明、路径、符号和复查状态。"
+          ],
+          [
+            "10. 省略清单",
+            "报告被压缩或省掉的项目和取回命令。"
+          ]
+        ],
+        "type": "table"
+      },
+      {
+        "text": "预算不足时依次缩减依赖摘要、下级摘要、数据和接口字段，按块截短目标说明，然后整条移走规则、验收和未决问题。再改清单为数量，必要时继续删辅助段落、缩短目标正文；极端输入退到标题或摘要加字段取回命令。",
+        "type": "text"
+      },
+      {
+        "lang": "markdown",
+        "text": "# 开工材料：{对象标题}\n\n这是设计里「{对象标题}」（`{对象id}`）及其相关内容，取自设计版本 `{rev}`。实现时以其中的规则和验收为准；标为未决的问题由用户决定，不要自行选择；这里没有列出的内容见末尾的省略清单。写完代码后用 `change` 回写实现情况和验收结果。",
+        "title": "交给 AI 的开头",
+        "type": "code"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 7.2、11.2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/commands/context.mjs",
+        "symbol": "context"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/context-budget.mjs",
+        "symbol": "fitContext、fieldCommand"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/markdown.mjs",
+        "symbol": "objectMarkdown、prose"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "877888937de57287d85b876648e4d1470916ab7c97259ae439f933ff85bfb803",
+          "path": "skills/arkigo/scripts/commands/context.mjs",
+          "symbol": "context"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "16d3c8564afb2f61cefc7453f86414aa165166d2b01f0fcdf8d23ce205c9a906",
+          "path": "skills/arkigo/scripts/lib/context-budget.mjs",
+          "symbol": "fitContext、fieldCommand"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5b77768b43b473c8dbe00ea5f94ec568ae3ed49a3c6f75625fb21c4b9c344eac",
+          "path": "skills/arkigo/scripts/lib/markdown.mjs",
+          "symbol": "objectMarkdown、prose"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
+          "path": "skills/arkigo/assets/acceptance.mjs",
+          "symbol": "acceptanceIndex、descendants"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
+          "path": "skills/arkigo/assets/references.mjs",
+          "symbol": "references、referenceIndex"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "reading.context",
+      "to": "model.objects",
+      "type": "reads"
+    }
+  ]
+}

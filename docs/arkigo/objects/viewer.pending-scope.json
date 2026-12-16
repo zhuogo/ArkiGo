@@ -1,0 +1,37 @@
+{
+  "object": {
+    "id": "viewer.pending-scope",
+    "type": "decision",
+    "title": "哪些决定算作待处理",
+    "summary": "命令对没有选项或已作废的未选决定使用不同条件。",
+    "parent": "viewer",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "分别说明三个命令的判定范围。",
+          "title": "保留现有判定并记录"
+        },
+        {
+          "detail": "定义已接受无选项和已作废条目的去向。",
+          "title": "统一判定"
+        }
+      ],
+      "question": "query、check 与 context 是否应按同一个定义判断哪些决定尚待处理？"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "viewer.pending-scope",
+      "to": "reading.diagnostics",
+      "type": "blocks"
+    }
+  ]
+}

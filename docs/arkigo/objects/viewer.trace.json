@@ -1,0 +1,69 @@
+{
+  "object": {
+    "id": "viewer.trace",
+    "type": "screen",
+    "title": "系统地图与规格导航",
+    "summary": "从模块和 Spec 追到验收、模型、接口、决策及其反向引用。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "elements": [
+        "项目分层地图与分类清单",
+        "Spec 范围、约束及验收结果",
+        "显式关系与正文引用的双向链接",
+        "不携带个人路径的嵌入输出",
+        "嵌入页可通过 window.arkigoCanvas.open(id) 按 ID 定位对象。"
+      ],
+      "purpose": "在离线页面或宿主嵌入的页面按 ID 定位对象并双向跳转。"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-16 宏阳授权开发独立通用的系统地图、Spec、按对象协作、交换、迁移和嵌入。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
+          "path": "skills/arkigo/assets/references.mjs",
+          "symbol": "references、referenceIndex"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "path": "skills/arkigo/assets/details.js",
+          "symbol": "renderDetails、appendChecks"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
+          "path": "skills/arkigo/assets/app.js",
+          "symbol": "jump、initialize"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
+          "path": "skills/arkigo/scripts/lib/render-page.mjs",
+          "symbol": "renderPage、embeddedMedia"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "5e3c857db80a8beca1ab33ffe200d2055b501c383550aaa32fdb9df8370146e6",
+          "path": "skills/arkigo/assets/readings/inventory.js",
+          "symbol": "inventoryColumns"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.trace",
+      "to": "model.design",
+      "type": "reads"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "object": {
+    "id": "viewer.map",
+    "type": "screen",
+    "title": "地图",
+    "summary": "按一层归属看卡片、分区和主要关系；选中一张卡片再看它的全部关系。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "elements": [
+        "系统和模块只显示直接下级。模块、流程、数据、接口、界面成卡；角色可以从查找或详情打开，本层没有别的卡片时才成卡。规则、验收和决策可通过顶栏查找打开，也可从其他对象详情的下级或关系打开。",
+        "主界面采用顶栏、画布和底栏。画布内禁止原生文本选取和拖拽，卡片拖动和画布平移由应用管理。",
+        "有实现依据且生成时全部核对一致的卡片显示带勾圆圈，其余显示虚线圆圈。",
+        "按分组或类型分区，按固定的画布宽度安排分区并排和换行。自动排版按主要关系分层，同一输入在不同窗口宽度下位置稳定，手动位置保存在浏览器并可导出。",
+        "关系合并到当前层可见卡片，标签可以打开原关系。连线采用圆滑转角，在卡片间选择较短的通路，可跨分区和不同归属分支。分区边框只作视觉分组，连线和标签可以跨过边框。线多于卡片时默认只画主要关系，选中后突出有关连线，同时保留其他主线和标签的可读性。 连线与箭头用可区分的颜色，关系和条件标签使用对应线色的半透明底。 连线离开和接入卡片时优先留出一段直线再转弯，空间紧时可提前转弯。",
+        "在宽屏和窄屏单击卡片均打开详情。模块详情的标题旁提供进入箭头，流程详情提供查看流程。双击和画布缩放导航也可进入，顶栏路径和缩小可返回。底栏提供缩放、适应、布局重置及导出。"
+      ],
+      "purpose": "项目负责人先看组成；维护者进入一个模块找流程、接口及关系。",
+      "route": "#/map/<对象ID>",
+      "states": [
+        "无卡片时显示空层，可以点击顶栏当前路径查看本层详情。",
+        "使用指针平移或拖动卡片时，画布边缘不显示焦点轮廓。"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.1 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/readings/map.js",
+        "symbol": "registerRead 的 render"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/model.mjs",
+        "symbol": "indexDesign、projectRelations"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/layout.mjs",
+        "symbol": "layoutMap、layoutFlow"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/camera.js",
+        "symbol": "createCamera"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/app.js",
+        "symbol": "render、navigate、initialize"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 接手时读到的用户留言：1.0 更清晰；同意地图照 1.0 重画的方案（卡片正常大小，默认只画主线，选中再看其他关系）"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求精简路线图、移除页面拍板、变更和进度，核对状态用图标。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/graph.js",
+        "symbol": "graphCard, renderGraph"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/dom.js",
+        "symbol": "codeCheckMark"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/page.css",
+        "symbol": "画布选取、焦点和导航样式"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求软化走线、提高可读性，允许跨图层和分区走线。"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/routing.mjs",
+        "symbol": "routeConnection、roundedPath、placeConnectionLabel"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户要求用不同线色和同色半透明标签区分密集连线。"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-21 用户建议延长卡片附近的连线转弯距离或增加分区内边距，并委托选择。"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-24 用户要求窄屏保留原布局，通过滑动预览。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "fc9f0f235cebf7f0911a868d846ed7f36a76bac1232402f5fe94317bc250656e",
+          "path": "skills/arkigo/assets/graph.js",
+          "symbol": "graphCard、renderGraph"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "b346df01abd277b235fc31f75212dfdbe6bc67063f27452a1d9eb41f54821759",
+          "path": "skills/arkigo/assets/camera.js",
+          "symbol": "createCamera、resize"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
+          "path": "skills/arkigo/assets/readings/map.js",
+          "symbol": "地图读法的 render"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
+          "path": "skills/arkigo/assets/app.js",
+          "symbol": "drawNavigation、navigate、select"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "41fc638adf6858ad783c4da8ad30def9737ac389f27438eacc2d78df68444c79",
+          "path": "skills/arkigo/assets/dom.js",
+          "symbol": "codeCheckMark"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d9dc968d2cffa8e7fc72711f6957050c39ed66cd31e2498e8e45da4256d454c3",
+          "path": "skills/arkigo/assets/page.css",
+          "symbol": "画布、分区与连线样式"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "8631081f2e02a7a0cd71cd6ed88fa1702e8af155d9e55a4dd7d856cc98b137d0",
+          "path": "skills/arkigo/assets/routing.mjs",
+          "symbol": "routeConnection、roundedPath、placeConnectionLabel"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "ffeef17d3326ee0eecd74d00bea19c15be355d2cf79d8578825cf1e7ba126b07",
+          "path": "skills/arkigo/assets/model.mjs",
+          "symbol": "projectRelations"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "ac7fa3c9eec1bc7d3cab72de3165fa9af608b72ded388bdf2ba8057bb4606515",
+          "path": "skills/arkigo/assets/layout.mjs",
+          "symbol": "layoutMap"
+        }
+      ],
+      "note": "分区边框仅作视觉分组，走线可穿过边框或经过分区外。箭头和半透明标签使用与连线对应的色调，悬停或键盘聚焦标签时，对应连线加粗并显示在其他线前面。 走线优先在卡片与首尾拐点之间留 28 个画布像素，转角圆滑后保留可见的直线段，狭窄通路可以缩短这段距离。 地图沿用布局引擎默认的 1280px 排版宽度。窄屏可在画布空白处滑动查看，缩放和已保存的卡片位置可继续使用。",
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "viewer.map",
+      "to": "viewer.navigation",
+      "type": "depends_on"
+    }
+  ]
+}

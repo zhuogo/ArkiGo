@@ -1,0 +1,67 @@
+{
+  "object": {
+    "id": "viewer.offline",
+    "type": "rule",
+    "title": "离线页携带内容快照",
+    "summary": "同一份数据支撑每种读法，页面可在无网络环境直接打开。",
+    "parent": "viewer",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "内联模板、样式、运行时及安全转义的设计数据。离线页相对引用图片。render --embed 将常用图片内联，仅向 stdout 输出，不含本机编辑器路径，不改写本地页面。",
+      "when": "打包、读取和对外交付页面时"
+    },
+    "notes": [
+      {
+        "text": "边界为命令分发、命令处理器、共享数据与文件操作、页面生成、浏览器运行时和源码旁的 Schema、指引、测试。布局与关系投影模块可被 Node 导入测试，也由浏览器运行时使用。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 2、7.3、8、9 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/page.mjs",
+        "symbol": "buildPage、inertJson"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/assets/app.js",
+        "symbol": "render、navigate、initialize"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/scripts/lib/render-page.mjs",
+        "symbol": "renderPage"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "706141883cec7c1c8e091a99918f8372a27750c7f018f3915daf654d788be121",
+          "path": "skills/arkigo/scripts/page.mjs",
+          "symbol": "buildPage、inertJson"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "d323bcfd70894daf3aaaba529c66ea1f04306c6b604fa76e47969211073487db",
+          "path": "skills/arkigo/assets/app.js",
+          "symbol": "render、navigate、initialize"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
+          "path": "skills/arkigo/scripts/lib/render-page.mjs",
+          "symbol": "renderPage"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

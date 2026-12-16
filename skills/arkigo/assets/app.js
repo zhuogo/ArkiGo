@@ -45,7 +45,8 @@ function canEnter(address) {
 }
 
 const ctx = {
-  ...input, index, acceptance, design: { ...input.design, relations: acceptance.relations }, positions, modeFor, canEnter,
+  ...input, index, acceptance, references: referenceIndex(input.design),
+  design: { ...input.design, relations: acceptance.relations }, positions, modeFor, canEnter,
   get viewId() { return state.viewId; },
   selection: () => state?.selected,
   select, enter, back, move, jump,
@@ -81,6 +82,8 @@ function locationState() {
 }
 
 function saveHistory(replace = true, camera = ctx.camera.save()) {
+  // A sandboxed srcdoc has no writable document URL. Navigation still uses in-frame state.
+  if (location.protocol === 'about:') return;
   history[replace ? 'replaceState' : 'pushState']({ arkigo: { ...state, camera } }, '',
     addressHash(state.mode, state.address));
 }
@@ -337,6 +340,11 @@ function initialize() {
   saveHistory();
   window.addEventListener('resize', ctx.camera.resize);
   window.arkigoCanvas = Object.freeze({
+    open: address => {
+      if (typeof address !== 'string' || !index.get(address)) return false;
+      jump(address);
+      return true;
+    },
     getState: () => structuredClone({
       mode: state.mode, address: state.address, viewId: state.viewId, selected: state.selected, detail: state.detail,
       path: index.pathTo(state.viewId).map((object) => object.id), camera: ctx.camera.save(),

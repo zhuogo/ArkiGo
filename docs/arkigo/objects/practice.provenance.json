@@ -1,0 +1,56 @@
+{
+  "object": {
+    "id": "practice.provenance",
+    "type": "rule",
+    "title": "事实、建议和用户决定各有出处",
+    "summary": "按已有材料建档，提议需要拍板，未知的问题单独联到受影响对象。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "code",
+    "body": {
+      "constraint": "明确要求记 user/accepted；代码和文档既成事实记 code 或 doc/accepted 并带出处；建议记 ai/proposed。未知会改变做法时用有选项的决定关联受影响对象。代码与文档冲突时记录现状与两边出处，交用户选择。",
+      "when": "AI 写入或核对设计时"
+    },
+    "notes": [
+      {
+        "text": "先读入口、协议和真实调用，再按职责分块。来源说明内容从何处读来，实现依据说明在哪里做到了。尚未阅读的部分标出范围。",
+        "type": "text"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 1、2 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/SKILL.md",
+        "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/references/existing-system.md",
+        "symbol": "三种信息分开记、步骤"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "7b087ccaf336d0cfe1c2b41c69c495215c265f53bc7d5157efb2063661e93c14",
+          "path": "skills/arkigo/SKILL.md",
+          "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
+        },
+        {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "hash": "34c2137b35841cc8cb43b7ec50a3a226aefdb3b519f9b1cd92422ca3bfc93acc",
+          "path": "skills/arkigo/references/existing-system.md",
+          "symbol": "三种信息分开记、步骤"
+        }
+      ],
+      "status": "implemented"
+    }
+  },
+  "relations": []
+}

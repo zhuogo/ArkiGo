@@ -1,0 +1,40 @@
+{
+  "object": {
+    "id": "practice.license",
+    "type": "decision",
+    "title": "许可证与版权人",
+    "summary": "用户选用 MIT，版权人写「向阳 Yang」。",
+    "parent": "practice",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "chosen": 0,
+      "decidedAt": "2026-11-20T15:10:13.992Z",
+      "decidedBy": "向阳 Yang",
+      "options": [
+        {
+          "detail": "仓库根与独立技能包放相同许可证，安装时随技能复制。",
+          "title": "MIT，Copyright (c) 2026 向阳 Yang"
+        }
+      ],
+      "question": "ArkiGo 采用什么许可证，版权人写谁？",
+      "rationale": "用户明确指定 MIT 许可证和版权人写法。"
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-11-20 「ArkiGo 方案没问题，开工，许可证用MIT。」"
+      },
+      {
+        "kind": "conversation",
+        "ref": "2026-11-20 「版权人写 向阳 Yang」"
+      },
+      {
+        "kind": "file",
+        "ref": "LICENSE",
+        "symbol": "Copyright 与 MIT License"
+      }
+    ]
+  },
+  "relations": []
+}

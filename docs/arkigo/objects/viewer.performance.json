@@ -1,0 +1,48 @@
+{
+  "object": {
+    "id": "viewer.performance",
+    "type": "decision",
+    "title": "规模下的切换性能目标",
+    "summary": "500 对象时，进入清单偶尔超过 200ms。",
+    "parent": "viewer",
+    "status": "proposed",
+    "origin": "ai",
+    "body": {
+      "options": [
+        {
+          "detail": "以同一份规模输入和计时口径继续定位并优化渲染。",
+          "title": "保持 200ms 并优化"
+        },
+        {
+          "detail": "保留基准和实测结果，另定更符合当前阅读体验的时限或分位定义。",
+          "title": "调整目标"
+        }
+      ],
+      "question": "继续优化清单切换，还是调整 500 对象规模下的目标？"
+    },
+    "sources": [
+      {
+        "kind": "doc",
+        "ref": "ArkiGo 2.0 升级总纲",
+        "symbol": "第 8.11 节"
+      },
+      {
+        "kind": "file",
+        "ref": "skills/arkigo/tests/browser/readings-benchmark.mjs",
+        "symbol": "times"
+      }
+    ]
+  },
+  "relations": [
+    {
+      "from": "viewer.performance",
+      "to": "viewer",
+      "type": "blocks"
+    },
+    {
+      "from": "viewer.performance",
+      "to": "viewer.scale-tests",
+      "type": "blocks"
+    }
+  ]
+}

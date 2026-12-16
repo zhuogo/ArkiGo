@@ -1,4 +1,6 @@
 const inventoryColumns = {
+  spec: [['目标', ({ body }) => body.goals?.join('、') || body.description],
+    ['关联验收', (object, ctx) => ctx.acceptance.related(descendants(ctx.index, object.id)).size]],
   rule: [['触发条件', ({ body }) => body.when], ['约束', ({ body }) => body.constraint]],
   acceptance: [['当', ({ body }) => body.when], ['验收结果', verificationLabel]],
   decision: [['问题', ({ body }) => body.question], ['结论', ({ body }) => body.chosen == null
@@ -59,6 +61,7 @@ registerRead('inventory', {
     const toolbar = make('div', 'reading-toolbar');
     const modules = [...ctx.index.objects.values()].filter(({ type }) => type === 'module').sort(compareObjects);
     const filters = {
+      type: filterSelect('对象类型', Object.keys(inventoryColumns).map(key => [key, types[key]])),
       status: filterSelect('设计状态', Object.entries(statuses)),
       module: filterSelect('所属模块', [['@root', '项目直属'], ...modules.map(({ id, title }) => [id, title])])
     };
@@ -82,7 +85,8 @@ registerRead('inventory', {
       clear.disabled = !filtered;
       count.textContent = total + ' 项';
       results.replaceChildren(...(total
-        ? Object.entries(tables).map(([type, rows]) => inventoryTable(ctx, type, rows))
+        ? Object.entries(tables).filter(([, rows]) => rows.length)
+          .map(([type, rows]) => inventoryTable(ctx, type, rows))
         : [readingEmpty(filtered ? '当前筛选没有结果，可清除筛选查看全部。' : '暂无清单条目，可从地图查看项目。')]));
     }
     for (const [, { field, select }] of entries) {

@@ -1,6 +1,6 @@
 import { fail, CliError } from './errors.mjs';
 import { acceptanceIndex } from '../../assets/acceptance.mjs';
-import { compare, indexDesign, descendants, ownerId, implementable, relationKey } from './design.mjs';
+import { compare, ordered, indexDesign, descendants, ownerId, implementable, relationKey } from './design.mjs';
 import { stampEvidence } from './evidence.mjs';
 import { references } from './inline.mjs';
 
@@ -186,7 +186,7 @@ function apply(design, op, { root, now, by }) {
 
 // Compare only the executable case, its targets and their constraints. Metadata and
 // presentation edits do not require a new run, nor does making an inferred link explicit.
-function standards(design) {
+export function standards(design) {
   const objects = new Map(design.objects.map(item => [item.id, item]));
   const { targets } = acceptanceIndex(design, objects);
   return id => {
@@ -194,7 +194,8 @@ function standards(design) {
     const checks = (targets.get(id) ?? []).map(({ to, when }) => {
       const target = objects.get(ownerId(to));
       const rule = target?.type === 'rule' ? target.body : null;
-      return [to, when, rule?.when, rule?.constraint, rule?.exceptions ?? [], target?.body?.success ?? []];
+      return [to, when, rule?.when, rule?.constraint, rule?.exceptions ?? [], target?.body?.success ?? [],
+        target?.type === 'spec' ? ordered(target.body) : null];
     }).sort(([a], [b]) => compare(a, b));
     return JSON.stringify([body?.given ?? [], body?.when, body?.then, checks],
       (_, value) => typeof value === 'string' ? value.trim() : value);

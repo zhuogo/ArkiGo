@@ -1,7 +1,7 @@
 const fieldLabels = {
   summary: '摘要', status: '设计状态', implementation: '实现情况', verification: '验收结果', sources: '依据',
   audience: '面向用户', goals: '目标', scopeIn: '范围内', scopeOut: '范围外', success: '成功标准',
-  assumptions: '假设', description: '角色说明', inputs: '输入',
+  assumptions: '假设', description: '说明', constraints: '约束', boundaries: '职责边界', inputs: '输入',
   outputs: '输出', trigger: '触发条件', preconditions: '前置条件', steps: '步骤', transitions: '流转',
   start: '起点', ends: '终点', when: '当', constraint: '约束', exceptions: '例外', rationale: '理由',
   fields: '字段', states: '状态', stateTransitions: '状态流转', ownership: '归属', retention: '保留期限',
@@ -58,7 +58,8 @@ function detailImage(item, ctx) {
   const figure = make('figure');
   const image = make('img');
   const segments = item.path.split('/');
-  if (segments.every((part) => part && part !== '.' && part !== '..' && !part.includes('\\'))) {
+  if (ctx.media && Object.hasOwn(ctx.media, item.path)) image.src = ctx.media[item.path];
+  else if (segments.every((part) => part && part !== '.' && part !== '..' && !part.includes('\\'))) {
     image.src = 'assets/' + segments.map(encodeURIComponent).join('/');
   }
   image.alt = item.caption ? inlinePlain(item.caption, ctx) : item.path;
@@ -138,6 +139,7 @@ function bodyRow(key, value, object, ctx) {
 const bodyFields = {
   system: ['audience', 'goals', 'scopeIn', 'scopeOut', 'success', 'assumptions'],
   actor: ['description', 'goals'],
+  spec: ['description', 'goals', 'scopeIn', 'scopeOut', 'constraints'],
   flow: ['trigger', 'preconditions', 'steps', 'transitions', 'start', 'ends'],
   step: ['action', 'actor', 'inputs', 'outputs', 'failure'],
   rule: ['when', 'constraint', 'exceptions', 'rationale'],
@@ -272,6 +274,15 @@ function appendModuleContent(content, object, ctx) {
   const relatedFiles = files.size ? evidenceRows(ctx, files.values()) : make('p', 'muted', '暂无关联文件');
   content.append(detailSection('关联文件', relatedFiles, 'files'));
 
+  for (const key of ['boundaries', 'inputs', 'outputs']) {
+    if (object.body[key]?.length) {
+      content.append(detailSection(fieldLabels[key], detailList(object.body[key], ctx), key));
+    }
+  }
+  for (const note of object.notes ?? []) content.append(renderNote(note, ctx));
+}
+
+function appendChecks(content, object, ctx) {
   const checks = ctx.acceptance.related(descendants(ctx.index, object.id));
   if (checks.size) {
     const list = make('ul', 'child-list');
@@ -336,11 +347,25 @@ function renderDetails(ctx, address, close) {
     }
     appendObjectContent(content, object, ctx);
     appendChildren(content, object, ctx);
-    const related = ctx.design.relations.filter(({ from, to }) => from === address || to === address);
-    if (related.length) content.append(detailSection('相关关系', relationRows(ctx, related, address)));
     appendEvidence(content, object, ctx);
-    content.append(make('code', 'detail-id', object.id));
   }
+  const aggregate = ['module', 'spec'].includes(object.type);
+  if (aggregate) appendChecks(content, object, ctx);
+  const related = ctx.design.relations.filter(({ from, to, type }) =>
+    (from === address || to === address) && !(aggregate && type === 'verifies'));
+  if (related.length) content.append(detailSection('相关关系', relationRows(ctx, related, address), 'relations'));
+  for (const [key, label] of [['outgoing', '正文引用'], ['incoming', '被引用']]) {
+    const links = ctx.references[key].get(address);
+    if (!links?.size) continue;
+    const list = make('ul', 'child-list');
+    for (const target of links) {
+      const row = make('li');
+      row.append(typeMark(ctx.index.get(target).type), objectLink(ctx, target));
+      list.append(row);
+    }
+    content.append(detailSection(label, list, key));
+  }
+  content.append(make('code', 'detail-id', object.id));
   byId('detail').replaceChildren(heading, content);
   byId('detail').scrollTop = 0;
   return title;
