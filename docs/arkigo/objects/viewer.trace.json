@@ -26,31 +26,31 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
           "path": "skills/arkigo/assets/references.mjs",
           "symbol": "references、referenceIndex"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
-          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ce643f998c67892872c4e6c8ff13e1e96f971ff3be01da046536d5cbf050cd90",
           "path": "skills/arkigo/assets/details.js",
           "symbol": "renderDetails、appendChecks"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
-          "hash": "17689ffbfce8b00baec9678ae674079181357db212957e33be3372d1bb4e5fb2",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7aecdc5c2894ce9664eff90a080ac8f466616adfb7ecaec45884e0e8d077004b",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "jump、initialize"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
           "path": "skills/arkigo/scripts/lib/render-page.mjs",
           "symbol": "renderPage、embeddedMedia"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "5e3c857db80a8beca1ab33ffe200d2055b501c383550aaa32fdb9df8370146e6",
           "path": "skills/arkigo/assets/readings/inventory.js",
           "symbol": "inventoryColumns"

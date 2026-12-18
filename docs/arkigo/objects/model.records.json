@@ -98,19 +98,19 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
           "path": "skills/arkigo/scripts/lib/evidence.mjs",
           "symbol": "evidenceFor、stampEvidence、implementationState"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "3a274717ee91f7a35c6b5a549911cd3de9edfb7ab2ced8ba10163dd6c633fda3",
           "path": "skills/arkigo/scripts/lib/operations.mjs",
           "symbol": "modifyImplementation、apply、standards、applyOperations"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
           "path": "skills/arkigo/assets/acceptance.mjs",
           "symbol": "acceptanceIndex、descendants"

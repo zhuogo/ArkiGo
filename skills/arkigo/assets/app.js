@@ -45,6 +45,7 @@ function canEnter(address) {
 }
 
 const ctx = {
+  knowledge: knowledgeIndex(input.design, item => input.evidence?.[item.id] ?? []),
   ...input, index, acceptance, references: referenceIndex(input.design),
   design: { ...input.design, relations: acceptance.relations }, positions, modeFor, canEnter,
   get viewId() { return state.viewId; },

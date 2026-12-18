@@ -68,19 +68,19 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "fcc150584c19b0721abfb62c76c5786d8af4379b13caae926fcf652f519b5343",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "801b98751e7584277cb5a829cf1c8053f916f481a06febbafb1c0bad8e5c5cf0",
           "path": "skills/arkigo/scripts/arkigo.mjs",
           "symbol": "parse 与命令分发"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "c50da4acceb297d47644e907f659802aad76faa9ad46bcfb0f0e1e294406c6da",
           "path": "skills/arkigo/scripts/lib/output.mjs",
           "symbol": "page、preview"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "b4d06237e4e1cbd89b9b21e78b5650ed4f6c5bdd774f142a96e1e8128e2e66b6",
           "path": "skills/arkigo/scripts/lib/commands.mjs",
           "symbol": "commands"

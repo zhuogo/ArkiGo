@@ -213,3 +213,21 @@ arkigo install <目标目录>
 ```
 
 把本技能复制到目标目录，并输出接下来要在那里执行的依赖安装命令。
+
+## 任务和追溯
+
+```sh
+arkigo version
+arkigo context --task "调整已发货订单的退款审核" --under order --max-bytes 6000
+arkigo query --trace order --depth 3 --direction both --via governed_by,verifies,parent
+arkigo query --trace order --type lesson --state current
+arkigo query --origin code --state stale
+arkigo history --id order.refund
+arkigo history --id order.refund --show d10b724f7ec4
+```
+
+先检查 features 含 knowledge-v1。任务模式与按 ID 取材料互斥。按中文相邻字对和英文词匹配，标题和 ID 优先，最多取六个主要匹配，沿归属、约束、依赖和验收关系补充三跳内的内容。可选 --under 收窄范围。默认 24000 字节，可调至 1024–65536。匹配只是线索，核实 ID、来源和适用条件，有省略时用 query --id 补读。低相关或有争议时请用户确认。
+
+--trace 从起点按最短路径遍历，默认双向三跳。--depth 取 1–12，--direction 取 in、out、both。--via 可选逗号分隔的关系类型，另支持 parent（子到父）、reference、supersedes、conflicts。--type 和 --state 只筛选结果，保留中间跳。每项带路径、出处和文件状态，含推导的验收关联。可用 --offset 翻页。--type lesson 只查经验，rule 仍含经验。
+
+--origin 支持 user、doc、code、ai。--state 支持 current、proposed、pending、stale、open、conflict、superseded、retired。query --id 保留原文和状态，history --id 同时查进出关系。只有 current 可作为执行依据。验收的 verification 和实现状态另查。见[经验与决策](format.md#经验与决策)。

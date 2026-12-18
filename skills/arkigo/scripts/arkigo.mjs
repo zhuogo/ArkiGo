@@ -30,7 +30,7 @@ function parse(tokens, command) {
     options[flag] = count === 0 ? true : count === 1 ? values[0] : values;
     i += count;
   }
-  if (args.length < min) fail('ARGUMENT_REQUIRED', 'Missing positional argument.');
+  if (args.length < min || (command.alternative && !args.length && options[command.alternative] === undefined)) fail('ARGUMENT_REQUIRED', 'Missing positional argument.');
   if (args.length > max) fail('UNKNOWN_ARGUMENT', 'Unexpected positional argument.');
   const ranges = [['offset', 0, Number.MAX_SAFE_INTEGER], ['limit', 1, 100], ['max-bytes', 1024, 65536]];
   for (const [flag, min, max] of ranges) {

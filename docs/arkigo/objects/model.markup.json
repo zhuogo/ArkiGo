@@ -80,25 +80,25 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
           "path": "skills/arkigo/assets/references.mjs",
           "symbol": "references、strings"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "fc9f0f235cebf7f0911a868d846ed7f36a76bac1232402f5fe94317bc250656e",
           "path": "skills/arkigo/assets/graph.js",
           "symbol": "graphCard"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ce643f998c67892872c4e6c8ff13e1e96f971ff3be01da046536d5cbf050cd90",
           "path": "skills/arkigo/assets/details.js",
           "symbol": "renderDetails、inlinePlain"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "17f74b59716192d0e39c67ccd51d45482f22d013f2e40e9e9f92ceae81878dd8",
           "path": "skills/arkigo/assets/inline.mjs",
           "symbol": "parseInline"

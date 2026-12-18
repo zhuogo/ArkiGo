@@ -1,27 +1,49 @@
 import { referenceIndex } from '../../assets/references.mjs';
-import { ownerId, summary, descendants, ancestry, openDecision } from '../lib/design.mjs';
+import { ownerId, descendants, ancestry } from '../lib/design.mjs';
 import { evidenceFor } from '../lib/evidence.mjs';
 import { getObject, readModel } from '../lib/read-model.mjs';
 import { projectPath } from '../lib/paths.mjs';
 import { assetFolder, objectMarkdown, prose } from '../lib/markdown.mjs';
 import { escapeArg, fieldCommand, fitContext } from '../lib/context-budget.mjs';
 
-export const positionals = [1, 1];
+import { knowledgeFor } from '../lib/knowledge.mjs';
+import { knowledgeLabels } from '../../assets/knowledge.mjs';
+import { fail } from '../lib/errors.mjs';
+import { taskContext } from '../lib/task-context.mjs';
+
+export const flags = { task: 1, under: 1 };
+export const alternative = 'task';
+export const positionals = [0, 1];
 export const budget = 24000;
 
 const brief = item => '- **' + prose(item.title) + '** (`' + item.id + '`)';
 const summarized = item => brief(item) + (item.summary ? ' · ' + prose(item.summary) : '');
 
 export default function context(options, [id]) {
-  const { locations, design, index, acceptance, rev } = readModel(options);
+  if ((id === undefined) === (options.task === undefined) || (id && options.under !== undefined)) {
+    fail('INVALID_ARGUMENT', 'Provide an id or --task with optional --under.');
+  }
+  const model = readModel(options);
+  const { locations, design, index, acceptance, rev } = model;
+  const states = knowledgeFor(model);
+  if (id === undefined) return taskContext(options, model, states, options['max-bytes'] ?? budget);
+  const inactive = item => states.get(item.id).state !== 'current';
+  const caution = item => {
+    const info = states.get(item.id);
+    return item.id + ' · ' + knowledgeLabels[info.state] + '，不作执行依据。' +
+      (info.replacedBy ? '请查 ' + info.replacedBy : '') + (info.conflicts ? '冲突对象 ' + info.conflicts.slice(0, 6).join('、') : '');
+  };
   const item = getObject(index, id);
+  if (inactive(item) && states.get(id).state !== 'open') {
+    return '# 开工材料 · ' + rev + '\n' + caution(item) + '\n查阅原文 query --id ' + id + '\n';
+  }
   const dir = projectPath(locations.root, locations.dir);
   const folder = assetFolder(locations.root, locations.assets);
   const target = descendants(index, id);
   const prelude = title => [
     '# 开工材料：' + title, '',
     '这是设计里「' + title + '」（`' + id + '`）及其相关内容，取自设计版本 `' + rev + '`。' +
-      '实现时以其中的规则和验收为准；标为未决的问题由用户决定，不要自行选择；这里没有列出的内容见末尾的省略清单。' +
+      '仅采用有效规则和验收；标为未决的问题由用户决定，不要自行选择；这里没有列出的内容见末尾的省略清单。' +
       '写完代码后用 `change` 回写实现情况和验收结果。',
   ].join('\n');
   const query = 'arkigo query --id ' + id;
@@ -32,7 +54,9 @@ export default function context(options, [id]) {
     ['未决问题', 'arkigo query --type decision'], ['实现情况与依据', query], ['省略清单', query],
   ];
   const row = (item, text, short = text) => ({ id: item.id, text, short });
-  const full = item => objectMarkdown(item, { folder });
+  const full = item => inactive(item) && states.get(item.id).state !== 'open'
+    ? caution(item) : objectMarkdown(item, { folder });
+  const describe = item => inactive(item) ? caution(item) : summarized(item);
   const parts = Array.from({ length: sections.length }, () => []);
   parts[1].push(row(item, ancestry(index, id).map(node => prose(node.title) + ' (`' + node.id + '`)').join(' → ')));
   const overview = {};
@@ -43,16 +67,25 @@ export default function context(options, [id]) {
     const { notes, ...system } = index.system;
     parts[1].push(row(system, full({ ...system, body: overview })));
   }
-  parts[2] = (index.children.get(id) ?? []).map(child => row(child, summarized(child), brief(child)));
+  parts[2] = (index.children.get(id) ?? []).map(child => row(child, describe(child), inactive(child) ? caution(child) : brief(child)));
   const seen = new Set();
   const add = (section, endpoint) => {
     const other = index.objects.get(ownerId(endpoint));
     const key = section + ':' + other.id;
     if (seen.has(key)) return;
     seen.add(key);
+    if (inactive(other) && states.get(other.id).state !== 'open') {
+      parts[section].push(row(other, caution(other)));
+      return;
+    }
     const text = section === 6 ? summarized(other) : full(other);
     parts[section].push(row(other, text, section === 6 ? brief(other) : section === 5 ? summarized(other) : text));
   };
+  const parents = new Set(ancestry(index, id).map(node => node.id));
+  for (const other of design.objects) {
+    if (other.id !== id && ['decision', 'rule'].includes(other.type) &&
+        (target.has(other.parent) || parents.has(other.parent))) add(other.type === 'decision' && states.get(other.id).state === 'open' ? 7 : 3, other.id);
+  }
   for (const relation of design.relations) {
     const { from, to, type } = relation;
     const a = ownerId(from), b = ownerId(to);
@@ -63,7 +96,7 @@ export default function context(options, [id]) {
     if (type === 'calls' && b === id && item.type === 'interface') add(5, to);
     if (type === 'depends_on' && a === id && b !== id) add(6, to);
     if (type === 'depends_on' && b === id && a !== id) add(6, from);
-    if (type === 'blocks' && b === id && openDecision(index.objects.get(a))) add(7, from);
+    if (type === 'blocks' && target.has(b)) add(states.get(a).state === 'open' ? 7 : 3, from);
   }
   const references = referenceIndex(design);
   for (const direction of [references.incoming, references.outgoing]) {
@@ -79,6 +112,7 @@ export default function context(options, [id]) {
   const cache = new Map();
   for (const id of relevant) {
     const target = index.objects.get(id);
+    if (inactive(target) && states.get(target.id).state !== 'open') continue;
     const evidence = evidenceFor(target, locations.root, cache);
     if (!target.implementation && !evidence.length && id !== item.id) continue;
     const state = target.type === 'acceptance' ? target.verification?.status ?? '未验证'

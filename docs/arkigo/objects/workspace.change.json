@@ -74,6 +74,10 @@
       {
         "text": "--object-base 校验受影响记录的版本，可用导出包 objectRevs。新建使用空基线，已有对象记录缺基线或发生变化退出 3，不阻止不相关对象的独立修改。",
         "type": "text"
+      },
+      {
+        "text": "learn 提议并在同一范围合并相同经验来源，返回 learned 中的实际 ID。confirm-lesson 记录用户确认，review 标时效，supersede 保留旧对象和取代关系。拒绝常见秘密和临时信息。",
+        "type": "text"
       }
     ],
     "sources": [
@@ -101,25 +105,25 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7041889e0b05f02dda565ee4b13792b9e1ad76ec191f3005c94a956931bd36e0",
           "path": "skills/arkigo/scripts/commands/change.mjs",
           "symbol": "change"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "3a274717ee91f7a35c6b5a549911cd3de9edfb7ab2ced8ba10163dd6c633fda3",
           "path": "skills/arkigo/scripts/lib/operations.mjs",
           "symbol": "applyOperations、setPath、remove、applyDecisions"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
           "path": "skills/arkigo/scripts/lib/store.mjs",
           "symbol": "packet、objectRevs"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
           "path": "skills/arkigo/scripts/lib/history.mjs",
           "symbol": "recordPath、publish"

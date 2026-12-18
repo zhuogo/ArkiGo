@@ -30,14 +30,14 @@
       }
     ],
     "verification": {
-      "checkedAt": "2026-12-16T03:57:56.817Z",
+      "checkedAt": "2026-12-18T14:17:38.792Z",
       "evidence": [
         {
           "kind": "file",
           "ref": "skills/arkigo/tests/core/workflow.test.mjs"
         }
       ],
-      "note": "独立安装副本与源目录运行文件和许可证一致，Node 20.19 空项目 init、change、query、render 与迁移往返通过。",
+      "note": "Node 22.22.1 下通过核心安装用例和临时目录独立安装。核对仓库、技能与安装副本的许可证一致，执行 npm ci、version、init、change、query --trace、render 和 verify 通过，版本为 2.3.0。",
       "status": "passed"
     }
   },

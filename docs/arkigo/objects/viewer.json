@@ -51,19 +51,19 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
-          "hash": "706141883cec7c1c8e091a99918f8372a27750c7f018f3915daf654d788be121",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "c26ddca9038829acc4aacb1ac59714acb70fbce69f9c8b73da847f4a52dc9561",
           "path": "skills/arkigo/scripts/page.mjs",
           "symbol": "buildPage, inertJson"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
-          "hash": "17689ffbfce8b00baec9678ae674079181357db212957e33be3372d1bb4e5fb2",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7aecdc5c2894ce9664eff90a080ac8f466616adfb7ecaec45884e0e8d077004b",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "drawNavigation, navigate, select"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "6778c5fa73455cf3c01ce18cc5b4caa869b5109d74daca97d9cea1be5e6c4469",
           "path": "skills/arkigo/assets/readings/map.js",
           "symbol": "地图读法的 render"

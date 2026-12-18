@@ -9,7 +9,7 @@
     "origin": "code",
     "body": {
       "kind": "cli",
-      "signature": "history [--show <文件名或结果rev>]"
+      "signature": "history [--id <ID>] [--show <文件名或结果rev>]"
     },
     "sources": [
       {
@@ -31,13 +31,13 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1430940b29d8688319ba2e46a91891e10d612818b85cdc2728903189892f79e8",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "f5d97008001087abd840a98051aebca132a488e1b49804bd8afd6a29912803ed",
           "path": "skills/arkigo/scripts/commands/history.mjs",
           "symbol": "history"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
           "path": "skills/arkigo/scripts/lib/history.mjs",
           "symbol": "historyFiles、readHistory"

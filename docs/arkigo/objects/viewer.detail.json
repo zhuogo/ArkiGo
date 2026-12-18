@@ -16,7 +16,8 @@
         "生成时启用编辑器才提供编辑器链接。",
         "详情标题区省略「已接受」标记。",
         "模块详情列相关验收、结果和跳转。验收详情标明待复验和历史记录，显示本地验收文件的缺失状态。",
-        "提供有向关系、正文双向引用和稳定 ID。规格列相关验收，模块补充边界、输入、输出和说明。"
+        "提供有向关系、正文双向引用和稳定 ID。规格列相关验收，模块补充边界、输入、输出和说明。",
+        "决定和经验显示适用范围，失效内容提示不作执行依据，可跳转后继和冲突项。"
       ],
       "purpose": "了解模块的作用和关联文件，并查看其他对象的结构化详情。",
       "route": "当前读法中的对象详情",
@@ -65,37 +66,37 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
-          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ce643f998c67892872c4e6c8ff13e1e96f971ff3be01da046536d5cbf050cd90",
           "path": "skills/arkigo/assets/details.js",
           "symbol": "renderDetails、appendModuleContent、evidenceRows"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
-          "hash": "17689ffbfce8b00baec9678ae674079181357db212957e33be3372d1bb4e5fb2",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7aecdc5c2894ce9664eff90a080ac8f466616adfb7ecaec45884e0e8d077004b",
           "path": "skills/arkigo/assets/app.js",
           "symbol": "paintDetail、enter"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "6bc8517e963e2ed996f25c2b0905d6c982dff675bfb8595f8d3578b8f4b0698c",
           "path": "skills/arkigo/assets/page.css",
           "symbol": "模块标题、文件列表和详情面板"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "586ce7bff8e080d08f0b79aa131992ff62988fc5b411e3a0d41c6df218187a65",
           "path": "skills/arkigo/assets/camera.js",
           "symbol": "focusWithoutMoving"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
           "path": "skills/arkigo/assets/acceptance.mjs",
           "symbol": "acceptanceIndex、descendants"
         },
         {
-          "checkedAt": "2026-12-16T11:36:42.629Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
           "path": "skills/arkigo/assets/references.mjs",
           "symbol": "references、referenceIndex"

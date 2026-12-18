@@ -1,0 +1,121 @@
+{
+  "format": "arkigo-change/1",
+  "at": "2026-12-18T14:17:38.792Z",
+  "by": "codex",
+  "reason": "核对 2.3.0 源码版本、knowledge-v1 能力与独立安装结果，保持 arkigo/2 格式",
+  "base": "067765407fcc",
+  "result": "2773bd94bdbc",
+  "changes": [
+    {
+      "op": "update",
+      "id": "practice.install-test",
+      "fields": [
+        "verification.checkedAt",
+        "verification.note"
+      ],
+      "before": {
+        "id": "practice.install-test",
+        "type": "acceptance",
+        "title": "独立安装与发布许可回归",
+        "summary": "两份许可证相同，安装副本携带许可证，版本与发布清单一致。",
+        "parent": "practice",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "given": [
+            "系统临时目录内的新技能和新项目"
+          ],
+          "then": [
+            "两份许可证相同，安装副本携带许可证，version 的输出与发布清单一致。",
+            "独立运行可建档、改设计、生成 HTML。"
+          ],
+          "when": "运行 core 安装用例，实际 install、npm ci、version、init、change 和 render"
+        },
+        "sources": [
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/tests/core/workflow.test.mjs",
+            "symbol": "12 arity, duplicate flags, all exit codes and installer behavior"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/install.mjs",
+            "symbol": "install"
+          }
+        ],
+        "verification": {
+          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "evidence": [
+            {
+              "kind": "file",
+              "ref": "skills/arkigo/tests/core/workflow.test.mjs"
+            }
+          ],
+          "note": "独立安装副本与源目录运行文件和许可证一致，Node 20.19 空项目 init、change、query、render 与迁移往返通过。",
+          "status": "passed"
+        }
+      }
+    },
+    {
+      "op": "update",
+      "id": "practice.version",
+      "fields": [
+        "implementation.evidence",
+        "implementation.note"
+      ],
+      "before": {
+        "id": "practice.version",
+        "type": "interface",
+        "title": "version 检查运行准备",
+        "summary": "报告技能与 Node 版本、兼容的设计 formats、Ajv 状态和命令清单。",
+        "parent": "practice",
+        "status": "accepted",
+        "origin": "code",
+        "body": {
+          "kind": "cli",
+          "signature": "version"
+        },
+        "notes": [
+          {
+            "text": "features 包含 knowledge-v1 时支持任务上下文、追溯及经验操作。仅凭 2.x 版本号不能判断。",
+            "type": "text"
+          }
+        ],
+        "sources": [
+          {
+            "kind": "doc",
+            "ref": "ArkiGo 2.0 升级总纲",
+            "symbol": "第 2、7 节"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/scripts/commands/version.mjs",
+            "symbol": "version"
+          },
+          {
+            "kind": "file",
+            "ref": "skills/arkigo/package.json",
+            "symbol": "version、engines、dependencies"
+          }
+        ],
+        "implementation": {
+          "evidence": [
+            {
+              "checkedAt": "2026-12-18T13:55:03.267Z",
+              "hash": "24fa688699df8d04e2c1e59a33c4337395a50f4801c0b970057b241a782f9dc6",
+              "path": "skills/arkigo/scripts/commands/version.mjs",
+              "symbol": "version"
+            },
+            {
+              "checkedAt": "2026-12-18T13:55:03.267Z",
+              "hash": "fcec1f489a5a1e37ef56e77870c49582d084447b85d3bc4edafcae82e7ba9bda",
+              "path": "skills/arkigo/package.json",
+              "symbol": "version、engines、dependencies"
+            }
+          ],
+          "status": "implemented"
+        }
+      }
+    }
+  ]
+}

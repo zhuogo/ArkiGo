@@ -61,7 +61,8 @@ export default async function change(options) {
     if (expected && Array.isArray(operations)) guard(operations.map(op =>
       op?.id ?? op?.object?.id ?? (typeof op?.relation?.from === 'string' && ownerId(op.relation.from))));
     const now = new Date().toISOString();
-    const operationOptions = { root: locations.root, now, by };
+    const learned = [];
+    const operationOptions = { root: locations.root, now, by, reason: options.reason, learned };
     let candidate, applied, decisions;
     if (options['from-decisions']) {
       const stale = operations.base !== base;
@@ -103,6 +104,6 @@ export default async function change(options) {
       ...(warningPage.omitted && { warningNextOffset: warningPage.nextOffset, warningsOmitted: true }),
       ...(removed.objects.length && { removed }),
       ...(options['dry-run'] && { dryRun: true }),
-      ...(decisions && { decisions }) };
+      ...(learned.length && { learned }), ...(decisions && { decisions }) };
   });
 }

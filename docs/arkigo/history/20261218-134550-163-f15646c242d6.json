@@ -1,0 +1,66 @@
+{
+  "format": "arkigo-change/1",
+  "at": "2026-12-18T13:45:50.163Z",
+  "by": "codex",
+  "reason": "记录用户要求的五项本地知识能力和跨工作区交接验收",
+  "base": "92b4e32afa5d",
+  "result": "f15646c242d6",
+  "changes": [
+    {
+      "op": "add",
+      "id": "reading.handoff"
+    },
+    {
+      "op": "add",
+      "id": "reading.knowledge"
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.handoff",
+        "to": "reading.knowledge",
+        "type": "verifies"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.knowledge",
+        "to": "practice",
+        "type": "depends_on"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.knowledge",
+        "to": "reading.context",
+        "type": "depends_on"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.knowledge",
+        "to": "reading.query",
+        "type": "depends_on"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.knowledge",
+        "to": "viewer.detail",
+        "type": "depends_on"
+      }
+    },
+    {
+      "op": "link",
+      "relation": {
+        "from": "reading.knowledge",
+        "to": "workspace.change",
+        "type": "depends_on"
+      }
+    }
+  ]
+}

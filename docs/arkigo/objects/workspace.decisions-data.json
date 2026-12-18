@@ -54,14 +54,14 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "1efc4c59844ae3df9b0b6cc7b2ca91976661506bb5711e1647b488d15d268110",
           "path": "skills/arkigo/schemas/decisions-v1.schema.json",
           "symbol": "旧版决定文件格式"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1912b3c56b1133a9a1176da5753e8657b9bd19538838717cd6d222479cf837e5",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "3a274717ee91f7a35c6b5a549911cd3de9edfb7ab2ced8ba10163dd6c633fda3",
           "path": "skills/arkigo/scripts/lib/operations.mjs",
           "symbol": "applyDecisions"
         }

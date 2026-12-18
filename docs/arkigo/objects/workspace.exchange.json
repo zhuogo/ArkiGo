@@ -36,38 +36,38 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
           "path": "skills/arkigo/scripts/lib/store.mjs",
           "symbol": "packet、objectRevs"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "5b419ce870e2032cce1335f6b3fba61186e35ad2e9a162dfed605842c4096427",
           "path": "skills/arkigo/scripts/lib/exchange.mjs",
           "symbol": "readPacket、merge"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "aab42ea68d81c2a89d99c7ead67d3ef96adf1531b08c1bff3e7667c7703bef27",
           "path": "skills/arkigo/scripts/commands/migrate.mjs",
           "symbol": "migrate"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f4b4cb9a400c3e4a418c3a44b10c61c63e5177797e6cea5d93392cf9cfbf3868",
           "path": "skills/arkigo/scripts/commands/import.mjs",
           "symbol": "importCommand"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "0375a89137c411363d83f5a99cd5a16e3b4518bc821055a86d9bd4c5e3dc9e28",
           "path": "skills/arkigo/scripts/commands/export.mjs",
           "symbol": "exportCommand"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b1c492fddc84e8b94961020daae374047241180d4610dd42005fe59a6affe0e7",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "24fa688699df8d04e2c1e59a33c4337395a50f4801c0b970057b241a782f9dc6",
           "path": "skills/arkigo/scripts/commands/version.mjs",
           "symbol": "version"
         }

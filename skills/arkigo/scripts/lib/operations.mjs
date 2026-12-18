@@ -1,3 +1,5 @@
+import { checkCapture, learn, review, confirmLesson, supersede } from './knowledge.mjs';
+import { lessonOf } from '../../assets/knowledge.mjs';
 import { fail, CliError } from './errors.mjs';
 import { acceptanceIndex } from '../../assets/acceptance.mjs';
 import { compare, ordered, indexDesign, descendants, ownerId, implementable, relationKey } from './design.mjs';
@@ -23,6 +25,8 @@ function stamp(row, root, now) {
 }
 
 const shapes = {
+  learn: ['id', 'title', 'parent', 'when', 'cause', 'action', 'verify', 'sources', 'origin'],
+  'confirm-lesson': ['id', 'source'], review: ['id', 'state', 'reason'], supersede: ['id', 'previous'],
   add: ['object'], update: ['id', 'set'], remove: ['id', 'cascade'], move: ['id', 'parent'],
   link: ['relation'], unlink: ['relation'], accept: ['id'], retire: ['id'],
   decide: ['id', 'chosen', 'rationale', 'by'], implement: ['id', 'status', 'note', 'evidence'],
@@ -113,10 +117,18 @@ function modifyImplementation(item, op, root, now) {
   item.implementation = { status: op.status, ...(op.note !== undefined && { note: op.note }), evidence };
 }
 
-function apply(design, op, { root, now, by }) {
+function apply(design, op, { root, now, by, learned, reason }) {
   if (!record(op) || !Object.hasOwn(shapes, op.op) || Object.keys(op).some(key =>
     key !== 'op' && !shapes[op.op].includes(key))) invalid('Unknown operation or unexpected field.');
+  if (['learn', 'confirm-lesson', 'review', 'decide', 'supersede'].includes(op.op) ||
+      ['decision', 'rule'].includes(op.object?.type)) checkCapture([op, reason, by]);
+  if (op.op === 'learn') {
+    const id = learn(design, op);
+    learned?.push({ requested: op.id, id });
+    return;
+  }
   if (op.op === 'add') {
+    if (op.object && lessonOf(op.object)) invalid('Use learn to propose lessons.');
     if (!record(op.object) || op.object.implementation !== undefined || op.object.verification !== undefined) {
       invalid('Add expects an object. Use implement and verify to set results.');
     }
@@ -139,10 +151,18 @@ function apply(design, op, { root, now, by }) {
   if (!text(op.id) || !idPattern.test(op.id)) invalid('Expected an object id.');
   const item = design.objects.find(row => row.id === op.id);
   if (!item) fail('OBJECT_NOT_FOUND', 'Object does not exist.', 1, { id: op.id });
+  if (lessonOf(item) && ['accept', 'move', 'update'].includes(op.op)) {
+    invalid('Use confirm-lesson or propose a replacement.');
+  }
+  if (op.op === 'update' && ['rule', 'decision'].includes(item.type)) checkCapture([op, reason, by]);
   switch (op.op) {
+    case 'confirm-lesson': return confirmLesson(item, op.source);
+    case 'review': return review(item, op);
+    case 'supersede': return supersede(design, item, op.previous);
     case 'update':
       if (!record(op.set)) invalid('Update expects a set object.');
       for (const [path, value] of Object.entries(op.set)) setPath(item, path, value);
+      if (lessonOf(item)) invalid('Use learn to propose lessons.');
       break;
     case 'remove':
       if (op.cascade !== undefined && typeof op.cascade !== 'boolean') invalid('Cascade must be a boolean.');

@@ -47,31 +47,31 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "3f611ef28eaac1cd2b8e0e4f36c14b2a070bbbcf436cdae63cbe49f52ad3520c",
           "path": "skills/arkigo/scripts/lib/io.mjs",
           "symbol": "withLock、writeBatch、writeAtomic"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7041889e0b05f02dda565ee4b13792b9e1ad76ec191f3005c94a956931bd36e0",
           "path": "skills/arkigo/scripts/commands/change.mjs",
           "symbol": "change"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
           "path": "skills/arkigo/scripts/lib/render-page.mjs",
           "symbol": "renderPage、regeneratePage、previousEditor"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
           "path": "skills/arkigo/scripts/lib/store.mjs",
           "symbol": "records、readStore、storeEntries"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
           "path": "skills/arkigo/scripts/lib/history.mjs",
           "symbol": "recordPath、publish"

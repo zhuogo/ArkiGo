@@ -46,43 +46,43 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "2e509965ebc6522bcc61878c19592fe5f1a983dfeff635d49be1f63842e02139",
           "path": "skills/arkigo/scripts/commands/init.mjs",
           "symbol": "init、rules、updateRules"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7041889e0b05f02dda565ee4b13792b9e1ad76ec191f3005c94a956931bd36e0",
           "path": "skills/arkigo/scripts/commands/change.mjs",
           "symbol": "change"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "65c3a906528f7f4226e8d076af4005b0aff88471ed9a8e1a2053f0b3ba3f685a",
           "path": "skills/arkigo/scripts/commands/layout.mjs",
           "symbol": "layout"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
           "path": "skills/arkigo/scripts/lib/render-page.mjs",
           "symbol": "renderPage、regeneratePage、previousEditor"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "aab42ea68d81c2a89d99c7ead67d3ef96adf1531b08c1bff3e7667c7703bef27",
           "path": "skills/arkigo/scripts/commands/migrate.mjs",
           "symbol": "migrate"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f4b4cb9a400c3e4a418c3a44b10c61c63e5177797e6cea5d93392cf9cfbf3868",
           "path": "skills/arkigo/scripts/commands/import.mjs",
           "symbol": "importCommand"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
           "path": "skills/arkigo/scripts/lib/history.mjs",
           "symbol": "recordPath、publish"

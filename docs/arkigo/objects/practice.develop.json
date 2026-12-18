@@ -76,14 +76,14 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "8f07b7aeded191531bdceddec46e45249c622a02fa42d8f5a1a7a3b88980d49b",
           "path": "skills/arkigo/references/loop.md",
           "symbol": "写代码之前、写完代码之后、用户确认之后"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "7b087ccaf336d0cfe1c2b41c69c495215c265f53bc7d5157efb2063661e93c14",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "5a030a89a55d49a3263a86b57212c2b4a078d1f10ccbbc0a4230cab9c1295801",
           "path": "skills/arkigo/SKILL.md",
           "symbol": "分工、先看这次是哪种情况"
         }

@@ -66,13 +66,13 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "5f762c79a5dc4ff805f458a9022211a04662291e9c95179d0979b8a4fdc8a796",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "01d35ce7108ff1faaefb90fc323621f7f6a253dd1b02b5a4efbc85a0a1215721",
           "path": "skills/arkigo/scripts/lib/validate.mjs",
           "symbol": "validateDesign、schemaIssues、flowIssues、pathIssues"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
           "path": "skills/arkigo/schemas/design-v2.schema.json",
           "symbol": "顶层、definitions.object 和各类型 body"

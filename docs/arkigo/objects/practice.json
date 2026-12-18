@@ -55,20 +55,20 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "7b087ccaf336d0cfe1c2b41c69c495215c265f53bc7d5157efb2063661e93c14",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "5a030a89a55d49a3263a86b57212c2b4a078d1f10ccbbc0a4230cab9c1295801",
           "path": "skills/arkigo/SKILL.md",
           "symbol": "分工、先看这次是哪种情况"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "4d57a177f45ffe65f16550b1b049e3836b8eb4853f54d8c5d7193ab67a1edf8d",
           "path": "skills/arkigo/scripts/commands/install.mjs",
           "symbol": "install"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b1c492fddc84e8b94961020daae374047241180d4610dd42005fe59a6affe0e7",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "24fa688699df8d04e2c1e59a33c4337395a50f4801c0b970057b241a782f9dc6",
           "path": "skills/arkigo/scripts/commands/version.mjs",
           "symbol": "version"
         }

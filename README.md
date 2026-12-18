@@ -21,6 +21,8 @@ npx skills add zhuogo/ArkiGo --skill arkigo -g
 
 使用 Node.js 20.19 或更高版本。安装时选择你的 AI 编程助手，例如 Codex 或 Claude Code。全局安装后，各项目都可以调用 ArkiGo。[手动安装](skills/arkigo/README.md#手动安装)
 
+从源码版 2.3.0 起，ArkiGo 支持按任务查找设计、追溯决定和记录经验，设计格式仍为 `arkigo/2`。在技能目录运行 `node scripts/arkigo.mjs version`，确认 `features` 包含 `knowledge-v1` 后即可使用。
+
 <a href="https://github.com/zhuogo/ArkiGo/releases/latest/download/index.html">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/arkigo-map-dark.jpg">
@@ -48,7 +50,8 @@ npx skills add zhuogo/ArkiGo --skill arkigo -g
 
 | 时机 | ArkiGo 提供什么 |
 | --- | --- |
-| 开工前 | `context` 读取这次要用的设计、规则、接口和验收。 |
+| 开工前 | `context --task "调整退款审核"` 找到决定、经验与验收，用 `query --trace <id>` 看来源和依赖。 |
+| 交接 | 用 [learn 和 confirm-lesson](skills/arkigo/references/format.md#经验与决策) 分开提议和确认，`history --id <id>` 追查改动。 |
 | 做完后 | `change` 记录代码位置、实际验收结果和你确认的决定。 |
 | 验收标准变动后 | 原结果标为待复验，保留历史。按新标准重测后回写结果。 |
 | 代码变动后 | `verify` 检查实现依据、来源和验收文件，提示哪些验收需要重跑。 |

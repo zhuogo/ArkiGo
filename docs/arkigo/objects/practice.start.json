@@ -82,20 +82,20 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "222a003061b6969a02e921b2d241a88fc227ea59f420a76222c418aa88d2e191",
           "path": "skills/arkigo/references/new-design.md",
           "symbol": "先分清哪些是用户说的、步骤"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "34c2137b35841cc8cb43b7ec50a3a226aefdb3b519f9b1cd92422ca3bfc93acc",
           "path": "skills/arkigo/references/existing-system.md",
           "symbol": "三种信息分开记、步骤"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "2e509965ebc6522bcc61878c19592fe5f1a983dfeff635d49be1f63842e02139",
           "path": "skills/arkigo/scripts/commands/init.mjs",
           "symbol": "rules、updateRules"
         }

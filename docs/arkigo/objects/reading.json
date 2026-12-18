@@ -53,19 +53,19 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "ac0791c5bd5ac6c9fa5aac88f00980ba5358e0784b8560635d1e2fc6958cb83f",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ff455b772efd58a7c137aafa28090800bb2c893c13ca6855208b96bd73d66a75",
           "path": "skills/arkigo/scripts/commands/query.mjs",
           "symbol": "query"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "877888937de57287d85b876648e4d1470916ab7c97259ae439f933ff85bfb803",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "30d77cae6f78bc3fb2d206d8fd57b44e32cc66cc824cdf73d3a66422f779c14f",
           "path": "skills/arkigo/scripts/commands/context.mjs",
           "symbol": "context"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
           "path": "skills/arkigo/scripts/lib/evidence.mjs",
           "symbol": "designEvidence"

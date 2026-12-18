@@ -45,13 +45,13 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "706141883cec7c1c8e091a99918f8372a27750c7f018f3915daf654d788be121",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "c26ddca9038829acc4aacb1ac59714acb70fbce69f9c8b73da847f4a52dc9561",
           "path": "skills/arkigo/scripts/page.mjs",
           "symbol": "buildPage, inertJson"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "af2632a8b346eef01c721df87283befeeef31281c3fc11d9ee5a281836d07794",
           "path": "skills/arkigo/scripts/lib/render-page.mjs",
           "symbol": "renderPage, regeneratePage"

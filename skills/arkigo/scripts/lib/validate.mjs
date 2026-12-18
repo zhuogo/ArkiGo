@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { validateKnowledge } from './knowledge.mjs';
 import { pointer, fail, CliError } from './errors.mjs';
 import { readStore } from './store.mjs';
 import { readJson } from './io.mjs';
@@ -193,6 +194,7 @@ export function validateDesign(design, locations) {
       }
     }
   }
+  validateKnowledge(design, objects, issue);
   return errors;
 }
 

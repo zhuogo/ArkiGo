@@ -336,3 +336,43 @@
 - 修改验收 `given`、`when`、`then`，调整验证目标或关系条件，更改直接验证的规格正文、规则条件、约束、例外或系统成功标准，都会触发待复验。首尾空白、展示标题、摘要和排列顺序不触发。门槛和用例应写进结构化正文。一次修改里先改标准，再记录复验结果，顺序反过来会使刚写的结果待复验。
 - 验收证据与 `sources` 同格式。`kind: "file"` 使用项目相对路径，文件缺失会提醒。文档说明、对话和 URL 不检查本地文件。
 - `confirm-evidence` 用在依据文件变了、你重新读过代码并确认它仍然做到这个对象描述的事之后。
+
+## 经验与决策
+
+沿用 `arkigo/2`。适用范围取 `parent` 指向的对象及其子树。跨范围约束另用 `governed_by` 或 `blocks`。每条决定保留 `question`、备选、`origin` 和 `sources`，用户选定后用 `decide` 写入 `chosen`、`rationale`、`by`，命令记录时间。结论改变时用新 ID，明确取代关系。
+
+以下示例各自作为一次 `change --ops -` 的输入，假设模块 order 已存在。
+
+```json
+[
+  {"op":"learn","id":"order.edge","parent":"order","title":"退款边界测试","origin":"ai",
+   "cause":"等号容易写错","when":"调整退款门槛","action":"同时覆盖门槛和超过门槛的金额",
+   "verify":"运行退款测试，核对两个分支各命中一次","sources":[{"kind":"file","ref":"tests/refund.js"}]}
+]
+```
+
+经验保存为提议中的 rule。条件、原因和动作映射到 `body.when/rationale/constraint`，验证写入标题为「经验 · 验证方法」的 text 说明块。相同范围、条件、动作、原因和验证会合并去重来源，比较会规整空白、大小写和全半角。输出 `learned[].id` 为实际 ID。重复写入无变化时不产生历史。同 ID 内容不同则拒绝，换新 ID 提议并复核。请先清理临时信息和敏感值，CLI 对常见临时目录、端口、会话标识和密钥格式整批拒绝，无法识别所有秘密。
+
+```json
+[{"op":"confirm-lesson","id":"order.edge","source":{"kind":"conversation","ref":"产品负责人确认退款边界测试适用于订单模块"}}]
+```
+
+只有用户确认后才执行这一步。经验保留原 origin，增加确认出处。通用 accept 或 update 不能批准经验。
+
+```json
+[{"op":"review","id":"order.edge","state":"pending","reason":"退款渠道的金额精度待核实"}]
+```
+
+`pending`、`stale` 各自写入「时效 · 待核实」「时效 · 过时」警示块。复核后用 `current` 移除标识，在 change 的 reason 中记录依据。文件缺失、代码依据变化、提议、冲突或已作废状态仍会独立生效。来源文件检查存在性，只有实现依据有哈希，外部文档时效需人工复查。
+
+```json
+[{"op":"supersede","id":"order.new","previous":"order.old"}]
+```
+
+两个对象须同类型且已接受，新决定须有结论。旧对象变为 retired，保留正文、验收和历史，新增从新到旧的 relates 关系，标签「取代」。同一旧对象只能有一个后继，禁止环。用标签「冲突」的 relates 标出其他矛盾。相同范围同一问题而选中答案不同也会提示冲突。解决后更新取代关系或移除已核实的冲突边。
+
+**同步与回退**
+
+新能力不改变项目或交换包格式。保留 objects、来源、notes、关系的 label 和方向、实现哈希、验收结果、历史目录及 Git 提交。升级前记录 Git 基线和 export json 的 rev、objectRevs。旧运行时可以读原始字段，无法判定所有时效，回退时停用按任务开工，在独立 Git 检出恢复匹配的代码与设计基线，保留新版分支的历史和验收，执行 check、verify 并重新 render。交换包不包含历史文件。
+
+DraftGo CLI 维护时用 scripts/vendor-arkigo.js 同步 scripts、assets、schemas、references、Skill 和包清单，核对 ajv。src/arkigo.js 的 2.x 探测还须检查 features 含 knowledge-v1，分别验证独立 Skill 优先和随包回退。同步更新 projectAgents 指引与命令帮助。用同一含经验和取代关系的项目对比两端 export json、对象版本与导入往返，再查过时过滤、冲突、预算、历史、验收和离线详情。远端合并另跑 check-design-contract.js，确认关系归属、并发冲突和旧结果待复验。

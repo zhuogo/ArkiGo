@@ -1,6 +1,6 @@
 ---
 name: arkigo
-description: 给项目建立并维护唯一的一份活的设计。需求、模块、流程、规则、数据、接口、界面、验收、待定问题和实现进度都写在 docs/arkigo/ 里，人通过生成的离线路线图阅读，AI 通过命令取材料和回写。用于：把想法或需求整理成设计，把已有项目或已有文档整理成设计，讨论和修改设计，写代码前取开工材料，写完代码后回写实现情况和验收结果，记录用户通过对话给出的决定，检查设计和代码是否还对得上。项目里已有 docs/arkigo/ 时，改代码前后都应使用。
+description: 给项目建立并维护唯一的一份活的设计。需求、模块、流程、规则、数据、接口、界面、验收、待定问题和实现进度都写在 docs/arkigo/ 里，人通过生成的离线路线图阅读，AI 通过命令取材料和回写。用于：把想法或需求整理成设计，把已有项目或已有文档整理成设计，讨论和修改设计，写代码前取开工材料，写完代码后回写实现情况和验收结果，从任务描述找决定、规范与经验，提炼纠错和验收教训，记录用户通过对话给出的决定，检查设计和代码是否还对得上。项目里已有 docs/arkigo/ 时，改代码前后都应使用。
 ---
 
 # ArkiGo
@@ -54,10 +54,25 @@ arkigo query                          # 项目概况：各类型数量、两层�
 arkigo query --search "退款"           # 全文搜索，结果带对象 id 和命中位置
 arkigo query --id order.refund        # 一个对象的完整内容、它的关系、直接下级
 arkigo query --type rule --under order --status proposed
+arkigo context --task "调整已发货订单的退款审核" --under order
+arkigo query --trace order.refund --depth 3
+arkigo query --type lesson --state current
+arkigo history --id order.refund
 arkigo context order.refund           # 写这部分代码前的开工材料
 ```
 
 分页读取命令默认一次最多返回 20 项、12,000 字节。输出里 `nextOffset` 不为 `null` 或 `omitted` 为 `true` 时，后面还有内容：用 `--offset` 接着取，或者缩小范围。没有返回的内容不等于不存在。
+
+## 把判断留给下一次开发
+
+首次接手先查 `version` 的 `features` 是否包含 `knowledge-v1`。从一句原始需求运行 `context --task`，用 `query --trace` 补看关联和来源，用对象 ID 核实范围与遗漏。冲突、待核实、过时、已取代、提议和未决内容都不能作为指令。阻塞时问用户。
+
+- 讨论结束时，记下用户决定、备选、原因、适用上级、出处和决定者。改口时新增决定并用 `supersede` 保留旧决定，勿覆盖旧理由。
+- 开发完成时，把跨任务仍适用的约束提炼为经验。纠错后记根因与触发条件，验收后记下次动作、可复验步骤及预期。实际结果仍用 `verify` 单独登记。
+- 先检索相关经验。去掉日志、会话标识、个人信息、凭据和一次性路径。没有可复用的结论就跳过。用 `change` 的 `learn` 提议或补来源，检查返回的真实 ID。用户明确同意后另用 `confirm-lesson`，保留原始来源。
+- 文件或前提变化，用 `review` 标出待核实或过时，复查后再恢复。最后重新取同一任务，核对下一位接手者能找到有效内容。
+
+操作示例见[经验与决策](references/format.md#经验与决策)，范围、预算与追溯见[命令](references/commands.md#任务和追溯)。
 
 ## 写：一次 `change` 是一件说得清的事
 
@@ -89,7 +104,7 @@ arkigo change --reason "按用户要求增加退款审核" --by codex --ops ops.
 | 你从代码里读到的现有行为 | `code`，带 `sources` | `accepted` |
 | 你提出的新内容、对意图的推测、改进建议 | `ai` | `proposed` |
 
-只把真正需要用户在对话里确认的内容标成 `proposed`。已经在运行的代码和已经写明的文档是既成事实，如实记录即可；你对它们的理解没有把握时，不要用 `proposed` 表达没把握，而是在 `notes` 里写明哪里没核实，或把疑问写成待定项。
+只把真正需要用户在对话里确认的内容标成 `proposed`。已经在运行的代码和已经写明的文档是既成事实，如实记录即可；你对它们的理解没有把握时，不要用 `proposed` 表达没把握，而是用 `review` 标为 `pending` 并写明原因，或把疑问写成待定项。
 
 **代码做到哪了：`implementation`。** 取值 `planned`、`partial`、`implemented`，没有这个字段表示没核对过。写 `implemented` 的前提是你读过代码，确认它做到了这个对象描述的事，并给出代码位置；找到一个同名文件不算。它不代表测试通过，也不代表已经上线。
 

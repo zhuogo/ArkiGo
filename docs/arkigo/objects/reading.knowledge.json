@@ -1,0 +1,128 @@
+{
+  "object": {
+    "id": "reading.knowledge",
+    "type": "spec",
+    "title": "项目知识与任务交接",
+    "summary": "从一句开发需求追到适用决定、规范、经验、依赖、代码和验收，保留出处与历史。",
+    "parent": "reading",
+    "status": "accepted",
+    "origin": "user",
+    "body": {
+      "constraints": [
+        "复用项目设计、CLI 和离线页面，工作区指引可发现，保留历史和验收。",
+        "本地 Git，无模型绑定、常驻服务或 MCP。DraftGo 只读检查。"
+      ],
+      "goals": [
+        "长期决定可查原因、范围、来源、取代关系及历史。",
+        "讨论、开发、纠错和验收后提炼原因、条件、动作、验证，增量合并去重，提议与确认分离，排除临时信息及秘密。",
+        "项目内按类型双向多跳追溯，防环去重。",
+        "从任务描述按相关性、适用范围和预算取开工材料，提示遗漏和不确定性。",
+        "区分用户、文档、代码、AI 推断。待核实、过时、冲突、被取代的内容不能作指令。"
+      ]
+    },
+    "sources": [
+      {
+        "kind": "conversation",
+        "ref": "2026-12-18 用户要求五项 P0 在本地 Git 项目中闭环，支持全新工作区交接和离线阅读。"
+      }
+    ],
+    "implementation": {
+      "evidence": [
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "11af6d2c666e7340d4faf11d768de3b8908d0c3d4f7e43060042ec98741638b9",
+          "path": "skills/arkigo/assets/knowledge.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ce643f998c67892872c4e6c8ff13e1e96f971ff3be01da046536d5cbf050cd90",
+          "path": "skills/arkigo/assets/details.js"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "a2f5af49c1518c2d16199a4136e1e2f2df9fc3508a988cdbf39ee7a340e480fc",
+          "path": "skills/arkigo/scripts/lib/knowledge.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "1642aeadffd5d3c1a8003c5a5ca00b3215972e420a9b705e1a6ec86771135b0c",
+          "path": "skills/arkigo/scripts/lib/task-context.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "a149b161e8b779ca6ed4251d3b826aee8f8cd290b506dfbae4b0bbd9b4d20aa5",
+          "path": "skills/arkigo/scripts/lib/trace.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "3a274717ee91f7a35c6b5a549911cd3de9edfb7ab2ced8ba10163dd6c633fda3",
+          "path": "skills/arkigo/scripts/lib/operations.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "30d77cae6f78bc3fb2d206d8fd57b44e32cc66cc824cdf73d3a66422f779c14f",
+          "path": "skills/arkigo/scripts/commands/context.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ff455b772efd58a7c137aafa28090800bb2c893c13ca6855208b96bd73d66a75",
+          "path": "skills/arkigo/scripts/commands/query.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "f5d97008001087abd840a98051aebca132a488e1b49804bd8afd6a29912803ed",
+          "path": "skills/arkigo/scripts/commands/history.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "2e509965ebc6522bcc61878c19592fe5f1a983dfeff635d49be1f63842e02139",
+          "path": "skills/arkigo/scripts/commands/init.mjs"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "5a030a89a55d49a3263a86b57212c2b4a078d1f10ccbbc0a4230cab9c1295801",
+          "path": "skills/arkigo/SKILL.md"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "59cb7d5d98947738a467e9682d21ed4cbfc4cc74121abb97da9423c506a4afeb",
+          "path": "skills/arkigo/references/format.md"
+        },
+        {
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "c2d1a431d1665566f85903e775bbd34512e599f050290def0f8335086efd0683",
+          "path": "skills/arkigo/references/commands.md"
+        }
+      ],
+      "note": "沿用 arkigo/2 的 decision、rule、notes、sources 与 relates。经验的原因、条件、动作与验证分别有字段。沿用 change 事务、版本、历史和验收。回退与 DraftGo 同步检查见 references/format.md。",
+      "status": "implemented"
+    }
+  },
+  "relations": [
+    {
+      "from": "reading.knowledge",
+      "to": "practice",
+      "type": "depends_on"
+    },
+    {
+      "from": "reading.knowledge",
+      "to": "reading.context",
+      "type": "depends_on"
+    },
+    {
+      "from": "reading.knowledge",
+      "to": "reading.query",
+      "type": "depends_on"
+    },
+    {
+      "from": "reading.knowledge",
+      "to": "viewer.detail",
+      "type": "depends_on"
+    },
+    {
+      "from": "reading.knowledge",
+      "to": "workspace.change",
+      "type": "depends_on"
+    }
+  ]
+}

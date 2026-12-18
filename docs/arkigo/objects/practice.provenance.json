@@ -37,13 +37,13 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "7b087ccaf336d0cfe1c2b41c69c495215c265f53bc7d5157efb2063661e93c14",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "5a030a89a55d49a3263a86b57212c2b4a078d1f10ccbbc0a4230cab9c1295801",
           "path": "skills/arkigo/SKILL.md",
           "symbol": "分工、先看这次是哪种情况、没定的事交给用户"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "34c2137b35841cc8cb43b7ec50a3a226aefdb3b519f9b1cd92422ca3bfc93acc",
           "path": "skills/arkigo/references/existing-system.md",
           "symbol": "三种信息分开记、步骤"

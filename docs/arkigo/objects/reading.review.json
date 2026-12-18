@@ -95,20 +95,20 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "65cdc053088456dc305faf7041ad2175612c42027d7c8d74972ec2cfeaba62e9",
           "path": "skills/arkigo/scripts/lib/evidence.mjs",
           "symbol": "designEvidence、gitChanges、implementationState"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "877888937de57287d85b876648e4d1470916ab7c97259ae439f933ff85bfb803",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "30d77cae6f78bc3fb2d206d8fd57b44e32cc66cc824cdf73d3a66422f779c14f",
           "path": "skills/arkigo/scripts/commands/context.mjs",
           "symbol": "context"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "10238c51bef26c24817dea916bd124e2ba59edf0a53ef41ce672d8ce6532d0f1",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "8f07b7aeded191531bdceddec46e45249c622a02fa42d8f5a1a7a3b88980d49b",
           "path": "skills/arkigo/references/loop.md",
           "symbol": "代码变了之后"
         }

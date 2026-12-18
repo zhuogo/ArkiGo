@@ -349,6 +349,18 @@ function renderDetails(ctx, address, close) {
     appendChildren(content, object, ctx);
     appendEvidence(content, object, ctx);
   }
+  if (object.type !== 'step') {
+    const info = ctx.knowledge.get(object.id);
+    const state = knowledgeLabels[info.state];
+    if (info.state !== 'current' || lessonOf(object) || object.type === 'decision') {
+      const line = make('p', 'muted', (lessonOf(object) ? '经验 · ' : '') + state +
+        (info.state === 'current' ? '' : ' · 不作执行依据'));
+      if (object.parent) line.append(' · 适用范围 ', objectLink(ctx, object.parent));
+      if (info.replacedBy) line.append(' · 后续决定 ', objectLink(ctx, info.replacedBy));
+      for (const other of info.conflicts ?? []) line.append(' · 与之冲突 ', objectLink(ctx, other));
+      content.prepend(line);
+    }
+  }
   const aggregate = ['module', 'spec'].includes(object.type);
   if (aggregate) appendChecks(content, object, ctx);
   const related = ctx.design.relations.filter(({ from, to, type }) =>

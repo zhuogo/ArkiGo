@@ -3,13 +3,13 @@
     "id": "reading.context",
     "type": "interface",
     "title": "context 取开工材料",
-    "summary": "限定 Markdown 字节数，给 AI 目标、规则、验收、相关数据和代码位置。",
+    "summary": "按对象或任务提供适用决定、规则、经验、依赖与验收，提示时效、冲突和预算遗漏。",
     "parent": "reading",
     "status": "accepted",
     "origin": "code",
     "body": {
       "kind": "cli",
-      "signature": "context <ID> [--max-bytes <字节数>]"
+      "signature": "context (<ID> | --task <需求> [--under <ID>]) [--max-bytes <字节数>]"
     },
     "notes": [
       {
@@ -70,6 +70,10 @@
         "text": "# 开工材料：{对象标题}\n\n这是设计里「{对象标题}」（`{对象id}`）及其相关内容，取自设计版本 `{rev}`。实现时以其中的规则和验收为准；标为未决的问题由用户决定，不要自行选择；这里没有列出的内容见末尾的省略清单。写完代码后用 `change` 回写实现情况和验收结果。",
         "title": "交给 AI 的开头",
         "type": "code"
+      },
+      {
+        "text": "任务按中英文词匹配，选最多六个主要命中，沿关联和归属补充材料，给出来源。范围不确定或没有匹配时提示核对。两种模式均排除失效指令。",
+        "type": "text"
       }
     ],
     "sources": [
@@ -97,31 +101,31 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "877888937de57287d85b876648e4d1470916ab7c97259ae439f933ff85bfb803",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "30d77cae6f78bc3fb2d206d8fd57b44e32cc66cc824cdf73d3a66422f779c14f",
           "path": "skills/arkigo/scripts/commands/context.mjs",
           "symbol": "context"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "16d3c8564afb2f61cefc7453f86414aa165166d2b01f0fcdf8d23ce205c9a906",
           "path": "skills/arkigo/scripts/lib/context-budget.mjs",
           "symbol": "fitContext、fieldCommand"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "5b77768b43b473c8dbe00ea5f94ec568ae3ed49a3c6f75625fb21c4b9c344eac",
           "path": "skills/arkigo/scripts/lib/markdown.mjs",
           "symbol": "objectMarkdown、prose"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "36d0a9cbc233427dadb34fc67af3a5de6865fbf5f0768ba5ef28f9bff33d8e39",
           "path": "skills/arkigo/assets/acceptance.mjs",
           "symbol": "acceptanceIndex、descendants"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "9531274bc775f1e42a2396990d348571591083531fe818e5bf3cc86126722f16",
           "path": "skills/arkigo/assets/references.mjs",
           "symbol": "references、referenceIndex"

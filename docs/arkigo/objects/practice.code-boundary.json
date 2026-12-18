@@ -31,14 +31,14 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "fcc150584c19b0721abfb62c76c5786d8af4379b13caae926fcf652f519b5343",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "801b98751e7584277cb5a829cf1c8053f916f481a06febbafb1c0bad8e5c5cf0",
           "path": "skills/arkigo/scripts/arkigo.mjs",
           "symbol": "入口分发"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "706141883cec7c1c8e091a99918f8372a27750c7f018f3915daf654d788be121",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "c26ddca9038829acc4aacb1ac59714acb70fbce69f9c8b73da847f4a52dc9561",
           "path": "skills/arkigo/scripts/page.mjs",
           "symbol": "buildPage"
         }

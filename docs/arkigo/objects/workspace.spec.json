@@ -28,26 +28,26 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "370bddb9a39679d2fb42b53e5bb0440fd5a462f9a7c2a57011f76e8bd26890f3",
           "path": "skills/arkigo/scripts/lib/store.mjs",
           "symbol": "records、readStore、storeEntries"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "5b419ce870e2032cce1335f6b3fba61186e35ad2e9a162dfed605842c4096427",
           "path": "skills/arkigo/scripts/lib/exchange.mjs",
           "symbol": "readPacket、merge"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "99ca18d844ad19df4f5a988c9a57b210139b2a1ad9be530468498936aa7eb804",
           "path": "skills/arkigo/schemas/design-v2.schema.json",
           "symbol": "spec"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b6b87563dada4fcb943bee709f5178ed6d48c1b4493ef9d76ee0604a32a65b1f",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "ce643f998c67892872c4e6c8ff13e1e96f971ff3be01da046536d5cbf050cd90",
           "path": "skills/arkigo/assets/details.js",
           "symbol": "renderDetails"
         }

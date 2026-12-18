@@ -72,25 +72,25 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "1c8ab491c11f8e6259c81b029f3e4a4e16057c706ba7a389b922e214e8b35b0c",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "7041889e0b05f02dda565ee4b13792b9e1ad76ec191f3005c94a956931bd36e0",
           "path": "skills/arkigo/scripts/commands/change.mjs",
           "symbol": "change"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "6fb7b7f6d207ddaab9360437e2408d22493740396e33fc973a167a4a21025f95",
           "path": "skills/arkigo/scripts/lib/changes.mjs",
           "symbol": "changesBetween、fieldsChanged"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "fb74e74eb716b6b9d0a843b5c5e5a34cb75029dfad001ec2f7ab3b3813c0c868",
           "path": "skills/arkigo/schemas/change-v1.schema.json",
           "symbol": "顶层与 changes"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
           "hash": "f9afb70ecc0545e7e3663be2da56197270b299df41da1fbc5bf833d2d688e428",
           "path": "skills/arkigo/scripts/lib/history.mjs",
           "symbol": "recordPath、publish"

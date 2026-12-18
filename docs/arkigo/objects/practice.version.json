@@ -11,6 +11,12 @@
       "kind": "cli",
       "signature": "version"
     },
+    "notes": [
+      {
+        "text": "features 包含 knowledge-v1 时支持任务上下文、追溯及经验操作。仅凭 2.x 版本号不能判断。",
+        "type": "text"
+      }
+    ],
     "sources": [
       {
         "kind": "doc",
@@ -31,18 +37,25 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "b1c492fddc84e8b94961020daae374047241180d4610dd42005fe59a6affe0e7",
+          "checkedAt": "2026-12-18T14:17:38.792Z",
+          "hash": "24fa688699df8d04e2c1e59a33c4337395a50f4801c0b970057b241a782f9dc6",
           "path": "skills/arkigo/scripts/commands/version.mjs",
           "symbol": "version"
         },
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "fcec1f489a5a1e37ef56e77870c49582d084447b85d3bc4edafcae82e7ba9bda",
+          "checkedAt": "2026-12-18T14:17:38.792Z",
+          "hash": "faa242319c95a178f207c5dd7132cd068125778b832181a0930b2e8be43d378e",
           "path": "skills/arkigo/package.json",
           "symbol": "version、engines、dependencies"
+        },
+        {
+          "checkedAt": "2026-12-18T14:17:38.792Z",
+          "hash": "45f4c16abbe54ee807c6bc02b36fae17b253b096a5a9a2a18cde763d90ad0f3c",
+          "path": "skills/arkigo/package-lock.json",
+          "symbol": "version、packages[\"\"].version"
         }
       ],
+      "note": "源码 2.3.0 的包清单、锁文件与 version 输出一致。features 包含 knowledge-v1，兼容格式仍为 arkigo/2。",
       "status": "implemented"
     }
   },

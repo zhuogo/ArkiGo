@@ -31,8 +31,8 @@
     "implementation": {
       "evidence": [
         {
-          "checkedAt": "2026-12-16T03:57:56.817Z",
-          "hash": "6c7ac07a875affbd87fac9f166fcd80032589440b1c3c8828139a16f93773769",
+          "checkedAt": "2026-12-18T13:55:03.267Z",
+          "hash": "2e509965ebc6522bcc61878c19592fe5f1a983dfeff635d49be1f63842e02139",
           "path": "skills/arkigo/scripts/commands/init.mjs",
           "symbol": "rules, updateRules"
         }
